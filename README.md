@@ -12,6 +12,8 @@ _Teach your AI from any video — turn tutorials into installable, **verified** 
 [![CI](https://img.shields.io/github/actions/workflow/status/brenoepics/video-to-skill/ci.yml?logo=github&label=CI)](https://github.com/brenoepics/video-to-skill/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/brenoepics/video-to-skill)](LICENSE)
 
+<a href="https://trendshift.io/repositories/330793?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-330793" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/330793/daily?language=Rust" alt="brenoepics%2Fvideo-to-skill | Trendshift" width="250" height="55"/></a>
+
 **[v2s.dev](https://v2s.dev)** · [Install](#install) · [Use it](#use-it) · [Is it safe?](#is-it-safe) · [Under the hood](#under-the-hood) · [Benchmarks](BENCHMARK.md) · [Security](SECURITY.md)
 
 </div>
@@ -167,6 +169,16 @@ CI numbers come from GitHub's 3-core macOS VMs and vary with runner load; on loc
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) — TDD, conventional commits, and a 300-line file limit, all enforced. [MIT](LICENSE) licensed.
+
+## Star history
+
+<a href="https://www.star-history.com/#brenoepics/video-to-skill&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=brenoepics/video-to-skill&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=brenoepics/video-to-skill&type=Date" />
+    <img alt="Star history chart for brenoepics/video-to-skill" src="https://api.star-history.com/svg?repos=brenoepics/video-to-skill&type=Date" />
+  </picture>
+</a>
 
 <div align="center">
 
