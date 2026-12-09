@@ -152,7 +152,7 @@ Measured by `vts-extract bench` on a GitHub-hosted macOS runner and committed au
 <!-- bench-summary:start -->
 | 2-min 720p extract | transcription | measured on |
 | --- | --- | --- |
-| 5.4s wall · 22.2x realtime | 1.9x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
+| 6.4s wall · 18.8x realtime | 1.8x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
 
 Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 <!-- bench-summary:end -->
