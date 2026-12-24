@@ -1,4 +1,5 @@
 //! Preserve changed commands as distinct variants during a fold.
+#[allow(clippy::unwrap_used)] // Shared integration fixture asserts successful setup.
 #[path = "merge_graph/vim_basics.rs"]
 mod vim_basics;
 
