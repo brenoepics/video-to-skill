@@ -153,11 +153,16 @@ fn batch_export_reports_the_first_failing_request_in_input_order() {
     let requests = [
         request(1.0, &dir.join("ok.jpg"), Some(160)),
         request(5.0, &dir.join("missing-a/x.jpg"), Some(160)),
+        request(5.0, &dir.join("sibling.jpg"), None),
         request(2.0, &dir.join("missing-b/y.jpg"), Some(160)),
     ];
 
     let err = export_frames(&toolchain(), &media, &requests).unwrap_err();
 
+    assert!(
+        dir.join("sibling.jpg").is_file(),
+        "a bad sibling should not prevent export"
+    );
     assert!(err.to_string().contains("5.000"), "got: {err}");
     assert!(
         dir.join("ok.jpg").is_file(),
@@ -186,4 +191,45 @@ fn worker_count_uses_half_the_cores_bounded_by_work_and_a_cap() {
     );
     assert_eq!(worker_count(10, 2), 2, "never more workers than requests");
     assert_eq!(worker_count(10, 0), 0);
+}
+
+#[cfg(unix)]
+#[test]
+fn same_instant_exports_share_one_decode_and_keep_each_output_identical() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = scratch("shared-decode");
+    let media = three_cut_fixture(&dir);
+    let wrapper = dir.join("count-ffmpeg");
+    fs::write(
+        &wrapper,
+        "#!/bin/sh\necho call >> \"$0.log\"\nexec ffmpeg \"$@\"\n",
+    )
+    .unwrap();
+    fs::set_permissions(&wrapper, fs::Permissions::from_mode(0o755)).unwrap();
+    let tools = Toolchain {
+        ffmpeg: wrapper,
+        ..toolchain()
+    };
+    let rect = CropRect {
+        x: 8,
+        y: 10,
+        width: 64,
+        height: 32,
+    };
+    let requests = [
+        FrameRequest::crop(1.0, dir.join("crop.jpg"), rect),
+        request(1.0, &dir.join("bounded.jpg"), Some(160)),
+        request(1.0, &dir.join("native.jpg"), None),
+    ];
+    export_frames(&tools, &media, &requests).unwrap();
+    assert_eq!(
+        fs::read_to_string(dir.join("count-ffmpeg.log")).unwrap(),
+        "call\n"
+    );
+    for mut req in requests {
+        let grouped = fs::read(&req.dest).unwrap();
+        req.dest = dir.join("single.jpg");
+        export_frames(&toolchain(), &media, std::slice::from_ref(&req)).unwrap();
+        assert_eq!(grouped, fs::read(req.dest).unwrap());
+    }
 }
