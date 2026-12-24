@@ -39,6 +39,31 @@ Each case looks like `{"video":"clip.mp4","commands":["git status","git diff"]}`
 * This isolates visual selection. Neither arm sees speech, OCR text or native video. Direct video APIs may process audio or adaptively inspect more frames. These scores cannot rank those products.
 * Preparation includes subprocess startup and fresh bundle cleanup. Separate FFmpeg seeks in the baseline and optional extractor stages affect timing. Use release builds, a quiet machine and a fixed toolchain for performance claims.
 
+### Check command exposure before inference
+
+Run `python3 benchmark/exposure.py --extractor target/debug/vts-extract --frames 3`.
+It regenerates the demo, loads the actual selected JPEGs and prints JSON.
+A command is exposed if any selected timestamp falls in its known
+half-open display interval. This measures opportunity to see the command.
+It cannot tell whether the JPEG is legible or the model read it correctly.
+
+On Linux with FFmpeg 7.1.5 and a three-image cap, the four synthetic clips yielded
+
+| Clip | Uniform | VTS at 1eeb518 | VTS with extra evidence | New VTS seconds |
+| --- | ---: | ---: | ---: | --- |
+| steady | 2/2 | 2/2 | 2/2 | 0, 3 |
+| brief | 2/3 | 2/3 | 3/3 | 0, 2, 3 |
+| late | 2/3 | 1/3 | 3/3 | 0, 6, 8 |
+| idle (images used) | 3 | 1 | 1 | 0 |
+
+For clips within one subdivision interval (15 seconds by default) with
+fewer than three primary frames, VTS checks local contrast changes in
+existing thumbnails. A supplemental image may precede the settled frame
+in its shot. Sort by timestamp before presenting evidence. Extra images
+can increase export and OCR work. Very small edits, events between sample
+ticks and edits during scrolling can still be missed. The demo motivated
+the heuristic, so rerun on independent recordings before generalizing.
+
 ## Read the report
 
 Ordered F1 equals twice the longest common subsequence length divided by the total number of gold and predicted commands. Blank lines and outer whitespace on predictions are ignored. Case, punctuation, extra prose, duplicates and ordering matter. Two empty lists score one. Only an explicit `NONE` means abstention. Exact requires list equality. Equivalent shell spellings may score differently.
