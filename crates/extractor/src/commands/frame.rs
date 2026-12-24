@@ -32,3 +32,28 @@ pub fn clip(bundle: &str, start: &str, end: &str, fps: f32) -> Result<()> {
     }
     Ok(())
 }
+
+#[derive(clap::Args)]
+pub struct Settled {
+    /// Local video file
+    input: std::path::PathBuf,
+    /// New directory for exported JPEGs
+    #[arg(long)]
+    out: Option<std::path::PathBuf>,
+    #[command(flatten)]
+    options: vts_extract::frames::settled::Options,
+}
+
+impl Settled {
+    pub fn run(self) -> Result<()> {
+        let tools = Toolchain::resolve(&Env::from_system())?;
+        let frames = vts_extract::frames::settled::select(
+            &tools,
+            &self.input,
+            self.out.as_deref(),
+            self.options,
+        )?;
+        println!("{}", serde_json::to_string(&frames)?);
+        Ok(())
+    }
+}

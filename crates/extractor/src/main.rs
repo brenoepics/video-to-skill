@@ -52,15 +52,7 @@ enum Command {
         actions_runner: Option<String>,
     },
     /// Print JSON timestamps for settled screen states and optionally export JPEGs
-    Settled {
-        /// Local video file
-        input: std::path::PathBuf,
-        /// New directory for exported JPEGs
-        #[arg(long)]
-        out: Option<std::path::PathBuf>,
-        #[command(flatten)]
-        options: vts_extract::frames::settled::Options,
-    },
+    Settled(commands::frame::Settled),
     /// Export frames at the given timestamps (seconds or MM:SS) for agent inspection
     FrameAt {
         /// Extraction bundle directory
@@ -237,18 +229,7 @@ fn main() -> Result<()> {
             settled,
             ..
         } => commands::extract::run(&input, &out, actions_runner.as_deref(), settled),
-        Command::Settled {
-            input,
-            out,
-            options,
-        } => {
-            let tools =
-                vts_extract::tools::Toolchain::resolve(&vts_extract::deps::Env::from_system())?;
-            let frames =
-                vts_extract::frames::settled::select(&tools, &input, out.as_deref(), options)?;
-            println!("{}", serde_json::to_string(&frames)?);
-            Ok(())
-        }
+        Command::Settled(args) => args.run(),
         Command::FrameAt { bundle, timestamps } => commands::frame::frame_at(&bundle, &timestamps),
         Command::Compile { bundle, ir, out } => commands::compile::run(&bundle, &ir, &out),
         Command::Install {
