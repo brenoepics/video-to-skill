@@ -120,3 +120,32 @@ interpreting a checkpoint. Provider errors are recorded and cause nonzero
 exit. Timeouts, invalid answers, program errors and incorrect states count
 as unsuccessful trials. This small suite is a regression fixture, and
 results on held-out tutorial families are needed for general claims.
+
+## Execute commands recovered from video
+
+```sh
+python3 benchmark/terminal.py --extractor target/debug/vts-extract \
+  --model local --out .scratch/terminal.json
+```
+
+Use the same isolated Linux setup as the CSV test with a vision-capable
+endpoint and FFmpeg fixture dependencies. This generates eight silent
+terminal clips with up to three commands, light and dark themes, and varied
+command durations. Both arms use the same transcription prompt and three-image
+cap as the frame test. The model sees only the selected images and prompt.
+For the newer selector use an extractor containing the changes in PR #100.
+
+The runner verifies the known sequence and an empty negative control on
+every case before making 16 requests. It starts each execution with a fresh
+directory containing seed.txt. It accepts only mkdir, cd, touch, cp and mv
+with simple relative paths, fixed argument counts and no options. After
+validation it runs the sequence inside the extractor sandbox and a separate
+Bubblewrap namespace. Only exit zero and the expected final directory tree
+with matching file contents count as success. See state_passes in the final
+JSON and each arm's state field for details. An interrupted run may contain
+transcription scores only. Compare exact command recovery and execution
+separately because different commands can yield the same result.
+
+These eight cases were first used to evaluate the selector after development
+on demo.py. Once used for tuning, treat them as regression cases. Reserve
+different recordings for independent estimates.
