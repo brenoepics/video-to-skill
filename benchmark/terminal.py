@@ -7,7 +7,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import demo
 import paired
+import providers
 
 # All start with a single plain file seed.txt containing "start\n".
 SPEC = [
@@ -40,7 +42,7 @@ def generate(root):
         commands = case["commands"]
         durations = case["durations"]
         filename = root / case["video"]
-        cmd = ["ffmpeg", "-v", "error", "-y"]
+        sources = []
         for duration, command in zip(durations, commands, strict=True):
             fg, bg = ("ffffff", "151c26") if j % 2 == 0 else ("222222", "faf8f5")
             source = (
@@ -48,20 +50,8 @@ def generate(root):
                 f"drawtext=font=monospace:text='$ {command}':fontsize={46 if j % 3 else 38}:"
                 f"fontcolor=0x{fg}:x=40:y=126"
             )
-            cmd.extend(["-f", "lavfi", "-i", source])
-        subprocess.run(
-            cmd
-            + [
-                "-filter_complex",
-                f"concat=n={len(commands)}:v=1:a=0",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                filename,
-            ],
-            check=True,
-        )
+            sources.append(source)
+        demo.encode(sources, filename, "-preset", "veryfast")
     (root / "cases.json").write_text(json.dumps(cases(), indent=2), encoding="utf-8")
 
 
@@ -190,11 +180,9 @@ def evaluate(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--endpoint", default="http://127.0.0.1:8080/v1/chat/completions")
-    parser.add_argument("--key-env")
+    providers.add_arguments(parser)
     parser.add_argument("--extractor", default="vts-extract")
     parser.set_defaults(frames=3, repeat=1, mode="frames")
     options = parser.parse_args()
-    paired.validate_endpoint(parser, options)
+    providers.validate_endpoint(parser, options)
     raise SystemExit(evaluate(options))

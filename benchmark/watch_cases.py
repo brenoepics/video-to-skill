@@ -31,6 +31,24 @@ def cases(seed):
     return rows
 
 
+def twins(seed):
+    """Each pair differs only in whether the middle step copies bytes or creates an empty file."""
+    rng = random.Random(seed)
+    rows = []
+    for i, label in enumerate("slate wire silk bronze oak elm mist navy".split()):
+        durations = [rng.randint(1, 5) for _ in range(3)]
+        size = rng.choice([26, 30, 34])
+        dest = f"demo/{label}"
+        for copy in (True, False):
+            middle = f"cp seed.txt {dest}" if copy else f"touch {dest}"
+            rows.append(dict(family=i, history=False, durations=durations, size=size, dark=i % 2 == 0,
+                             commands=["mkdir demo", middle, "touch demo/done"],
+                             empty=["demo/", "demo/done"] + ([] if copy else [dest]),
+                             copies=[dest] if copy else []))
+    rng.shuffle(rows)
+    return rows
+
+
 def render(case, video):
     """Draw only trusted fixture literals. Never pass provider output to FFmpeg."""
     bg, fg = ("172334", "ffffff") if case["dark"] else ("f5f4ef", "141c22")

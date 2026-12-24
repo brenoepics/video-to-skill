@@ -8,6 +8,7 @@ import tempfile
 import time
 
 from execution import execute
+import providers
 from paired import predict
 from transfer_cases import build, matches
 
@@ -98,7 +99,7 @@ def run(args):
     with tempfile.TemporaryDirectory() as directory:
         cases = build(args.extractor, Path(directory))
     rows = []
-    report = dict(schema=1, model=args.model, rows=rows, expected_trials=len(cases)*len(ARMS),
+    report = dict(schema=1, **providers.metadata(args), rows=rows, expected_trials=len(cases)*len(ARMS),
                   packages={k: digest(cases[0][k]) for k in ("single", "merged")})
     for row in trials(args, cases):
         rows.append(row)
@@ -110,14 +111,10 @@ def run(args):
 
 
 if __name__ == "__main__":
-    from paired import validate_endpoint
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--endpoint", default="http://127.0.0.1:8080/v1/chat/completions")
-    parser.add_argument("--key-env")
+    providers.add_arguments(parser)
     parser.add_argument("--extractor", default="vts-extract")
     options = parser.parse_args()
-    validate_endpoint(parser, options)
+    providers.validate_endpoint(parser, options)
     raise SystemExit(run(options))
