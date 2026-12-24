@@ -88,6 +88,11 @@ def prepare(args, arm, video, root):
                                  "format=duration", "-of", "csv=p=0", video))
         count = getattr(args, "bare_frames", None) or args.frames
         times = [(i + 0.5) * duration / count for i in range(count)]
+        # On very short clips the last midpoint can fall after the last
+        # decodable frame. Clamp only when the fixture provides a known fps.
+        fps = getattr(args, "fixture_fps", None)
+        if fps:
+            times = [min(t, duration - 1 / fps) for t in times]
         images = [command("ffmpeg", "-v", "error", "-ss", str(t), "-i", video,
                           "-frames:v", "1", "-vf", "scale='min(1024,iw)':-2",
                           "-q:v", "3", "-f", "image2pipe", "-vcodec", "mjpeg", "-")

@@ -4,6 +4,73 @@ The standalone Python 3.10+ runner `paired.py` needs no pip packages. It sends i
 
 Use a trusted manifest and a fresh output path. The chosen endpoint receives the task and skill text or JPEGs. Results include model predictions which can reproduce sensitive content. Keep private runs outside version control. Each pair makes two potentially billable calls.
 
+## Replay benchmark · 200 videos
+
+[Explore the interactive results](https://v2s.dev/benchmark/) · [Download scored cases and prices](https://v2s.dev/benchmark/results.json) · [Frozen inputs](atlas-manifest.json)
+
+A separate agent assigned difficulty **before inference** by counting required commands. The manifest contains 67 easy (2–3 commands), 66 mid (4–5) and 67 hard (6–8) recordings. All 954 single-command omissions either fail to execute or leave the wrong files. The labels describe procedural complexity. A short disappearing command can make an easy task hard to see.
+
+The 200 silent synthetic videos span 2–540 seconds, six themes, six font sizes and 20 filename themes. They share one simulated terminal and five allowed operations. 99 keep command history visible and 101 clear it. Nine long takes (3, 5 and 9 minutes in each tier) stretch the timing of simple workflows. They do not add more steps. Twenty-four pairs differ only in whether one step copies bytes or creates an empty file. The other 152 clips each form their own family.
+
+### Where the difference comes from
+
+On GPT-6.3 Astra, both methods passed 96/99 clips with persistent history. On the 101 clips that clear the terminal after every step, uniform passed **76** and VTS passed **32**. That accounts for the whole 44-task gap. VTS used 765 images versus 1,600. The three newer models returned identical text on 399 of the 400 clip-and-method inputs, so the strongest evidence here concerns frame selection. The experiment gives little basis to distinguish their reasoning ability.
+
+- In atlas-019 VTS selected 0, 4, 8 and 10 seconds. It missed the final command at 11 seconds, leaving out `take.txt`. Uniform saw the last step and passed.
+- In atlas-004 VTS captured `touch intro.md` at 3 seconds. Uniform missed the one-second window and tried to copy a nonexistent file.
+
+These clips are now regression tests. A useful next experiment is to fill unused image slots with samples from the largest time gaps, then evaluate on fresh recordings with brief edits.
+
+### How to rerun
+
+Use the [Linux sandbox prerequisites](#verify-execution-on-csv-tasks), FFmpeg with drawtext and libx264, a monospace font, Python 3.10+ and Rust. Keep the same extractor for preparation and inference. Run the following from the project root. Preparation is local and checks a reference and negative control on each clip. Run the optional omission audit with `VTS_EXECUTION_TEST=target/debug/vts-extract python3 -m unittest discover -s benchmark -p test_atlas_cases.py`.
+
+```sh
+cargo build --locked
+python3 benchmark/atlas.py prepare --work .scratch/atlas
+# Two billable requests. Reuse these checkpoints in the full run.
+python3 benchmark/atlas.py run --work .scratch/atlas --model gpt-6.3-astra --limit 1
+```
+
+Set `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` through your runtime secret manager. The full sweep below uses 400 requests per model. Remove models from both commands to run a subset.
+
+```sh
+for model in gpt-5.1 gpt-6-astra gpt-6.3-astra claude-sonnet-5-6; do
+  python3 benchmark/atlas.py run --work .scratch/atlas --model "$model" || exit 1
+done
+python3 benchmark/atlas_report.py --work .scratch/atlas --out .scratch/results.json \
+  --models gpt-5.1 gpt-6-astra gpt-6.3-astra claude-sonnet-5-6
+```
+
+Rerun an interrupted command with the same directory to resume. Use a new directory for an independent experiment. Never run two writers for the same model and directory. Each response is saved before compilation. An interruption before the save can still incur a charge. Lower `--workers` to 1 to reduce concurrency. Use `--wait` to start inference after the preparation process has written config.json while later clips render. The exporter checks the manifest, prompt, token cap, frame cap and evidence hashes. Keep the work directory private.
+
+### What counts
+
+Both arms receive the same prompt and model, with a ceiling of **8 images** and 4,096 output tokens. One request covers one method on one clip. Uniform uses midpoints of equal intervals, clamping to the final decodable frame on very short recordings. VTS uses the extractor’s shot and interior frames, subsampled if necessary. No padding. JPEG hashes are shared across models for each method. The order alternates by clip. Uniform timestamps are requested seek times. FFmpeg can return the following frame.
+
+Both answers become allowlisted command templates through the [same compiler and replay](watch.py). The prompt specifies the filename stem to parameterize. Only after both templates are frozen does replay substitute an unseen name and change the bytes of seed.txt. A pass requires exit zero and the exact final tree and bytes. Rejected answers and wrong file states count against all 200. Infrastructure errors interrupt the run. Rejected answers have no executable template. Each row reports one changed-workspace outcome. The original workspace is a diagnostic.
+
+The 95% interval resamples **176 families** with replacement 10,000 times (seed 731957). Within each draw we average paired VTS minus uniform pass indicators over clips. Shared tasks and identical inputs across providers are correlated. The interval measures variation across these task families, with one generation per method, and does not capture variation across repeated requests.
+
+### Price and performance
+
+The price index is successful replays per estimated US dollar. Divide all scored requests’ token cost by passes for the reciprocal cost per pass. Rates below are standard uncached USD per million tokens on 24 December 2026. Cache reads and writes are priced as ordinary inputs for comparability. Billing can differ. Inference seconds cover the client request including retries. Local compute, failed network attempts and taxes are excluded from cost.
+
+| Requested model | Input | Output |
+| --- | ---: | ---: |
+| [GPT-5.1](https://developers.openai.com/api/docs/models/gpt-5.1/) | $1.25 | $10 |
+| [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra/) | $10 | $50 |
+| [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra/) | $8 | $40 |
+| [Claude Sonnet 5.6](https://platform.claude.com/docs/en/about-claude/pricing) | $2 | $10 |
+
+The GPT-5 alias and dated snapshot returned HTTP 404 for inference, so the fifth-generation results use GPT-5.1. Model IDs identify the requested API aliases. Tokenization and image charges vary by model. Compare methods within a model first. No native video APIs, audio or real application interfaces were tested.
+
+### Design references
+
+- [Video-MME](https://arxiv.org/abs/2405.21075) and [LongVideoBench](https://arxiv.org/abs/2407.15754) motivate varying duration and testing whether a brief event survives sampling. This benchmark has a much narrower domain and shorter maximum duration.
+- [OSWorld](https://arxiv.org/abs/2404.07972) and [WebArena](https://arxiv.org/abs/2307.13854) motivate checking the environment after execution. A plausible transcript is insufficient.
+- [Terminal-Bench 2.0](https://arxiv.org/abs/2601.11868) motivates reference solutions, independent checks and failure analysis. Its human-authored tasks are substantially broader. Scores are not interchangeable.
+
 ## Hosted results
 
 On 24 December 2026 we ran [the benchmark at 3d8dcff](https://github.com/brenoepics/video-to-skill/tree/3d8dcff/benchmark) on Linux with `claude-sonnet-5-6` and `gpt-6.3-astra`. Each model received 80 independent requests across two suites. The same [prompt](watch.py), three-image cap and execution rules applied to both methods. The runner alternated which method went first. Both providers saw identical JPEGs for each clip and method.

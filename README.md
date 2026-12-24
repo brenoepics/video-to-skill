@@ -76,6 +76,22 @@ CI measures CPU transcription on a GitHub macOS VM. Run `vts-extract bench` to m
 
 ### Can the model repeat a tutorial with different files?
 
+[Explore the 200-video benchmark](https://v2s.dev/benchmark/) · [Download the results](https://v2s.dev/benchmark/results.json) · [Rerun the tests](benchmark/README.md#how-to-rerun)
+
+**Uniform sampling passed more tasks on all four models.** VTS sent 765 screenshots per model versus 1,600 uniform screenshots (52% fewer). It achieved more successful tasks per estimated dollar. The tradeoff matters when a terminal clears the screen between commands.
+
+| Model | Uniform | VTS | VTS gain in percentage points (95% interval) | Uniform passes/$ | VTS passes/$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-5.1 | 168/200 | 126/200 | -21.0 (-28.9 to -13.3) | 729.29 | 838.67 |
+| GPT-6 Astra | 172/200 | 128/200 | -22.0 (-29.4 to -14.7) | 16.76 | 25.04 |
+| GPT-6.3 Astra | 172/200 | 128/200 | -22.0 (-29.4 to -14.7) | 20.94 | 31.30 |
+| Claude Sonnet 5.6 | 172/200 | 128/200 | -22.0 (-29.4 to -14.7) | 70.84 | 103.65 |
+
+The 200 synthetic terminal videos range from 2 seconds to 9 minutes. Both methods could send up to eight frames. A pass required the right files and contents after changing the input bytes and filename. Intervals resample 176 task families. Prices estimate uncached API usage, including unsuccessful procedures, and exclude local compute. The [methodology](benchmark/README.md#what-counts) explains the controls and limitations.
+
+<details>
+<summary>Earlier 40-clip experiment with three images</summary>
+
 We gave each model up to three screenshots per silent terminal video. The baseline sampled at regular intervals. Video-to-skill (VTS) selected frames from the same clip. After each model wrote its commands, we changed the filename and input bytes, ran the procedure in isolation and checked every file.
 
 | Model | Workflows · uniform | Workflows · VTS | Middle step · uniform | Middle step · VTS |
@@ -91,6 +107,8 @@ The workflow set shows 12 tasks with and without terminal history. The second se
 These small synthetic tests measure frame selection. Compare methods within each row. The [earlier Codex experiment](https://github.com/brenoepics/video-to-skill/pull/102) grouped clips in chats and passed all 40 with six uniform images. The hosted runs used one clip per request and tested only the three-image limit.
 
 [Run the comparison with Claude, OpenAI or a local model](benchmark/README.md#run-with-claude-or-openai) · [View the results on v2s.dev](https://v2s.dev/#benchmarks)
+
+</details>
 
 ## Contributing
 

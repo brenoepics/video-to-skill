@@ -120,4 +120,8 @@ def predict(args, frames, prompt):
         if args.provider in HOSTED and exc.code in (400, 401, 402, 403, 404, 429):
             raise SystemExit(f"{args.provider} HTTP {exc.code}, stopping before more calls") from None
         raise
-    return answer(args.provider, result)
+    try:
+        return answer(args.provider, result)
+    except IncompleteResponse as exc:
+        exc.usage = result.get("usage", {})
+        raise
