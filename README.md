@@ -72,7 +72,7 @@ Threat model, download inventory and audit responses: [SECURITY.md](SECURITY.md)
 <!-- bench-summary:start -->
 | 2-min 720p extract | transcription | measured on |
 | --- | --- | --- |
-| 3.3s wall · 36.6x realtime | 2.4x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
+| 4.1s wall · 29.5x realtime | 1.7x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
 
 Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 <!-- bench-summary:end -->

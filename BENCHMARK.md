@@ -161,8 +161,8 @@ what the command metric measures.
 <!-- bench-results:start -->
 | id | label | wall (s) | realtime | stages |
 | --- | --- | --- | --- | --- |
-| asr-45s | Transcribe ~45s of generated speech | 19.2 | 2.4x | — |
-| extract-120s | Full extract of a 120s 720p video | 3.3 | 36.6x | ingest 0.1s · transcribe 0.5s · frames 2.7s · timeline 0.0s |
+| asr-45s | Transcribe ~45s of generated speech | 27.4 | 1.7x | — |
+| extract-120s | Full extract of a 120s 720p video | 4.1 | 29.5x | ingest 0.1s · transcribe 0.7s · frames 3.3s · timeline 0.0s |
 | frames-batch-5 | Batch export of 5 frames | 0.2 | — | — |
 
 Machine: Apple M1 (Virtual) · 3 logical cores · macos/aarch64 · whisper on cpu · vts-extract 0.5.0
