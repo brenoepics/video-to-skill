@@ -91,3 +91,11 @@ The selector came from a separate study of terminal demonstrations. The Rust por
 The after-change control still reserves the last sample and can omit the initial screen. The comparison measures the whole selection rule. A low threshold can include more incorrect partial commands even if coverage increases. These recordings informed development, so they cannot validate a default for other applications.
 
 The current algorithm streams thumbnail pairs, keeping a bounded set of high-scoring changes. It makes two decode passes. A 540-second, one-frame-per-second terminal clip took 1.14 seconds in one local debug run under load. The largest child process reached about 49 MiB RSS. This is a single low-frame-rate observation, not total process-tree memory or a throughput guarantee. The runner had no hardware energy counter.
+
+## Recorded run · December 24, 2026
+
+The [scored export](https://v2s.dev/benchmark/gui.json) contains 2,400 rows. An additional matched call was needed on 24 recordings per model. The four models made 1,696 successful requests in total, estimated at $51.31 using the rates in the export. The older GPT-5 endpoint returned 404 on a preliminary request and is excluded. A valid decoded prediction uses one-based reference step positions and a zero-based answer index. Invalid replies have no decoded answer.
+
+### Why timing matters
+
+An exploratory check after scoring divided each video into eight equal intervals. Settled selected from 4.13 intervals per video on average. Count-matched uniform sampling covered 7.62. In the 120 recordings where Settled covered four intervals or fewer, GPT-6 Astra passed 57 vs 77 uniform, GPT-6.3 Astra 69 vs 85 and Claude 53 vs 72. In the other 80 recordings the corresponding comparisons were 56 vs 56, 60 vs 64 and 52 vs 52. The groups differ in content, so these associations do not establish cause. A future test could reserve evidence across the entire duration before ranking changes within each interval.
