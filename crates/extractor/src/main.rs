@@ -40,6 +40,9 @@ enum Command {
         /// Output directory for the extraction bundle
         #[arg(long, default_value = "extraction")]
         out: String,
+        /// Also save pre-change screen evidence in a settled/ sidecar
+        #[arg(long)]
+        settled: bool,
         /// Also label GUI actions on screen-recording segments with the
         /// VideoAgentTrek models (opt-in: needs `check --fix --actions`)
         #[arg(long, requires = "actions_runner")]
@@ -48,6 +51,8 @@ enum Command {
         #[arg(long, value_name = "PROGRAM", requires = "actions")]
         actions_runner: Option<String>,
     },
+    /// Print JSON timestamps for settled screen states and optionally export JPEGs
+    Settled(commands::frame::Settled),
     /// Export frames at the given timestamps (seconds or MM:SS) for agent inspection
     FrameAt {
         /// Extraction bundle directory
@@ -221,8 +226,10 @@ fn main() -> Result<()> {
             input,
             out,
             actions_runner,
+            settled,
             ..
-        } => commands::extract::run(&input, &out, actions_runner.as_deref()),
+        } => commands::extract::run(&input, &out, actions_runner.as_deref(), settled),
+        Command::Settled(args) => args.run(),
         Command::FrameAt { bundle, timestamps } => commands::frame::frame_at(&bundle, &timestamps),
         Command::Compile { bundle, ir, out } => commands::compile::run(&bundle, &ir, &out),
         Command::Install {

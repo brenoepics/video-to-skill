@@ -15,7 +15,7 @@ use vts_extract::tools::Toolchain;
 /// text → (opt-in, with an `actions_runner`) GUI actions → timeline.
 /// A failed optional stage (e.g. missing whisper model) degrades with a
 /// warning instead of aborting — the timeline records the gap.
-pub fn run(input: &str, out: &str, actions_runner: Option<&str>) -> Result<()> {
+pub fn run(input: &str, out: &str, actions_runner: Option<&str>, settled: bool) -> Result<()> {
     let env = Env::from_system();
     let tools = Toolchain::resolve(&env)?;
     let bundle_dir = Path::new(out);
@@ -65,6 +65,12 @@ pub fn run(input: &str, out: &str, actions_runner: Option<&str>) -> Result<()> {
         busiest,
         started.elapsed().as_secs_f32()
     );
+
+    if settled {
+        let dir =
+            frames::settled::save_sidecar(&tools, Path::new(&m.source.media_path), bundle_dir)?;
+        println!("settled evidence: {}", dir.display());
+    }
 
     screen_text_stage(bundle_dir, m.source.title.as_deref());
     if let Some(runner) = actions_runner {

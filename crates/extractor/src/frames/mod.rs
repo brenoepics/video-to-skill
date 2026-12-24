@@ -17,6 +17,7 @@ mod plan;
 pub mod region;
 mod sample;
 mod scroll;
+pub mod settled;
 mod sparse;
 mod ssim;
 mod subdivide;
