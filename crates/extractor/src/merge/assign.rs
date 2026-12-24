@@ -99,35 +99,30 @@ pub(super) fn assign(
     out
 }
 
-/// Do two action descriptions teach the same thing? Prose similarity,
-/// or — the stronger signal for CLI content — agreement of their
-/// backtick code spans (`:q!` means `:q!` regardless of surrounding
-/// wording).
+/// Compare code in order, including repetitions. Similar prose can hide a
+/// meaningful punctuation change (a CSV delimiter, or `:q` versus `:q!`).
+/// Only use word overlap when neither action contains code.
 pub(super) fn actions_agree(a: &str, b: &str) -> bool {
-    if similarity(a, b) >= MATCH_THRESHOLD {
-        return true;
-    }
     let (ca, cb) = (code_spans(a), code_spans(b));
-    if ca.is_empty() || cb.is_empty() {
-        return false;
+    if ca.is_empty() && cb.is_empty() {
+        return similarity(a, b) >= MATCH_THRESHOLD;
     }
-    let intersection = ca.intersection(&cb).count();
-    let union = ca.union(&cb).count();
-    #[allow(clippy::cast_precision_loss)] // span counts are tiny
-    {
-        intersection as f64 / union as f64 >= MATCH_THRESHOLD
-    }
+    ca == cb
 }
 
-/// Contents of `backtick` spans.
-fn code_spans(s: &str) -> std::collections::HashSet<String> {
-    s.split('`')
-        .skip(1)
-        .step_by(2)
-        .map(str::trim)
-        .filter(|t| !t.is_empty())
-        .map(str::to_string)
-        .collect()
+/// Match runs of backticks so inline examples and fenced blocks both work,
+/// including code that itself contains shorter backtick runs.
+fn code_spans(mut text: &str) -> Vec<&str> {
+    let mut spans = Vec::new();
+    while let Some(start) = text.find('`') {
+        let rest = &text[start..];
+        let body = rest.trim_start_matches('`');
+        let fence = &rest[..rest.len() - body.len()];
+        let (code, tail) = body.split_once(fence).unwrap_or((body, ""));
+        spans.push(code);
+        text = tail;
+    }
+    spans
 }
 
 /// Jaccard similarity over lowercase word tokens.
