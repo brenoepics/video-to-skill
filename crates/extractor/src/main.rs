@@ -40,6 +40,9 @@ enum Command {
         /// Output directory for the extraction bundle
         #[arg(long, default_value = "extraction")]
         out: String,
+        /// Also save pre-change screen evidence in a settled/ sidecar
+        #[arg(long)]
+        settled: bool,
         /// Also label GUI actions on screen-recording segments with the
         /// VideoAgentTrek models (opt-in: needs `check --fix --actions`)
         #[arg(long, requires = "actions_runner")]
@@ -47,6 +50,16 @@ enum Command {
         /// Program that runs the models (protocol: scripts/idm-runner.py)
         #[arg(long, value_name = "PROGRAM", requires = "actions")]
         actions_runner: Option<String>,
+    },
+    /// Print JSON timestamps for settled screen states and optionally export JPEGs
+    Settled {
+        /// Local video file
+        input: std::path::PathBuf,
+        /// New directory for exported JPEGs
+        #[arg(long)]
+        out: Option<std::path::PathBuf>,
+        #[command(flatten)]
+        options: vts_extract::frames::settled::Options,
     },
     /// Export frames at the given timestamps (seconds or MM:SS) for agent inspection
     FrameAt {
@@ -221,8 +234,21 @@ fn main() -> Result<()> {
             input,
             out,
             actions_runner,
+            settled,
             ..
-        } => commands::extract::run(&input, &out, actions_runner.as_deref()),
+        } => commands::extract::run(&input, &out, actions_runner.as_deref(), settled),
+        Command::Settled {
+            input,
+            out,
+            options,
+        } => {
+            let tools =
+                vts_extract::tools::Toolchain::resolve(&vts_extract::deps::Env::from_system())?;
+            let frames =
+                vts_extract::frames::settled::select(&tools, &input, out.as_deref(), options)?;
+            println!("{}", serde_json::to_string(&frames)?);
+            Ok(())
+        }
         Command::FrameAt { bundle, timestamps } => commands::frame::frame_at(&bundle, &timestamps),
         Command::Compile { bundle, ir, out } => commands::compile::run(&bundle, &ir, &out),
         Command::Install {
