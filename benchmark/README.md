@@ -1,6 +1,6 @@
 # Does video-to-skill help the same model?
 
-This standalone Python 3.10+ runner needs no pip packages. It sends independent Chat Completions requests to one model, alternates arm order by case and repetition, and writes a JSON checkpoint after each pair. It never runs model output or installs a skill.
+The standalone Python 3.10+ runner `paired.py` needs no pip packages. It sends independent Chat Completions requests to one model, alternates arm order by case and repetition, and writes a JSON checkpoint after each pair. It never runs model output or installs a skill. The separate execution benchmarks below run restricted candidates in Linux confinement.
 
 Use a trusted manifest and a fresh output path. The chosen endpoint receives the task and skill text or JPEGs. Results include model predictions which can reproduce sensitive content. Keep private runs outside version control. The examples assume a local OpenAI-compatible endpoint on port 8080 with a model named `local`. For a hosted service supply `--endpoint https://…/v1/chat/completions --key-env OPENAI_API_KEY` and change the model. Each pair makes two potentially billable calls. The model must accept text content parts, temperature zero and max_tokens 256. Frame mode also requires JPEG data URLs.
 
@@ -149,3 +149,18 @@ separately because different commands can yield the same result.
 These eight cases were first used to evaluate the selector after development
 on demo.py. Once used for tuning, treat them as regression cases. Reserve
 different recordings for independent estimates.
+
+## From a silent recording to a reusable procedure
+
+`watch.py` connects perception, authoring, compilation and execution. Use the Linux execution prerequisites above, a vision model and the extractor you want to evaluate. Each run makes 48 potentially billable calls and stores model answers locally.
+
+```sh
+python3 benchmark/watch.py --extractor target/debug/vts-extract --model local \
+  --seed 731957 --frames 3 --out .scratch/watch.json
+```
+
+* Twelve terminal workflows appear twice, once with persistent history and once with the screen cleared between commands. The seed determines order, timing, theme and size. Each clip is rendered locally. Changing the seed retains the same workflows.
+* The bare model gets uniformly spaced images. VTS selects up to the same cap. Both get identical instructions to replace a specified filename stem with ITEM. Neither sees expected commands, final paths or file contents. This measures parameter substitution given the variable name. It does not measure automatic parameter discovery or native video APIs.
+* Both answers pass through the same five-operation allowlist and Rust compiler. One literal shell prompt prefix per line is accepted. Each compiled step must round-trip exactly. The evidence list records what the model saw. This wrapper supplies the package structure and a low confidence label.
+* After freezing both templates, a deterministic binder substitutes the original stem and a new stem derived from the video digest. A second sandbox replay changes the bytes of seed.txt too. The verifier requires an exact tree, unchanged seed and byte-identical copies. Before inference, every case must accept the reference and reject the unchanged demo on a new stem.
+* Compare `changed` first. `original` and `exact` distinguish a runnable replay from literal transcription. The paired wins and losses use changed workspaces. Missing procedures and request failures remain in the denominator. Inspect errors even on a nonzero exit. A checkpoint is complete only when `summary.total == expected`. The 24 observations share 12 families.

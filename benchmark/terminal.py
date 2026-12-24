@@ -94,7 +94,7 @@ def correct(root, case):
         else:
             actual[name] = path.read_bytes()
     expected = {name: b"" for name in case["empty"]}
-    expected.update({name: b"start\n" for name in ["seed.txt", *case["copies"]]})
+    expected.update({name: case.get("seed", b"start\n") for name in ["seed.txt", *case["copies"]]})
     return actual == expected
 
 
@@ -104,7 +104,7 @@ def run(extractor, lines, case):
         return "refused"
     with tempfile.TemporaryDirectory() as d:
         root = Path(d).resolve()
-        (root / "seed.txt").write_text("start\n")
+        (root / "seed.txt").write_bytes(case.get("seed", b"start\n"))
         args = [
             extractor,
             "sandbox",
