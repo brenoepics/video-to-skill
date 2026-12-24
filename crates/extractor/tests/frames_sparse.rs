@@ -104,3 +104,15 @@ fn a_distinct_opening_command_is_not_lost_while_the_first_shot_settles() {
         drawbox=x=10:y=80:w=32:h=20:c=black:t=2:enable='gte(t,3)'";
     assert_eq!(times("opening-edit", source), [0.0, 1.0, 3.0]);
 }
+
+#[test]
+fn a_small_suffix_is_distinct_from_the_original_and_the_next_command() {
+    // At thumbnail scale the two extra strokes are each three pixels
+    // wide and two tall. The left and right edges alone look like noise.
+    let source = "color=c=black:s=320x180:r=5:d=8,\
+        drawbox=x=10:y=80:w=100:h=16:c=white:t=2:enable='lt(t,6)',\
+        drawbox=x=116:y=92:w=6:h=4:c=white:t=fill:enable='between(t,2,5.9)',\
+        drawbox=x=126:y=92:w=6:h=4:c=white:t=fill:enable='between(t,2,5.9)',\
+        drawbox=x=10:y=80:w=40:h=16:c=white:t=2:enable='gte(t,6)'";
+    assert_eq!(times("small-suffix", source), [0.0, 2.0, 6.0]);
+}

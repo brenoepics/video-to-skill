@@ -10,11 +10,19 @@ use super::{hash, Keyframe, FRAMES_DIR};
 const BUDGET: usize = 3;
 const MIN_EDGES: usize = 16;
 
-/// Count substantial changes to horizontal contrast. Differencing
-/// neighbouring pixels cancels a uniform brightness shift. At 160x90,
-/// two edges eight pixels tall can represent one terminal character.
+/// Differencing neighbouring pixels cancels a uniform brightness shift.
+fn edge_changed(a0: u8, a1: u8, b0: u8, b1: u8) -> bool {
+    let before = i16::from(a1) - i16::from(a0);
+    let after = i16::from(b1) - i16::from(b0);
+    before.abs_diff(after) >= 48
+}
+
+/// At 160x90, two edges eight pixels tall can represent one character.
+/// Shorter strokes can still have distinct tops and bottoms. Only scan
+/// vertically for borderline edits, leaving idle and dense frames cheap.
 fn changed_edges(a: &[u8], b: &[u8]) -> usize {
-    a.as_chunks::<THUMB_W>()
+    let horizontal: usize = a
+        .as_chunks::<THUMB_W>()
         .0
         .iter()
         .zip(b.as_chunks::<THUMB_W>().0)
@@ -22,14 +30,24 @@ fn changed_edges(a: &[u8], b: &[u8]) -> usize {
             row_a
                 .windows(2)
                 .zip(row_b.windows(2))
-                .filter(|(p, q)| {
-                    let before = i16::from(p[1]) - i16::from(p[0]);
-                    let after = i16::from(q[1]) - i16::from(q[0]);
-                    before.abs_diff(after) >= 48
-                })
+                .filter(|(p, q)| edge_changed(p[0], p[1], q[0], q[1]))
                 .count()
         })
-        .sum()
+        .sum();
+    if !(MIN_EDGES / 2..MIN_EDGES).contains(&horizontal) {
+        return horizontal;
+    }
+    // A one-pixel-wide blinking caret adds only two vertical edges.
+    let needed = (MIN_EDGES - horizontal).max(4);
+    let vertical = (THUMB_W..a.len())
+        .filter(|&i| edge_changed(a[i - THUMB_W], a[i], b[i - THUMB_W], b[i]))
+        .take(needed)
+        .count();
+    if vertical == needed {
+        MIN_EDGES
+    } else {
+        horizontal
+    }
 }
 
 /// Return extra sample indices in chronological order. Search backwards
@@ -88,4 +106,20 @@ pub(super) fn for_shot(
             hash: format!("{:016x}", hash::thumbnail_hash(frames[i].luma())),
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{changed_edges, MIN_EDGES, THUMB_W};
+
+    #[test]
+    fn a_narrow_caret_alone_cannot_use_vertical_support() {
+        let blank = vec![0; THUMB_W * 9];
+        let mut caret = blank.clone();
+        for y in 1..8 {
+            caret[y * THUMB_W + 12] = 255;
+        }
+        // Fourteen sides plus two tips would reach the threshold.
+        assert!(changed_edges(&blank, &caret) < MIN_EDGES);
+    }
 }
