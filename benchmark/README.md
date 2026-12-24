@@ -62,3 +62,61 @@ done
 python3 benchmark/paired.py .scratch/study/suite.json --mode skill \
   --model local --out .scratch/study/results.json
 ```
+
+## Verify execution on CSV tasks
+
+Use this mode on a disposable Linux worker with Python 3.10+, Bubblewrap,
+nested unprivileged user namespaces, /usr/bin/python3 and /usr/bin/prlimit.
+It **runs model-generated Python**. The extractor's sandbox and a second
+Bubblewrap namespace restrict the process to the runtime under /usr, private
+temporary storage and a fresh task directory. The child receives a clean
+environment, no network or host home, and resource limits. The verifier stays
+outside. A failed sandbox preflight aborts the benchmark. Do not weaken the
+sandbox to get a score. Only use a trusted extractor and worker.
+
+```sh
+cargo build --locked
+mkdir -p .scratch
+VTS_EXECUTION_TEST="$PWD/target/debug/vts-extract" python3 -m unittest discover -s benchmark
+python3 benchmark/transfer.py --extractor target/debug/vts-extract \
+  --model local --out .scratch/execution.json
+```
+
+The provider receives synthetic text only. Use the same endpoint and key
+options as above. Treat reports as untrusted data because they contain the
+generated programs. The runner never imports the programs into the scorer.
+
+The compiler freezes a synthetic v1 demonstration before folding in a v2
+demonstration with a different separator and status encoding. The examples
+are hand-authored procedure records. This isolates how a solver uses already
+compiled skills. Video perception and automatic skill activation are separate
+experiments.
+
+| Arm | Additional context |
+| --- | --- |
+| bare | None |
+| single | Original v1 skill and step text |
+| merged | Both versions in the compiled merged package |
+| routed | Only the example in that package matching the explicit task version |
+
+All arms get the same complete task specification, model and token limit.
+The runner rotates arm order, freezes a response for each distinct prompt,
+and replays it against fresh files. Each version has one replay case, a
+changed filename and target, reordered columns and stale output. The last
+three share a prompt. These are **four independent task prompts per arm**
+and eight state checks, with 16 model calls total. Count the usage on rows
+where reused is false to avoid double billing in analysis.
+
+Success requires exit zero, matching parsed CSV fields in order, unchanged
+inputs and decoys, and no extra files. The expected rows are specified by
+hand. The tests swap the two known-good demonstration programs to verify
+that the wrong result fails even with exit zero. Output files containing
+links, pipes or oversized data fail. The scorer measures final state and
+cannot detect changes that a program undoes before it exits.
+
+Report v1 retention separately from v2 gains. Scores are counts out of four
+per version, eight overall. Check expected_trials against rows before
+interpreting a checkpoint. Provider errors are recorded and cause nonzero
+exit. Timeouts, invalid answers, program errors and incorrect states count
+as unsuccessful trials. This small suite is a regression fixture, and
+results on held-out tutorial families are needed for general claims.
