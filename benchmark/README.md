@@ -4,6 +4,26 @@ The standalone Python 3.10+ runner `paired.py` needs no pip packages. It sends i
 
 Use a trusted manifest and a fresh output path. The chosen endpoint receives the task and skill text or JPEGs. Results include model predictions which can reproduce sensitive content. Keep private runs outside version control. Each pair makes two potentially billable calls.
 
+## Hosted results
+
+On 24 December 2026 we ran [the benchmark at 3d8dcff](https://github.com/brenoepics/video-to-skill/tree/3d8dcff/benchmark) on Linux with `claude-sonnet-5-6` and `gpt-6.3-astra`. Each model received 80 independent requests across two suites. The same [prompt](watch.py), three-image cap and execution rules applied to both methods. The runner alternated which method went first. Both providers saw identical JPEGs for each clip and method.
+
+| Model | Suite | Both passed | Only VTS passed | Only uniform passed | Neither passed |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Claude Sonnet 5.6 | Workflows | 18 | 5 | 0 | 1 |
+| Claude Sonnet 5.6 | Middle step | 14 | 2 | 0 | 0 |
+| GPT-6.3 Astra | Workflows | 18 | 5 | 1 | 0 |
+| GPT-6.3 Astra | Middle step | 14 | 2 | 0 | 0 |
+
+The [case records](hosted-results.jsonl) give the video hash, selected times in seconds, frozen commands and result on the changed workspace. Each line covers one model and clip. `bare` means uniformly spaced screenshots. `pass` requires the right paths **and** file contents. A nonzero exit is a `runtime_error`. A successful exit with the wrong files is a `wrong_state`.
+
+### What changed the outcome?
+
+- **A short first step.** In main case 2, `cp seed.txt demo` disappears at one second. The first uniform screenshot arrives at 1.67 seconds. Both models started with `mkdir store` and later tried to move a missing file. VTS captured the copy at time zero and both procedures passed.
+- **A one-character change.** In main case 4, `touch demo/a` is followed by `touch demo/ab`. VTS returned just two frames, at 0 and 2 seconds, missing the final step at 5 seconds. GPT recovered both filenames from the uniform frames. Neither model created both files with VTS.
+
+For a repeat, use the commands below without `--limit 1`, then run again with `--suite twins` and fresh output paths. Use the default seeds (731957 and 63091). Compare `summary.wins` and `summary.losses` alongside totals. Each model saw 12 workflow families and eight pairs of near-identical clips. These small, synthetic tests isolate screenshot selection. They cannot predict success on narrated desktop tutorials, native video inputs or arbitrary tasks.
+
 ## Run with Claude or OpenAI
 
 Set `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the runtime secret manager, then run the corresponding command from the repo root. Keep the key out of shell arguments, files and reports. The model IDs below are examples. Choose a vision model available to your account.
