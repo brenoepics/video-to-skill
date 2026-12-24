@@ -117,20 +117,10 @@ pub fn extract_action_track(
     };
     save_actions(bundle_dir, &track)?;
     manifest.tracks.actions = Some(ACTIONS_FILE.to_string());
+    manifest.tracks.stale_actions = None;
+    manifest.notes.retain(|note| !note.starts_with("actions:"));
     save_manifest(bundle_dir, &manifest)?;
     Ok(track)
-}
-
-/// Record in the manifest why an opted-in bundle has no action track;
-/// returns the note. Idempotent.
-pub fn record_unavailable(bundle_dir: &Path, reason: &str) -> Result<String> {
-    let mut manifest = load_manifest(bundle_dir)?;
-    let note = format!("actions: {reason}");
-    if !manifest.notes.contains(&note) {
-        manifest.notes.push(note.clone());
-        save_manifest(bundle_dir, &manifest)?;
-    }
-    Ok(note)
 }
 
 impl Cutter<'_> {

@@ -24,3 +24,4 @@ bin/
 skills-lock.json
 .scratch/
 RESEARCH.md
+__pycache__/

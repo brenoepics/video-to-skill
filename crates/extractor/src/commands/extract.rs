@@ -2,6 +2,7 @@ use std::path::Path;
 use std::time::Instant;
 
 use anyhow::{Context, Result};
+use vts_extract::actions;
 use vts_extract::asr::{self, whisper::WhisperEngine};
 use vts_extract::bundle::{self, Transcript, YtdlpDownloader};
 use vts_extract::deps::{self, Env, Presence, Tool};
@@ -67,7 +68,9 @@ pub fn run(input: &str, out: &str, actions_runner: Option<&str>) -> Result<()> {
 
     screen_text_stage(bundle_dir, m.source.title.as_deref());
     if let Some(runner) = actions_runner {
-        super::actions::extract_stage(bundle_dir, &tools, &env, runner);
+        super::actions::extract_stage(bundle_dir, &tools, &env, runner)?;
+    } else if !report.created {
+        actions::record_not_requested(bundle_dir)?;
     }
 
     let started = Instant::now();

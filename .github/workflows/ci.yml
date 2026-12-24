@@ -161,3 +161,6 @@ jobs:
         env:
           VTS_REQUIRE_ATSPI: ${{ runner.os == 'Linux' && '1' || '' }}
         run: cargo test --locked
+      - name: Paired benchmark tests (no provider)
+        if: runner.os == 'Linux'
+        run: python3 -m unittest discover -s benchmark

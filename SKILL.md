@@ -184,7 +184,9 @@ started it (the terminal once its output printed, the dialog once
 open), with the native still taken at the same moment. Then inspect
 frames *selectively* (never all of them):
 
-- Read each segment's keyframe once — for most videos that is enough.
+- Read each segment's keyframe once. For clips up to 15 seconds, also
+  inspect `interior_keyframes` in timestamp order together with the main
+  keyframe. A short-lived command can precede the settled result.
 - Grep the text track before re-watching to read on-screen text:
   `vts-extract text --bundle <bundle> --grep <pattern>` prints
   `t=<secs>\t<frame>\t<text>` for every OCR line matching the
@@ -208,7 +210,8 @@ frames *selectively* (never all of them):
   When `transcript_source` is `creator-captions` the speech text is the
   creator's own, not a guess — commands and identifiers still come from
   frames (evidence rule 2).
-- Budget: for videos under 15 min, at most ~2 images per segment
+- Budget: allow up to three images total for a short clip with one
+  segment. Otherwise, for videos under 15 min, use at most ~2 images per segment
   across all passes. For longer videos, triage segments by speech
   relevance and motion first. Details: [references/analysis-method.md](references/analysis-method.md).
 

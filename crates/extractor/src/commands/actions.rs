@@ -96,7 +96,7 @@ fn gigabytes(bytes: u64) -> String {
 }
 
 /// `extract --actions`: label the bundle, or note why it could not be.
-pub fn extract_stage(bundle_dir: &Path, tools: &Toolchain, env: &Env, runner: &str) {
+pub fn extract_stage(bundle_dir: &Path, tools: &Toolchain, env: &Env, runner: &str) -> Result<()> {
     let [detector, parameterizer] = idm_models();
     let outcome =
         if model_ready(&detector, &env.data_dir) && model_ready(&parameterizer, &env.data_dir) {
@@ -107,11 +107,11 @@ pub fn extract_stage(bundle_dir: &Path, tools: &Toolchain, env: &Env, runner: &s
             ))
         };
     if let Err(error) = outcome {
-        match actions::record_unavailable(bundle_dir, &format!("{error:#}")) {
-            Ok(note) => println!("! {note}"),
-            Err(err) => println!("! actions: {error:#}; also failed to note it: {err:#}"),
-        }
+        // Never assemble a timeline against a manifest we failed to invalidate.
+        let note = actions::record_unavailable(bundle_dir, &format!("{error:#}"))?;
+        println!("! {note}");
     }
+    Ok(())
 }
 
 fn run(
