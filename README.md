@@ -60,6 +60,20 @@ A transcript can miss a single character that changes what a command does. Here 
 
 See the [security model and download inventory](SECURITY.md).
 
+## Capture a screen before it changes
+
+For terminals that clear a command or menus that close quickly, try the optional local frame selector in a source build.
+
+```sh
+cargo build --locked
+target/debug/vts-extract settled tutorial.mp4 --cap 8 --out evidence > frames.json
+target/debug/vts-extract extract tutorial.mp4 --out bundle --settled
+```
+
+The first command after the build writes up to eight JPEGs into a new directory. The JSON includes source timestamps in seconds and relative filenames. Omit `--out` for timestamps alone. The last command adds `settled/frames.json` and images alongside the normal extraction. It preserves the original timeline and uses a numbered folder on repeat runs.
+
+By default the selector keeps the last sample before each of the seven largest local changes plus the final sample. It decodes the recording twice, scans grayscale thumbnails at up to 10 samples per second and uses presentation times for variable-rate video. Scrolling or animation can displace small edits. Use `--hz`, `--min-pixels` and `--after-change` on the standalone command to compare settings.
+
 ## Benchmarks
 
 ### Extraction speed
