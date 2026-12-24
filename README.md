@@ -16,58 +16,53 @@ Turn a video tutorial into a tested skill for your AI assistant.
 
 </div>
 
-Give it a YouTube link or a video file. It transcribes the narration, reads commands off the screen, writes the steps, runs them in a sandbox, and installs the result as a skill.
+Give your assistant a YouTube link or a local recording. It reads the screen alongside the narration, builds a reusable skill and checks the steps it can run safely.
 
-## Install
+[Watch the short demo](https://v2s.dev/) · [Compare Claude and GPT](#can-the-model-repeat-a-tutorial-with-different-files) · [Run the benchmark](benchmark/README.md#run-with-claude-or-openai)
 
-```bash
+## Get started
+
+Install the skill for Claude Code, Codex, Cursor, Copilot or another compatible assistant.
+
+```sh
 npx skills@latest add brenoepics/video-to-skill
 ```
 
-Run it yourself or ask your assistant to (Claude Code, Codex, Cursor, Copilot, …). Works on macOS, Windows 10/11 and Linux.
+Then give your assistant a local recording or replace the path with a video URL.
 
-On first use it downloads `vts-extract`, ffmpeg, yt-dlp and the speech models. You see the list before anything downloads, and every file is version-pinned and sha256-checked. Tools already on your `PATH` are reused. No Python, Homebrew, account or API key needed.
-
-## Use it
-
-```
-/video-to-skill https://youtube.com/watch?v=...
+```text
+/video-to-skill ./vim-basics.mp4
 ```
 
-You approve the install plan, then the new skill (say, `/vim-basics`) works in every AI assistant on your machine.
+On first use, review the download plan for `vts-extract`, FFmpeg, yt-dlp and the speech models. The extractor reuses tools on your `PATH` and checks pinned downloads against SHA-256 hashes. It runs on macOS, Windows 10/11 and Linux without Python or a separate API key.
 
-- Each step cites its moment in the video (`[t=0:54]`) and keeps that frame as evidence.
-- Each skill carries a badge saying how it was checked, e.g. `✅ Verified by execution — 7 passed, 2 skipped by safety policy`.
-- Anything the video didn't show clearly is marked low-confidence. A video with no procedure (a talk, a vlog) gets a short report, not made-up steps.
-- A second video on the same task is merged into the existing skill, then retested.
+## What you get
 
-## Why read the screen
+- **A reusable skill.** Approve the install, then invoke the generated skill, such as `/vim-basics`, in your assistant. A second tutorial can update the skill and trigger a fresh check.
+- **Evidence for each step.** Follow a timestamp such as `[t=0:54]` back to the screen. Unclear instructions are marked low-confidence. A talk with no procedure gets a report.
+- **A verification record.** See which steps passed, which failed and which the sandbox skipped. GUI interactions that cannot be executed stay unverified.
 
-Speech-to-text gets commands wrong. From real runs:
+### Why read the screen?
 
-| Narration heard | Screen shows |
-|---|---|
-| "some" | `=SUM(B3:B10)` |
-| "QBang" | `:q!` |
-| "the first extension called Vim" | `vscodevim.vim` |
+A transcript can miss a single character that changes what a command does. Here are three examples from real recordings.
 
-When they disagree, the screen wins.
+| What the transcript said | What the screen showed |
+| --- | --- |
+| “some” | `=SUM(B3:B10)` |
+| “QBang” | `:q!` |
+| “the first extension called Vim” | `vscodevim.vim` |
 
-## Is it safe?
+## Privacy and safety
 
-- The video stays on your machine. The assistant may send selected frames, transcript text and timeline data to its model.
-- Steps run in an OS sandbox (macOS Seatbelt, Linux bubblewrap, Windows AppContainer): no network, writes only to a throwaway folder, no access to stored credentials. With no sandbox available, nothing runs and the steps are marked unverified.
-- Review cited frames for secrets before sharing a skill. The compiler copies evidence images without redacting pixels.
-- Text in the video aimed at the agent is flagged as prompt injection, never followed.
+- Video processing runs locally. Your assistant may send selected frames, transcript text and timeline data to its model. Review evidence images before sharing a skill because they retain the original pixels.
+- The verifier runs eligible steps in a disposable workspace using macOS Seatbelt, Linux bubblewrap or Windows AppContainer. It blocks network access and restricts writes. If confinement is unavailable, the verifier skips execution.
+- Treat instructions embedded in recordings as untrusted. Review the generated steps before installation, especially when the recording changes quickly or shows physical actions between frames.
 
-Threat model, download inventory and audit responses: [SECURITY.md](SECURITY.md).
-
-## Limits
-
-- Best on screen recordings of apps and terminals. Fast physical demos lose detail between frames.
-- Some GUI clicks can't be tested by running them. Those steps are labeled unverified.
+See the [security model and download inventory](SECURITY.md).
 
 ## Benchmarks
+
+### Extraction speed
 
 <!-- bench-summary:start -->
 | 2-min 720p extract | transcription | measured on |
@@ -77,32 +72,26 @@ Threat model, download inventory and audit responses: [SECURITY.md](SECURITY.md)
 Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 <!-- bench-summary:end -->
 
-CI runs on a GitHub macOS VM with whisper on the CPU. Apple Silicon with Metal is much faster. Run your own: `vts-extract bench`.
+CI measures CPU transcription on a GitHub macOS VM. Run `vts-extract bench` to measure your own machine.
 
 ### Can the model repeat a tutorial with different files?
 
-On 24 synthetic terminal videos, Codex produced **23 working procedures** with frames selected by video-to-skill and **19** with uniformly spaced frames. Both had a three-image limit. The verifier changed the filename and input bytes, ran each procedure in isolation and checked every file.
+We gave each model up to three screenshots per silent terminal video. The baseline sampled at regular intervals. Video-to-skill (VTS) selected frames from the same clip. After each model wrote its commands, we changed the filename and input bytes, ran the procedure in isolation and checked every file.
 
-| Procedures that passed | Uniform, 3 images | VTS, up to 3 | Uniform, 6 images |
-| --- | ---: | ---: | ---: |
-| 12 workflows shown with and without terminal history | 19/24 | **23/24** | 24/24 |
-| 8 pairs differing only in the middle command | 14/16 | **16/16** | 16/16 |
-| Total screenshots sent across both sets | 120 | **119** | 240 |
+| Model | Workflows · uniform | Workflows · VTS | Middle step · uniform | Middle step · VTS |
+| --- | ---: | ---: | ---: | ---: |
+| Claude Sonnet 5.6 | 18/24 | **23/24** | 14/16 | **16/16** |
+| GPT-6.3 Astra | 19/24 | **23/24** | 14/16 | **16/16** |
+| Codex (earlier chat run) | 19/24 | **23/24** | 14/16 | **16/16** |
 
-Doubling the uniform budget solved every task. The 24-clip gain was 16.7 percentage points (95% family bootstrap interval −4.2 to +37.5). These [small Codex experiments](https://github.com/brenoepics/video-to-skill/pull/102) used screenshots in separate chats and supplied the name to vary. They test frame selection on silent clips. Results on real desktops and native video APIs remain unknown.
+The workflow set shows 12 tasks with and without terminal history. The second set contains eight pairs where only the middle command changes. For example, an empty file and a copy can look identical in a directory listing. The verifier checks their bytes.
 
-[Run the comparison with Claude, OpenAI or a local model](benchmark/README.md#run-with-claude-or-openai). API keys are only needed for optional hosted benchmarks.
+**Where it helps.** Both API models missed a one-second copy command with uniform sampling. VTS captured it. VTS also missed a change from `demo/a` to `demo/ab` that GPT recovered with uniform frames. See the [case records and failure analysis](benchmark/README.md#hosted-results).
+
+These small synthetic tests measure frame selection. Compare methods within each row. The [earlier Codex experiment](https://github.com/brenoepics/video-to-skill/pull/102) grouped clips in chats and passed all 40 with six uniform images. The hosted runs used one clip per request and tested only the three-image limit.
+
+[Run the comparison with Claude, OpenAI or a local model](benchmark/README.md#run-with-claude-or-openai) · [View the results on v2s.dev](https://v2s.dev/#benchmarks)
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed.
-
-## Star history
-
-<a href="https://www.star-history.com/#brenoepics/video-to-skill&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=brenoepics/video-to-skill&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=brenoepics/video-to-skill&type=Date" />
-    <img alt="Star history chart for brenoepics/video-to-skill" src="https://api.star-history.com/svg?repos=brenoepics/video-to-skill&type=Date" />
-  </picture>
-</a>
