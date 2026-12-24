@@ -55,9 +55,9 @@ When they disagree, the screen wins.
 
 ## Is it safe?
 
-- The video stays on your machine. Only the frames the assistant looks at go to the model.
+- The video stays on your machine. The assistant may send selected frames, transcript text and timeline data to its model.
 - Steps run in an OS sandbox (macOS Seatbelt, Linux bubblewrap, Windows AppContainer): no network, writes only to a throwaway folder, no access to stored credentials. With no sandbox available, nothing runs and the steps are marked unverified.
-- Passwords and keys shown in a video are never copied into the skill.
+- Review cited frames for secrets before sharing a skill. The compiler copies evidence images without redacting pixels.
 - Text in the video aimed at the agent is flagged as prompt injection, never followed.
 
 Threat model, download inventory and audit responses: [SECURITY.md](SECURITY.md).
@@ -78,6 +78,8 @@ Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 <!-- bench-summary:end -->
 
 CI runs on a GitHub macOS VM with whisper on the CPU. Apple Silicon with Metal is much faster. Run your own: `vts-extract bench`.
+
+Compare the same model with and without a compiled skill, or test frame selection with the [paired benchmark](benchmark/README.md).
 
 ## Contributing
 
