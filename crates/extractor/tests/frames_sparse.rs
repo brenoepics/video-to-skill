@@ -75,8 +75,12 @@ fn a_slow_scroll_alone_adds_no_evidence() {
         let width = 60 + (row * 37) % 200;
         write!(source, ",drawbox=x=10:y={y}:w={width}:h=6:c=white:t=fill").unwrap();
     }
-    source.push_str(",crop=320:180:0:'12*floor(t/2)'");
-    assert_eq!(times("scroll-only", &source), [0.0]);
+    let delayed = format!("{source},crop=320:180:0:'12*floor(t/2)'");
+    assert_eq!(times("scroll-only", &delayed), [0.0]);
+    // Movement on the first transition leaves the settled main frame
+    // after the opening sample. Neither side warrants an extra frame.
+    source.push_str(",crop=320:180:0:'12*floor((t+1)/2)'");
+    assert_eq!(times("opening-scroll", &source), [1.0]);
 }
 
 #[test]
@@ -90,4 +94,13 @@ fn many_small_additions_keep_the_final_result_within_budget() {
     let selected = times("bounded-edits", source);
     assert_eq!(selected.len(), 3);
     assert_eq!(selected.last(), Some(&8.0));
+}
+
+#[test]
+fn a_distinct_opening_command_is_not_lost_while_the_first_shot_settles() {
+    let source = "color=c=white:s=320x180:r=5:d=9,\
+        drawbox=x=10:y=80:w=120:h=20:c=black:t=2:enable='lt(t,1)',\
+        drawbox=x=10:y=80:w=64:h=20:c=black:t=2:enable='between(t,1,2.9)',\
+        drawbox=x=10:y=80:w=32:h=20:c=black:t=2:enable='gte(t,3)'";
+    assert_eq!(times("opening-edit", source), [0.0, 1.0, 3.0]);
 }
