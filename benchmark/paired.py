@@ -90,6 +90,10 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+class IncompleteResponse(ValueError):
+    """Only expose standard status labels, never arbitrary provider error bodies."""
+
+
 def predict(args, frames, prompt):
     headers = {"Content-Type": "application/json"}
     if args.key_env:
@@ -101,7 +105,9 @@ def predict(args, frames, prompt):
         result = json.load(response)
     choice = result["choices"][0]
     if choice.get("finish_reason") not in (None, "stop"):
-        raise ValueError("incomplete response")
+        reason = choice["finish_reason"]
+        safe = reason if reason in ("length", "content_filter", "tool_calls") else "other"
+        raise IncompleteResponse(safe)
     return choice["message"]["content"], result.get("usage", {})
 
 
@@ -155,6 +161,8 @@ def trial(args, arm, source, gold, task):
         text, row["usage"] = predict(args, frames, prompt)
         row["commands"] = parse(text)
         row.update(score(gold, row["commands"]))
+    except IncompleteResponse as exc:
+        row["error"] = f"inference_s: incomplete ({exc})"
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, IndexError, TypeError) as exc:
         row["error"] = f"{stage}: {type(exc).__name__} {getattr(exc, 'code', '')}".strip()
     row[stage] = time.monotonic() - start

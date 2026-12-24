@@ -46,3 +46,19 @@ Ordered F1 equals twice the longest common subsequence length divided by the tot
 Per-arm quality averages count failed attempts as zero. Timing and frame means use successful rows. Paired delta is mean VTS minus bare ordered F1 on complete pairs only. Inspect wins, ties, losses, errors and completion counts together. Any arm failure exits nonzero. Rows carry zero-based case and repetition, input digest, timing in seconds, predictions and provider usage when returned. Save the manifest, git revision, model revision, endpoint settings and hardware with each run. Repetitions of one clip are correlated. For claims across tutorials, average repeats within each tutorial and bootstrap whole tutorials.
 
 See also the [PR review and export measurements](../docs/pr-review.md) and [comparison of alternatives](../docs/competition.md).
+
+## Repeat the eight-task pilot
+
+The [pilot manifest](suite.json) changes arguments in eight public terminal recipes. These are familiar commands and hand-authored reference procedures. Results describe one model's use of those examples. They do not estimate the accuracy of a complete video-to-agent workflow.
+
+```sh
+mkdir -p .scratch/study
+cp benchmark/suite.json .scratch/study/
+for ir in crates/extractor/eval/term-*/procedure.json; do
+  name=$(basename "$(dirname "$ir")")
+  target/debug/vts-extract compile --bundle .scratch/study --ir "$ir" \
+    --out ".scratch/study/$name" || exit 1
+done
+python3 benchmark/paired.py .scratch/study/suite.json --mode skill \
+  --model local --out .scratch/study/results.json
+```

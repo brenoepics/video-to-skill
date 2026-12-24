@@ -89,6 +89,17 @@ class Scoring(unittest.TestCase):
     def test_refuse_unsafe_key_transport(self):
         import paired
         from unittest.mock import patch
-        with patch.dict("os.environ", {"TEST_TOKEN": "test"}), self.assertRaises(SystemExit):
+        with patch.dict("os.environ", {"TEST_TOKEN": "test"}), patch("sys.stderr"), self.assertRaises(SystemExit):
             paired.options(["suite.json", "--out", "r.json", "--model", "test",
                             "--key-env", "TEST_TOKEN", "--endpoint", "http://example.com"])
+
+    def test_truncation_is_diagnosed(self):
+        from unittest.mock import patch
+        import paired
+        args = paired.options(["suite.json", "--mode", "skill", "--model", "test",
+                               "--out", "r.json"])
+        with patch("urllib.request.build_opener") as opener:
+            response = opener.return_value.open.return_value.__enter__.return_value
+            response.read.return_value = b'{"choices":[{"finish_reason":"length"}]}'
+            row = paired.trial(args, "bare", "", [], "do nothing")
+            self.assertIn("length", row["error"])
