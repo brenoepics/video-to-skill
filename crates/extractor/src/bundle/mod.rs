@@ -77,6 +77,9 @@ pub struct Tracks {
     /// The opt-in action track; absent (not `null`) unless it was built.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub actions: Option<String>,
+    /// Evidence from a previous run, excluded from the current timeline.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stale_actions: Option<String>,
 }
 
 /// Load the manifest of an existing bundle.
