@@ -1,16 +1,14 @@
 """Paired command recovery from screenshots or compiled skills (Python 3.10+)."""
 import argparse
-import base64
 import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
 import tempfile
 import time
-import urllib.parse
-import urllib.request
 
+import providers
+from providers import IncompleteResponse, predict
 
 
 def score(gold, predicted):
@@ -77,38 +75,7 @@ TASK = (
 
 
 def request_body(model, frames, prompt=PROMPT):
-    content = [{"type": "text", "text": prompt}]
-    for frame in frames:
-        data = base64.b64encode(frame).decode("ascii")
-        content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + data}})
-    return {"model": model, "temperature": 0, "max_tokens": 256,
-            "messages": [{"role": "user", "content": content}]}
-
-
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-
-
-class IncompleteResponse(ValueError):
-    """Only expose standard status labels, never arbitrary provider error bodies."""
-
-
-def predict(args, frames, prompt):
-    headers = {"Content-Type": "application/json"}
-    if args.key_env:
-        headers["Authorization"] = "Bearer " + os.environ[args.key_env]
-    payload = json.dumps(request_body(args.model, frames, prompt)).encode()
-    request = urllib.request.Request(args.endpoint, data=payload, headers=headers)
-    opener = urllib.request.build_opener(NoRedirect)
-    with opener.open(request, timeout=300) as response:
-        result = json.load(response)
-    choice = result["choices"][0]
-    if choice.get("finish_reason") not in (None, "stop"):
-        reason = choice["finish_reason"]
-        safe = reason if reason in ("length", "content_filter", "tool_calls") else "other"
-        raise IncompleteResponse(safe)
-    return choice["message"]["content"], result.get("usage", {})
+    return providers.request_body(model, frames, prompt)
 
 
 def command(*argv):
@@ -119,7 +86,8 @@ def prepare(args, arm, video, root):
     if arm == "bare":
         duration = float(command("ffprobe", "-v", "error", "-show_entries",
                                  "format=duration", "-of", "csv=p=0", video))
-        times = [(i + 0.5) * duration / args.frames for i in range(args.frames)]
+        count = getattr(args, "bare_frames", None) or args.frames
+        times = [(i + 0.5) * duration / count for i in range(count)]
         images = [command("ffmpeg", "-v", "error", "-ss", str(t), "-i", video,
                           "-frames:v", "1", "-vf", "scale='min(1024,iw)':-2",
                           "-q:v", "3", "-f", "image2pipe", "-vcodec", "mjpeg", "-")
@@ -169,30 +137,19 @@ def trial(args, arm, source, gold, task):
     return row
 
 
-def validate_endpoint(parser, args):
-    if args.key_env and not os.getenv(args.key_env):
-        parser.error("missing API key")
-    endpoint = urllib.parse.urlsplit(args.endpoint)
-    local = endpoint.hostname in ("localhost", "127.0.0.1", "::1")
-    if not endpoint.hostname or not (endpoint.scheme == "https" or (local and endpoint.scheme == "http")):
-        parser.error("use HTTPS or local HTTP")
-
-
 def options(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--mode", choices=["frames", "skill"], default="frames")
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--endpoint", default="http://127.0.0.1:8080/v1/chat/completions")
-    parser.add_argument("--key-env", help="env var holding the bearer token")
+    providers.add_arguments(parser)
     parser.add_argument("--extractor", default="vts-extract")
     parser.add_argument("--frames", type=int, default=3)
     parser.add_argument("--repeat", type=int, default=1)
     args = parser.parse_args(argv)
     if min(args.frames, args.repeat) < 1:
         parser.error("frames and repeat must be positive")
-    validate_endpoint(parser, args)
+    providers.validate_endpoint(parser, args)
     if args.out.resolve() == args.manifest.resolve():
         parser.error("output would replace manifest")
     return args
@@ -225,7 +182,7 @@ def run(args):
         inputs.append((source, gold, digest.hexdigest(), task))
 
     pairs = []
-    report = dict(schema=1, model=args.model, mode=args.mode, repeat=args.repeat,
+    report = dict(schema=1, **providers.metadata(args), mode=args.mode, repeat=args.repeat,
                   manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
                   prompt=TASK if args.mode == "skill" else PROMPT, pairs=pairs)
     if args.mode == "frames":

@@ -34,7 +34,7 @@ class Watch(unittest.TestCase):
     @unittest.skipUnless(os.getenv("VTS_EXECUTION_TEST"), "Linux sandbox required")
     def test_compiled_templates_transfer(self):
         extractor = os.environ["VTS_EXECUTION_TEST"]
-        for case in watch.cases(17):
+        for case in watch.cases(17) + watch.twins(63091):
             watch.controls(extractor, case)
             answer = "\n".join("$ " + line.replace("demo", "ITEM") for line in case["commands"])
             with tempfile.TemporaryDirectory() as directory:
@@ -46,16 +46,16 @@ class Watch(unittest.TestCase):
             self.assertEqual(row["changed"], "pass")
 
     def test_provider_free_pair(self):
-        from argparse import Namespace
         import json
         from unittest.mock import patch
 
         case = watch.cases(91)[0]
-        args = Namespace(seed=91, model="mock", extractor="target/debug/vts-extract", frames=3)
         answer = "\n".join(c.replace("demo", "ITEM") for c in case["commands"])
         with tempfile.TemporaryDirectory() as d:
-            args.out = Path(d) / "out.json"
-            with patch("watch.cases", return_value=[case]), patch("watch.controls"), \
+            args = watch.options(["--model", "mock", "--extractor", "target/debug/vts-extract",
+                                  "--seed", "91", "--out", str(Path(d) / "out.json"),
+                                  "--bare-frames", "6", "--limit", "1"])
+            with patch("watch.cases", return_value=[case, case]), patch("watch.controls"), \
                  patch("watch.paired.predict", side_effect=[TimeoutError(), (answer, {})]) as call, \
                  patch("watch.replay", return_value="pass"):
                 self.assertEqual(watch.evaluate(args), 1)
@@ -63,6 +63,18 @@ class Watch(unittest.TestCase):
             self.assertEqual(report["summary"]["wins"], 1)
             self.assertEqual(report["pairs"][0]["bare"]["stage"], "predict")
             self.assertEqual(call.call_count, 2)
-            for request in call.call_args_list:
+            for request, budget in zip(call.call_args_list, (6, 3), strict=True):
                 self.assertEqual(request.args[2], watch.PROMPT)
-                self.assertLessEqual(len(request.args[1]), 3)
+                self.assertLessEqual(len(request.args[1]), budget)
+            self.assertEqual(len(call.call_args_list[0].args[1]), 6)
+
+    def test_twins_have_distinct_outcomes(self):
+        args = watch.options(["--suite", "twins", "--out", "r.json", "--model", "sample"])
+        cases = watch.twins(args.seed)
+        self.assertEqual(len(cases), 16)
+        for i in range(8):
+            a, b = [c for c in cases if c["family"] == i]
+            self.assertEqual(a["commands"][::2], b["commands"][::2])
+            self.assertEqual(a["durations"], b["durations"])
+            self.assertNotEqual(a["commands"][1], b["commands"][1])
+            self.assertNotEqual(watch.target(a, "x"), watch.target(b, "x"))

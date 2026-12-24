@@ -8,8 +8,9 @@ import tempfile
 import time
 
 import paired
+import providers
 import terminal
-from watch_cases import cases, render
+from watch_cases import cases, render, twins
 
 PROMPT = (
     "Write a reusable procedure from these chronological terminal screenshots. "
@@ -131,12 +132,13 @@ def summarize(pairs):
 
 
 def evaluate(args):
-    fixtures = cases(args.seed)
+    fixtures = (twins if args.suite == "twins" else cases)(args.seed)[:args.limit]
     for case in fixtures:
         controls(args.extractor, case)
     pairs = []
-    report = dict(schema=1, model=args.model, seed=args.seed, prompt=PROMPT,
-                  budget=args.frames, expected=len(fixtures), pairs=pairs)
+    report = dict(schema=1, **providers.metadata(args), seed=args.seed, prompt=PROMPT,
+                  suite=args.suite, budget=args.frames, bare_budget=args.bare_frames or args.frames,
+                  expected=len(fixtures), pairs=pairs)
     with tempfile.TemporaryDirectory() as directory:
         for i, case in enumerate(fixtures):
             video = Path(directory) / f"{i}.mp4"
@@ -157,15 +159,25 @@ def evaluate(args):
     return int(any(report["summary"][arm]["errors"] for arm in ("bare", "vts")))
 
 
-if __name__ == "__main__":
+def options(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--seed", type=int, default=731957)
+    providers.add_arguments(parser)
+    parser.add_argument("--suite", choices=["main", "twins"], default="main")
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--limit", type=int, help="run only the first N videos, two calls each")
+    parser.add_argument("--bare-frames", type=int, choices=range(1, 13),
+                        help="override the image budget for the uniform baseline only")
     parser.add_argument("--frames", type=int, default=3, choices=range(1, 13))
-    parser.add_argument("--endpoint", default="http://127.0.0.1:8080/v1/chat/completions")
-    parser.add_argument("--key-env")
     parser.add_argument("--extractor", default="vts-extract")
-    options = parser.parse_args()
-    paired.validate_endpoint(parser, options)
-    raise SystemExit(evaluate(options))
+    args = parser.parse_args(argv)
+    providers.validate_endpoint(parser, args)
+    if args.seed is None:
+        args.seed = 63091 if args.suite == "twins" else 731957
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be positive")
+    return args
+
+
+if __name__ == "__main__":
+    raise SystemExit(evaluate(options()))

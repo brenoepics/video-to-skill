@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 import paired
+import providers
 
 # All start with a single plain file seed.txt containing "start\n".
 SPEC = [
@@ -190,11 +191,9 @@ def evaluate(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--endpoint", default="http://127.0.0.1:8080/v1/chat/completions")
-    parser.add_argument("--key-env")
+    providers.add_arguments(parser)
     parser.add_argument("--extractor", default="vts-extract")
     parser.set_defaults(frames=3, repeat=1, mode="frames")
     options = parser.parse_args()
-    paired.validate_endpoint(parser, options)
+    providers.validate_endpoint(parser, options)
     raise SystemExit(evaluate(options))

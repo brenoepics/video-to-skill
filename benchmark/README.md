@@ -1,8 +1,41 @@
 # Does video-to-skill help the same model?
 
-The standalone Python 3.10+ runner `paired.py` needs no pip packages. It sends independent Chat Completions requests to one model, alternates arm order by case and repetition, and writes a JSON checkpoint after each pair. It never runs model output or installs a skill. The separate execution benchmarks below run restricted candidates in Linux confinement.
+The standalone Python 3.10+ runner `paired.py` needs no pip packages. It sends independent requests to one model, alternates arm order by case and repetition, and writes a JSON checkpoint after each pair. It never runs model output or installs a skill. The separate execution benchmarks below run restricted candidates in Linux confinement.
 
-Use a trusted manifest and a fresh output path. The chosen endpoint receives the task and skill text or JPEGs. Results include model predictions which can reproduce sensitive content. Keep private runs outside version control. The examples assume a local OpenAI-compatible endpoint on port 8080 with a model named `local`. For a hosted service supply `--endpoint https://…/v1/chat/completions --key-env OPENAI_API_KEY` and change the model. Each pair makes two potentially billable calls. The model must accept text content parts, temperature zero and max_tokens 256. Frame mode also requires JPEG data URLs.
+Use a trusted manifest and a fresh output path. The chosen endpoint receives the task and skill text or JPEGs. Results include model predictions which can reproduce sensitive content. Keep private runs outside version control. Each pair makes two potentially billable calls.
+
+## Run with Claude or OpenAI
+
+Set `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the runtime secret manager, then run the corresponding command from the repo root. Keep the key out of shell arguments, files and reports. The model IDs below are examples. Choose a vision model available to your account.
+
+The following smoke tests use **two requests per provider**. They run restricted file commands on a disposable Linux worker. Check the [sandbox prerequisites](#verify-execution-on-csv-tasks) and install FFmpeg and ffprobe with libx264, drawtext and a monospace font first. Sandbox controls run before model calls.
+
+```sh
+cargo build --locked
+mkdir -p .scratch
+python3 benchmark/watch.py --extractor target/debug/vts-extract \
+  --provider anthropic --model claude-sonnet-5-6 --limit 1 --out .scratch/claude-smoke.json
+python3 benchmark/watch.py --extractor target/debug/vts-extract \
+  --provider openai --model gpt-6.3-astra --limit 1 --out .scratch/openai-smoke.json
+```
+
+Remove `--limit 1` and choose a new output file for the 24-video run (48 requests).
+Compare `summary.bare.changed` and `summary.vts.changed` within each model.
+Use the same seed and model revision for each comparison.
+
+| Additional flags for `watch.py` | What changes | Requests for a full run |
+| --- | --- | ---: |
+| None | Uniform 3 versus VTS up to 3, seed 731957 | 48 |
+| `--suite twins` | 16 videos in pairs differing only in the middle step, seed 63091 | 32 |
+| `--bare-frames 6` | Double the uniform budget only | 48 |
+| `--suite twins --bare-frames 6` | Same budget check for the paired clips | 32 |
+
+Each run makes fresh requests on both sides. The [original comparison](https://github.com/brenoepics/video-to-skill/pull/102) grouped clips by condition in Codex chats. API runs send each clip separately, so scores can vary.
+
+All four runners (`watch.py`, `terminal.py`, `paired.py` and `transfer.py`) take the same provider flags.
+
+* `--provider anthropic` uses [Claude Messages](https://platform.claude.com/docs/en/build-with-claude/vision). `--provider openai` uses [OpenAI Responses](https://developers.openai.com/api/docs/guides/images-vision/) with `store=false`. Both use fixed HTTPS endpoints, provider sampling defaults and a 2,048-token output cap. Adjust with `--max-tokens` if a model needs more room for reasoning. HTTP 400, 401, 402, 403, 404 or 429 stops the hosted run. Checkpoint files may be partial.
+* Omitting `--provider` uses Chat Completions at `http://127.0.0.1:8080/v1/chat/completions`, temperature zero and a 256-token cap. The examples below assume a server with a model named `local`. Only this compatible mode accepts `--endpoint` and `--key-env`. Use a trusted server and a dedicated bearer token. No mode follows redirects.
 
 ## 1. Transfer from a compiled skill
 
@@ -177,7 +210,7 @@ different recordings for independent estimates.
 
 ## From a silent recording to a reusable procedure
 
-`watch.py` connects perception, authoring, compilation and execution. Use the Linux execution prerequisites above, a vision model and the extractor you want to evaluate. Each run makes 48 potentially billable calls and stores model answers locally.
+`watch.py` connects perception, authoring, compilation and execution. Use the Linux execution prerequisites above, a vision model and the extractor you want to evaluate. The default run makes 48 potentially billable calls and stores model answers locally.
 
 ```sh
 python3 benchmark/watch.py --extractor target/debug/vts-extract --model local \
@@ -185,7 +218,7 @@ python3 benchmark/watch.py --extractor target/debug/vts-extract --model local \
 ```
 
 * Twelve terminal workflows appear twice, once with persistent history and once with the screen cleared between commands. The seed determines order, timing, theme and size. Each clip is rendered locally. Changing the seed retains the same workflows.
-* The bare model gets uniformly spaced images. VTS selects up to the same cap. Both get identical instructions to replace a specified filename stem with ITEM. Neither sees expected commands, final paths or file contents. This measures parameter substitution given the variable name. It does not measure automatic parameter discovery or native video APIs.
+* The bare model gets uniformly spaced images. VTS selects up to the same cap by default. Both get identical instructions to replace a specified filename stem with ITEM. Neither sees expected commands, final paths or file contents. This measures parameter substitution given the variable name. It does not measure automatic parameter discovery or native video APIs.
 * Both answers pass through the same five-operation allowlist and Rust compiler. One literal shell prompt prefix per line is accepted. Each compiled step must round-trip exactly. The evidence list records what the model saw. This wrapper supplies the package structure and a low confidence label.
 * After freezing both templates, a deterministic binder substitutes the original stem and a new stem derived from the video digest. A second sandbox replay changes the bytes of seed.txt too. The verifier requires an exact tree, unchanged seed and byte-identical copies. Before inference, every case must accept the reference and reject the unchanged demo on a new stem.
 * Compare `changed` first. `original` and `exact` distinguish a runnable replay from literal transcription. The paired wins and losses use changed workspaces. Missing procedures and request failures remain in the denominator. Inspect errors even on a nonzero exit. A checkpoint is complete only when `summary.total == expected`. The 24 observations share 12 families.

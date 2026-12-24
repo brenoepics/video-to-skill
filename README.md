@@ -79,7 +79,19 @@ Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 
 CI runs on a GitHub macOS VM with whisper on the CPU. Apple Silicon with Metal is much faster. Run your own: `vts-extract bench`.
 
-Compare the same model with and without a compiled skill, or test frame selection with the [paired benchmark](benchmark/README.md).
+### Can the model repeat a tutorial with different files?
+
+On 24 synthetic terminal videos, Codex produced **23 working procedures** with frames selected by video-to-skill and **19** with uniformly spaced frames. Both had a three-image limit. The verifier changed the filename and input bytes, ran each procedure in isolation and checked every file.
+
+| Procedures that passed | Uniform, 3 images | VTS, up to 3 | Uniform, 6 images |
+| --- | ---: | ---: | ---: |
+| 12 workflows shown with and without terminal history | 19/24 | **23/24** | 24/24 |
+| 8 pairs differing only in the middle command | 14/16 | **16/16** | 16/16 |
+| Total screenshots sent across both sets | 120 | **119** | 240 |
+
+Doubling the uniform budget solved every task. The 24-clip gain was 16.7 percentage points (95% family bootstrap interval −4.2 to +37.5). These [small Codex experiments](https://github.com/brenoepics/video-to-skill/pull/102) used screenshots in separate chats and supplied the name to vary. They test frame selection on silent clips. Results on real desktops and native video APIs remain unknown.
+
+[Run the comparison with Claude, OpenAI or a local model](benchmark/README.md#run-with-claude-or-openai). API keys are only needed for optional hosted benchmarks.
 
 ## Contributing
 
