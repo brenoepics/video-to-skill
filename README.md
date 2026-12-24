@@ -67,7 +67,7 @@ See the [security model and download inventory](SECURITY.md).
 <!-- bench-summary:start -->
 | 2-min 720p extract | transcription | measured on |
 | --- | --- | --- |
-| 3.1s wall · 38.3x realtime | 2.1x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
+| 3.8s wall · 31.8x realtime | 2.2x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
 
 Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 <!-- bench-summary:end -->
