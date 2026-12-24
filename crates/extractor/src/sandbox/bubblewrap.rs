@@ -61,6 +61,11 @@ pub fn bwrap_args(c: &Confinement, command: &[String]) -> Result<Vec<String>> {
         "--bind",
         &workspace,
         &workspace,
+        // The private tmpfs is writable by default. Seal it only after
+        // creating mount points for any nested workspace or temp dir.
+        // This remount is non-recursive, preserving those writable binds.
+        "--remount-ro",
+        &home,
         "--chdir",
         &workspace,
         "--",
@@ -123,6 +128,9 @@ mod tests {
             .position(|w| w[0] == "--bind" && w[1] == "/home/u/ws")
             .expect("workspace bind");
         assert!(ws > tmpfs, "workspace bind must come after the home tmpfs");
+        let seal = index_of(&a, "--remount-ro");
+        assert!(seal > ws);
+        assert_eq!(a[seal + 1], "/home/u");
     }
 
     #[test]

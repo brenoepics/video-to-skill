@@ -17,6 +17,7 @@ mod plan;
 pub mod region;
 mod sample;
 mod scroll;
+mod sparse;
 mod ssim;
 mod subdivide;
 
@@ -82,8 +83,9 @@ pub struct Shot {
     /// The state's evidence frame: the first steady second after the
     /// change that started it.
     pub keyframe: Keyframe,
-    /// Periodic keyframes inside long shots (one per subdivision
-    /// interval), width-bounded, no native variants.
+    /// Width-bounded additional evidence, with no native variants.
+    /// Periodic in long shots. In sparse short clips, a local edit
+    /// can be captured even at shot start, before the settled frame.
     #[serde(default)]
     pub interior_keyframes: Vec<Keyframe>,
     /// The part of the keyframe's moment that changed since the

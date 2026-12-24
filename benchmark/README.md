@@ -1,0 +1,224 @@
+# Does video-to-skill help the same model?
+
+The standalone Python 3.10+ runner `paired.py` needs no pip packages. It sends independent requests to one model, alternates arm order by case and repetition, and writes a JSON checkpoint after each pair. It never runs model output or installs a skill. The separate execution benchmarks below run restricted candidates in Linux confinement.
+
+Use a trusted manifest and a fresh output path. The chosen endpoint receives the task and skill text or JPEGs. Results include model predictions which can reproduce sensitive content. Keep private runs outside version control. Each pair makes two potentially billable calls.
+
+## Run with Claude or OpenAI
+
+Set `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the runtime secret manager, then run the corresponding command from the repo root. Keep the key out of shell arguments, files and reports. The model IDs below are examples. Choose a vision model available to your account.
+
+The following smoke tests use **two requests per provider**. They run restricted file commands on a disposable Linux worker. Check the [sandbox prerequisites](#verify-execution-on-csv-tasks) and install FFmpeg and ffprobe with libx264, drawtext and a monospace font first. Sandbox controls run before model calls.
+
+```sh
+cargo build --locked
+mkdir -p .scratch
+python3 benchmark/watch.py --extractor target/debug/vts-extract \
+  --provider anthropic --model claude-sonnet-5-6 --limit 1 --out .scratch/claude-smoke.json
+python3 benchmark/watch.py --extractor target/debug/vts-extract \
+  --provider openai --model gpt-6.3-astra --limit 1 --out .scratch/openai-smoke.json
+```
+
+Remove `--limit 1` and choose a new output file for the 24-video run (48 requests).
+Compare `summary.bare.changed` and `summary.vts.changed` within each model.
+Use the same seed and model revision for each comparison.
+
+| Additional flags for `watch.py` | What changes | Requests for a full run |
+| --- | --- | ---: |
+| None | Uniform 3 versus VTS up to 3, seed 731957 | 48 |
+| `--suite twins` | 16 videos in pairs differing only in the middle step, seed 63091 | 32 |
+| `--bare-frames 6` | Double the uniform budget only | 48 |
+| `--suite twins --bare-frames 6` | Same budget check for the paired clips | 32 |
+
+Each run makes fresh requests on both sides. The [original comparison](https://github.com/brenoepics/video-to-skill/pull/102) grouped clips by condition in Codex chats. API runs send each clip separately, so scores can vary.
+
+All four runners (`watch.py`, `terminal.py`, `paired.py` and `transfer.py`) take the same provider flags.
+
+* `--provider anthropic` uses [Claude Messages](https://platform.claude.com/docs/en/build-with-claude/vision). `--provider openai` uses [OpenAI Responses](https://developers.openai.com/api/docs/guides/images-vision/) with `store=false`. Both use fixed HTTPS endpoints, provider sampling defaults and a 2,048-token output cap. Adjust with `--max-tokens` if a model needs more room for reasoning. HTTP 400, 401, 402, 403, 404 or 429 stops the hosted run. Checkpoint files may be partial.
+* Omitting `--provider` uses Chat Completions at `http://127.0.0.1:8080/v1/chat/completions`, temperature zero and a 256-token cap. The examples below assume a server with a model named `local`. Only this compatible mode accepts `--endpoint` and `--key-env`. Use a trusted server and a dedicated bearer token. No mode follows redirects.
+
+## 1. Transfer from a compiled skill
+
+Run from the repo root. The example compiles a checked-in, human-authored evaluation procedure, then changes the requested Docker tag from `app` to `cedar`. Docker is unnecessary.
+
+```sh
+cargo build --locked
+mkdir -p .scratch
+cp benchmark/transfer.json .scratch/
+target/debug/vts-extract compile --bundle .scratch \
+  --ir crates/extractor/eval/term-docker-build/procedure.json \
+  --out .scratch/term-docker-build
+python3 benchmark/paired.py .scratch/transfer.json --mode skill \
+  --model local --repeat 2 --out .scratch/transfer-results.json
+```
+
+Replace [transfer.json](transfer.json) with a list of your own task, skill and commands records. Paths resolve relative to the manifest. Freeze each generated package before choosing unseen values. Both arms see the same task. Only VTS gets SKILL.md followed by sibling steps/*.md in filename order. Gold commands stay in the scorer. This measures forced use and literal plan quality. Automatic skill discovery, generation cost, tools and execution success remain separate questions. See the [research plan](../docs/research.md) for independent outcome checks.
+
+## 2. Isolate frame selection
+
+With FFmpeg and ffprobe on PATH (demo generation needs drawtext, a monospace font and libx264), run
+
+```sh
+python3 benchmark/demo.py .scratch/demo
+python3 benchmark/paired.py .scratch/demo/cases.json --model local \
+  --extractor target/debug/vts-extract --frames 3 --repeat 2 \
+  --out .scratch/frame-results.json
+python3 -m unittest discover -s benchmark
+```
+
+Each case looks like `{"video":"clip.mp4","commands":["git status","git diff"]}`. Use silent terminal recordings. Include idle screens with an empty list. The demo has four small synthetic clips with strong background changes, including a short intermediate command. It is a smoke test.
+
+* Bare uses the midpoint of each equal time bin. VTS runs fresh extraction and selects timestamp-sorted, distinct keyframe instants including interior frames. If over budget it uses the midpoint index of each equal bin in that list. Both use the same maximum image count, 1024px width limit, JPEG quality and prompt. VTS can use fewer images. Inspect actual counts and provider usage.
+* This isolates visual selection. Neither arm sees speech, OCR text or native video. Direct video APIs may process audio or adaptively inspect more frames. These scores cannot rank those products.
+* Preparation includes subprocess startup and fresh bundle cleanup. Separate FFmpeg seeks in the baseline and optional extractor stages affect timing. Use release builds, a quiet machine and a fixed toolchain for performance claims.
+
+### Check command exposure before inference
+
+Run `python3 benchmark/exposure.py --extractor target/debug/vts-extract --frames 3`.
+It regenerates the demo, loads the actual selected JPEGs and prints JSON.
+A command is exposed if any selected timestamp falls in its known
+half-open display interval. This measures opportunity to see the command.
+It cannot tell whether the JPEG is legible or the model read it correctly.
+
+On Linux with FFmpeg 7.1.5 and a three-image cap, the four synthetic clips yielded
+
+| Clip | Uniform | VTS at 1eeb518 | VTS with extra evidence | New VTS seconds |
+| --- | ---: | ---: | ---: | --- |
+| steady | 2/2 | 2/2 | 2/2 | 0, 3 |
+| brief | 2/3 | 2/3 | 3/3 | 0, 2, 3 |
+| late | 2/3 | 1/3 | 3/3 | 0, 6, 8 |
+| idle (images used) | 3 | 1 | 1 | 0 |
+
+For clips within one subdivision interval (15 seconds by default) with
+fewer than three primary frames, VTS checks local contrast changes in
+existing thumbnails. A supplemental image may precede the settled frame
+in its shot. Sort by timestamp before presenting evidence. Extra images
+can increase export and OCR work. Very small edits, events between sample
+ticks and edits during scrolling can still be missed. The demo motivated
+the heuristic, so rerun on independent recordings before generalizing.
+
+## Read the report
+
+Ordered F1 equals twice the longest common subsequence length divided by the total number of gold and predicted commands. Blank lines and outer whitespace on predictions are ignored. Case, punctuation, extra prose, duplicates and ordering matter. Two empty lists score one. Only an explicit `NONE` means abstention. Exact requires list equality. Equivalent shell spellings may score differently.
+
+Per-arm quality averages count failed attempts as zero. Timing and frame means use successful rows. Paired delta is mean VTS minus bare ordered F1 on complete pairs only. Inspect wins, ties, losses, errors and completion counts together. Any arm failure exits nonzero. Rows carry zero-based case and repetition, input digest, timing in seconds, predictions and provider usage when returned. Save the manifest, git revision, model revision, endpoint settings and hardware with each run. Repetitions of one clip are correlated. For claims across tutorials, average repeats within each tutorial and bootstrap whole tutorials.
+
+See also the [PR review and export measurements](../docs/pr-review.md) and [comparison of alternatives](../docs/competition.md).
+
+## Repeat the eight-task pilot
+
+The [pilot manifest](suite.json) changes arguments in eight public terminal recipes. These are familiar commands and hand-authored reference procedures. Results describe one model's use of those examples. They do not estimate the accuracy of a complete video-to-agent workflow.
+
+```sh
+mkdir -p .scratch/study
+cp benchmark/suite.json .scratch/study/
+for ir in crates/extractor/eval/term-*/procedure.json; do
+  name=$(basename "$(dirname "$ir")")
+  target/debug/vts-extract compile --bundle .scratch/study --ir "$ir" \
+    --out ".scratch/study/$name" || exit 1
+done
+python3 benchmark/paired.py .scratch/study/suite.json --mode skill \
+  --model local --out .scratch/study/results.json
+```
+
+## Verify execution on CSV tasks
+
+Use this mode on a disposable Linux worker with Python 3.10+, Bubblewrap,
+nested unprivileged user namespaces, /usr/bin/python3 and /usr/bin/prlimit.
+It **runs model-generated Python**. The extractor's sandbox and a second
+Bubblewrap namespace restrict the process to the runtime under /usr, private
+temporary storage and a fresh task directory. The child receives a clean
+environment, no network or host home, and resource limits. The verifier stays
+outside. A failed sandbox preflight aborts the benchmark. Do not weaken the
+sandbox to get a score. Only use a trusted extractor and worker.
+
+```sh
+cargo build --locked
+mkdir -p .scratch
+VTS_EXECUTION_TEST="$PWD/target/debug/vts-extract" python3 -m unittest discover -s benchmark
+python3 benchmark/transfer.py --extractor target/debug/vts-extract \
+  --model local --out .scratch/execution.json
+```
+
+The provider receives synthetic text only. Use the same endpoint and key
+options as above. Treat reports as untrusted data because they contain the
+generated programs. The runner never imports the programs into the scorer.
+
+The compiler freezes a synthetic v1 demonstration before folding in a v2
+demonstration with a different separator and status encoding. The examples
+are hand-authored procedure records. This isolates how a solver uses already
+compiled skills. Video perception and automatic skill activation are separate
+experiments.
+
+| Arm | Additional context |
+| --- | --- |
+| bare | None |
+| single | Original v1 skill and step text |
+| merged | Both versions in the compiled merged package |
+| routed | Only the example in that package matching the explicit task version |
+
+All arms get the same complete task specification, model and token limit.
+The runner rotates arm order, freezes a response for each distinct prompt,
+and replays it against fresh files. Each version has one replay case, a
+changed filename and target, reordered columns and stale output. The last
+three share a prompt. These are **four independent task prompts per arm**
+and eight state checks, with 16 model calls total. Count the usage on rows
+where reused is false to avoid double billing in analysis.
+
+Success requires exit zero, matching parsed CSV fields in order, unchanged
+inputs and decoys, and no extra files. The expected rows are specified by
+hand. The tests swap the two known-good demonstration programs to verify
+that the wrong result fails even with exit zero. Output files containing
+links, pipes or oversized data fail. The scorer measures final state and
+cannot detect changes that a program undoes before it exits.
+
+Report v1 retention separately from v2 gains. Scores are counts out of four
+per version, eight overall. Check expected_trials against rows before
+interpreting a checkpoint. Provider errors are recorded and cause nonzero
+exit. Timeouts, invalid answers, program errors and incorrect states count
+as unsuccessful trials. This small suite is a regression fixture, and
+results on held-out tutorial families are needed for general claims.
+
+## Execute commands recovered from video
+
+```sh
+python3 benchmark/terminal.py --extractor target/debug/vts-extract \
+  --model local --out .scratch/terminal.json
+```
+
+Use the same isolated Linux setup as the CSV test with a vision-capable
+endpoint and FFmpeg fixture dependencies. This generates eight silent
+terminal clips with up to three commands, light and dark themes, and varied
+command durations. Both arms use the same transcription prompt and three-image
+cap as the frame test. The model sees only the selected images and prompt.
+For the newer selector use an extractor containing the changes in PR #100.
+
+The runner verifies the known sequence and an empty negative control on
+every case before making 16 requests. It starts each execution with a fresh
+directory containing seed.txt. It accepts only mkdir, cd, touch, cp and mv
+with simple relative paths, fixed argument counts and no options. After
+validation it runs the sequence inside the extractor sandbox and a separate
+Bubblewrap namespace. Only exit zero and the expected final directory tree
+with matching file contents count as success. See state_passes in the final
+JSON and each arm's state field for details. An interrupted run may contain
+transcription scores only. Compare exact command recovery and execution
+separately because different commands can yield the same result.
+
+These eight cases were first used to evaluate the selector after development
+on demo.py. Once used for tuning, treat them as regression cases. Reserve
+different recordings for independent estimates.
+
+## From a silent recording to a reusable procedure
+
+`watch.py` connects perception, authoring, compilation and execution. Use the Linux execution prerequisites above, a vision model and the extractor you want to evaluate. The default run makes 48 potentially billable calls and stores model answers locally.
+
+```sh
+python3 benchmark/watch.py --extractor target/debug/vts-extract --model local \
+  --seed 731957 --frames 3 --out .scratch/watch.json
+```
+
+* Twelve terminal workflows appear twice, once with persistent history and once with the screen cleared between commands. The seed determines order, timing, theme and size. Each clip is rendered locally. Changing the seed retains the same workflows.
+* The bare model gets uniformly spaced images. VTS selects up to the same cap by default. Both get identical instructions to replace a specified filename stem with ITEM. Neither sees expected commands, final paths or file contents. This measures parameter substitution given the variable name. It does not measure automatic parameter discovery or native video APIs.
+* Both answers pass through the same five-operation allowlist and Rust compiler. One literal shell prompt prefix per line is accepted. Each compiled step must round-trip exactly. The evidence list records what the model saw. This wrapper supplies the package structure and a low confidence label.
+* After freezing both templates, a deterministic binder substitutes the original stem and a new stem derived from the video digest. A second sandbox replay changes the bytes of seed.txt too. The verifier requires an exact tree, unchanged seed and byte-identical copies. Before inference, every case must accept the reference and reject the unchanged demo on a new stem.
+* Compare `changed` first. `original` and `exact` distinguish a runnable replay from literal transcription. The paired wins and losses use changed workspaces. Missing procedures and request failures remain in the denominator. Inspect errors even on a nonzero exit. A checkpoint is complete only when `summary.total == expected`. The 24 observations share 12 families.

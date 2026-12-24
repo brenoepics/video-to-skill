@@ -36,6 +36,12 @@ pub fn plan_shots(inputs: &Inputs) -> (Vec<Shot>, Vec<FrameRequest>) {
         bundle_dir,
         config,
     } = *inputs;
+    // Within one interval there are no periodic frames to displace.
+    let extra = if media.duration_secs <= config.subdivision_interval_secs {
+        super::sparse::supplements(sampled, states)
+    } else {
+        Vec::new()
+    };
     let mut shots = Vec::with_capacity(states.len());
     let mut requests = Vec::new();
     for (index, state) in states.iter().enumerate() {
@@ -74,16 +80,20 @@ pub fn plan_shots(inputs: &Inputs) -> (Vec<Shot>, Vec<FrameRequest>) {
             evidence.timestamp_secs,
             bundle_dir.join(&native_rel),
         ));
-        let interior_keyframes = subdivide::plan_interior_keyframes(
-            &subdivide::ShotSpan {
-                index,
-                start_secs,
-                end_secs,
-                main_keyframe_secs: evidence.timestamp_secs,
-                samples: &sampled[state.start..end],
-            },
-            config,
-        );
+        let interior_keyframes = if extra.is_empty() {
+            subdivide::plan_interior_keyframes(
+                &subdivide::ShotSpan {
+                    index,
+                    start_secs,
+                    end_secs,
+                    main_keyframe_secs: evidence.timestamp_secs,
+                    samples: &sampled[state.start..end],
+                },
+                config,
+            )
+        } else {
+            super::sparse::for_shot(index, sampled, state.start..end, &extra)
+        };
         requests.extend(interior_keyframes.iter().map(|kf| {
             FrameRequest::bounded(
                 kf.timestamp_secs,

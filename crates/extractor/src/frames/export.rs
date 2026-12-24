@@ -1,11 +1,9 @@
 //! Keyframe export: agent-readable JPEGs (bounded width), native-
 //! resolution stills, and native-resolution crops of one rectangle.
 //!
-//! One ffmpeg process exports one frame; a single export is dominated by
-//! process startup plus the decode from the preceding keyframe, so
-//! batches run several processes at once. Every frame is still produced
-//! by the same command, so batched output is byte-identical to lone
-//! exports and independent of scheduling.
+//! Adjacent requests for the same moment share a seek and decode. Each
+//! output keeps its own filter and encoder settings. Independent seeks
+//! run concurrently.
 
 use std::num::NonZeroUsize;
 use std::path::{Path, PathBuf};
@@ -96,18 +94,27 @@ impl FrameRequest {
 
 /// Export one frame as the request describes.
 pub fn export_frame(tools: &Toolchain, media: &Path, request: &FrameRequest) -> Result<()> {
-    let timestamp_secs = request.timestamp_secs;
+    export_group(tools, media, std::slice::from_ref(request))
+}
+
+fn export_group(tools: &Toolchain, media: &Path, requests: &[FrameRequest]) -> Result<()> {
+    let Some(first) = requests.first() else {
+        return Ok(());
+    };
+    let timestamp_secs = first.timestamp_secs;
     let mut cmd = std::process::Command::new(&tools.ffmpeg);
     cmd.args(["-y", "-v", "error", "-ss", &format!("{timestamp_secs:.3}")])
         .arg("-i")
-        .arg(media)
-        .args(["-frames:v", "1"]);
-    if let Some(filter) = request.filter() {
-        cmd.args(["-vf", &filter]);
+        .arg(media);
+    for request in requests {
+        cmd.args(["-frames:v", "1"]);
+        if let Some(filter) = request.filter() {
+            cmd.args(["-vf", &filter]);
+        }
+        // -q:v 3: high-quality JPEG, ~100-300 KB at 1024px — the documented
+        // per-frame size budget for agent consumption.
+        cmd.args(["-q:v", "3"]).arg(&request.dest);
     }
-    // -q:v 3: high-quality JPEG, ~100-300 KB at 1024px — the documented
-    // per-frame size budget for agent consumption.
-    cmd.args(["-q:v", "3"]).arg(&request.dest);
     let output = cmd.output().context("running ffmpeg frame export")?;
     if !output.status.success() {
         bail!(
@@ -123,21 +130,34 @@ pub fn export_frame(tools: &Toolchain, media: &Path, request: &FrameRequest) -> 
 /// messages don't depend on which process finished first.
 pub fn export_frames(tools: &Toolchain, media: &Path, requests: &[FrameRequest]) -> Result<()> {
     let parallelism = std::thread::available_parallelism().map_or(1, NonZeroUsize::get);
-    let workers = worker_count(parallelism, requests.len());
+    // Bound the number of simultaneous encoders even for an arbitrary
+    // frame-at batch. A typical shot needs a still, a preview and crops.
+    let groups: Vec<_> = requests
+        .chunk_by(|a, b| a.timestamp_secs.to_bits() == b.timestamp_secs.to_bits())
+        .flat_map(|run| run.chunks(4))
+        .collect();
+    let workers = worker_count(parallelism, groups.len());
     let next = AtomicUsize::new(0);
     let failures: Mutex<Vec<(usize, anyhow::Error)>> = Mutex::new(Vec::new());
     std::thread::scope(|scope| {
         for _ in 0..workers {
             scope.spawn(|| loop {
                 let index = next.fetch_add(1, Ordering::Relaxed);
-                let Some(request) = requests.get(index) else {
+                let Some(group) = groups.get(index) else {
                     break;
                 };
-                if let Err(err) = export_frame(tools, media, request) {
-                    failures
-                        .lock()
-                        .unwrap_or_else(PoisonError::into_inner)
-                        .push((index, err));
+                // A bad destination can abort all outputs in ffmpeg. Retry
+                // individually to keep valid siblings and the first error.
+                if group.len() > 1 && export_group(tools, media, group).is_ok() {
+                    continue;
+                }
+                for request in *group {
+                    if let Err(err) = export_frame(tools, media, request) {
+                        failures
+                            .lock()
+                            .unwrap_or_else(PoisonError::into_inner)
+                            .push((index, err));
+                    }
                 }
             });
         }

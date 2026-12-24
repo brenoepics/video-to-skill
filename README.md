@@ -55,9 +55,9 @@ When they disagree, the screen wins.
 
 ## Is it safe?
 
-- The video stays on your machine. Only the frames the assistant looks at go to the model.
+- The video stays on your machine. The assistant may send selected frames, transcript text and timeline data to its model.
 - Steps run in an OS sandbox (macOS Seatbelt, Linux bubblewrap, Windows AppContainer): no network, writes only to a throwaway folder, no access to stored credentials. With no sandbox available, nothing runs and the steps are marked unverified.
-- Passwords and keys shown in a video are never copied into the skill.
+- Review cited frames for secrets before sharing a skill. The compiler copies evidence images without redacting pixels.
 - Text in the video aimed at the agent is flagged as prompt injection, never followed.
 
 Threat model, download inventory and audit responses: [SECURITY.md](SECURITY.md).
@@ -72,12 +72,26 @@ Threat model, download inventory and audit responses: [SECURITY.md](SECURITY.md)
 <!-- bench-summary:start -->
 | 2-min 720p extract | transcription | measured on |
 | --- | --- | --- |
-| 3.5s wall · 34.0x realtime | 3.0x realtime | Apple M2 Pro (Virtual) (5 cores, whisper on cpu) |
+| 4.1s wall · 29.5x realtime | 1.7x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
 
 Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 <!-- bench-summary:end -->
 
 CI runs on a GitHub macOS VM with whisper on the CPU. Apple Silicon with Metal is much faster. Run your own: `vts-extract bench`.
+
+### Can the model repeat a tutorial with different files?
+
+On 24 synthetic terminal videos, Codex produced **23 working procedures** with frames selected by video-to-skill and **19** with uniformly spaced frames. Both had a three-image limit. The verifier changed the filename and input bytes, ran each procedure in isolation and checked every file.
+
+| Procedures that passed | Uniform, 3 images | VTS, up to 3 | Uniform, 6 images |
+| --- | ---: | ---: | ---: |
+| 12 workflows shown with and without terminal history | 19/24 | **23/24** | 24/24 |
+| 8 pairs differing only in the middle command | 14/16 | **16/16** | 16/16 |
+| Total screenshots sent across both sets | 120 | **119** | 240 |
+
+Doubling the uniform budget solved every task. The 24-clip gain was 16.7 percentage points (95% family bootstrap interval −4.2 to +37.5). These [small Codex experiments](https://github.com/brenoepics/video-to-skill/pull/102) used screenshots in separate chats and supplied the name to vary. They test frame selection on silent clips. Results on real desktops and native video APIs remain unknown.
+
+[Run the comparison with Claude, OpenAI or a local model](benchmark/README.md#run-with-claude-or-openai). API keys are only needed for optional hosted benchmarks.
 
 ## Contributing
 

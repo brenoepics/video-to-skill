@@ -15,7 +15,7 @@ use std::path::Path;
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 
-use crate::actions::{load_actions, ActionEvent};
+use crate::actions::{load_actions, ActionEvent, ACTIONS_FILE};
 use crate::bundle::{
     load_manifest, load_transcript, load_transcript_source, save_manifest, Chapter, SkipRange,
     TranscriptSource,
@@ -167,8 +167,13 @@ pub fn assemble(bundle_dir: &Path) -> Result<Timeline> {
         }
     }
 
-    if let Ok(track) = load_actions(bundle_dir) {
-        assign_actions(&mut segments, track.events);
+    if manifest.tracks.stale_actions.is_some() {
+        notes.push("timeline: stale actions.json from a previous extraction excluded".into());
+    } else if manifest.tracks.actions.as_deref() == Some(ACTIONS_FILE) {
+        match load_actions(bundle_dir) {
+            Ok(track) => assign_actions(&mut segments, track.events),
+            Err(_) => notes.push("timeline: current action track unreadable".into()),
+        }
     }
 
     let timeline = Timeline {

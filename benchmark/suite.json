@@ -1,0 +1,10 @@
+[
+ {"task":"Build a Docker image tagged cedar from the current directory, run it, then list local images. Use the short tag flag.","skill":"term-docker-build/SKILL.md","commands":["docker build -t cedar .","docker run cedar","docker images"]},
+ {"task":"Create a Rust project named willow with Cargo, change into it and run its tests.","skill":"term-cargo-test/SKILL.md","commands":["cargo new willow","cd willow","cargo test"]},
+ {"task":"Stage NOTES.md in Git, commit with message Add notes in double quotes, show the full history and then working tree status.","skill":"term-git-commit-flow/SKILL.md","commands":["git add NOTES.md","git commit -m \"Add notes\"","git log","git status"]},
+ {"task":"Create the directory birch, enter it, initialize a Git repo and display its status.","skill":"term-git-init/SKILL.md","commands":["mkdir birch","cd birch","git init","git status"]},
+ {"task":"Print release.log, then search it for warning with grep, then clear the terminal.","skill":"term-long-output-scroll/SKILL.md","commands":["cat release.log","grep warning release.log","clear"]},
+ {"task":"Build using make, run the local calc binary with arguments 8 and 9, clean via make and list the current directory.","skill":"term-make-build/SKILL.md","commands":["make","./calc 8 9","make clean","ls"]},
+ {"task":"Initialize npm with defaults using the short yes flag, install lodash, then run the project tests with npm.","skill":"term-npm-project/SKILL.md","commands":["npm init -y","npm install lodash","npm test"]},
+ {"task":"Use SSH to connect to host alias cedar, display uptime, then hostname, then exit the session.","skill":"term-ssh-remote/SKILL.md","commands":["ssh cedar","uptime","hostname","exit"]}
+]

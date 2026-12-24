@@ -1,0 +1,7 @@
+[
+  {
+    "task": "Build a Docker image tagged cedar from the current directory, run it, then list local images. Use the short tag flag.",
+    "skill": "term-docker-build/SKILL.md",
+    "commands": ["docker build -t cedar .", "docker run cedar", "docker images"]
+  }
+]

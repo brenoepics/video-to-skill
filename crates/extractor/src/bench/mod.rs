@@ -212,7 +212,7 @@ fn bench_frames_batch(tools: &Toolchain, bundle_dir: &Path) -> Result<BenchResul
 }
 
 fn realtime(media_secs: f64, wall_secs: f64) -> Option<f64> {
-    (wall_secs > 0.0).then(|| media_secs / wall_secs)
+    (wall_secs > 0.0).then_some(media_secs / wall_secs)
 }
 
 fn scratch_dir() -> Result<PathBuf> {
