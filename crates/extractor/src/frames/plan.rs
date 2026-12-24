@@ -36,6 +36,12 @@ pub fn plan_shots(inputs: &Inputs) -> (Vec<Shot>, Vec<FrameRequest>) {
         bundle_dir,
         config,
     } = *inputs;
+    // Within one interval there are no periodic frames to displace.
+    let extra = if media.duration_secs <= config.subdivision_interval_secs {
+        super::sparse::supplements(sampled, states)
+    } else {
+        Vec::new()
+    };
     let mut shots = Vec::with_capacity(states.len());
     let mut requests = Vec::new();
     for (index, state) in states.iter().enumerate() {
@@ -74,7 +80,7 @@ pub fn plan_shots(inputs: &Inputs) -> (Vec<Shot>, Vec<FrameRequest>) {
             evidence.timestamp_secs,
             bundle_dir.join(&native_rel),
         ));
-        let interior_keyframes = subdivide::plan_interior_keyframes(
+        let mut interior_keyframes = subdivide::plan_interior_keyframes(
             &subdivide::ShotSpan {
                 index,
                 start_secs,
@@ -84,6 +90,19 @@ pub fn plan_shots(inputs: &Inputs) -> (Vec<Shot>, Vec<FrameRequest>) {
             },
             config,
         );
+        for &i in &extra {
+            if (state.start..end).contains(&i) {
+                interior_keyframes.push(Keyframe {
+                    timestamp_secs: sampled[i].timestamp_secs,
+                    path: format!(
+                        "{FRAMES_DIR}/shot{index:03}-k{:02}.jpg",
+                        interior_keyframes.len() + 1
+                    ),
+                    native_path: None,
+                    hash: format!("{:016x}", hash::thumbnail_hash(sampled[i].luma())),
+                });
+            }
+        }
         requests.extend(interior_keyframes.iter().map(|kf| {
             FrameRequest::bounded(
                 kf.timestamp_secs,
