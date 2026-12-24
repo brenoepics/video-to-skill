@@ -80,29 +80,20 @@ pub fn plan_shots(inputs: &Inputs) -> (Vec<Shot>, Vec<FrameRequest>) {
             evidence.timestamp_secs,
             bundle_dir.join(&native_rel),
         ));
-        let mut interior_keyframes = subdivide::plan_interior_keyframes(
-            &subdivide::ShotSpan {
-                index,
-                start_secs,
-                end_secs,
-                main_keyframe_secs: evidence.timestamp_secs,
-                samples: &sampled[state.start..end],
-            },
-            config,
-        );
-        for &i in &extra {
-            if (state.start..end).contains(&i) {
-                interior_keyframes.push(Keyframe {
-                    timestamp_secs: sampled[i].timestamp_secs,
-                    path: format!(
-                        "{FRAMES_DIR}/shot{index:03}-k{:02}.jpg",
-                        interior_keyframes.len() + 1
-                    ),
-                    native_path: None,
-                    hash: format!("{:016x}", hash::thumbnail_hash(sampled[i].luma())),
-                });
-            }
-        }
+        let interior_keyframes = if extra.is_empty() {
+            subdivide::plan_interior_keyframes(
+                &subdivide::ShotSpan {
+                    index,
+                    start_secs,
+                    end_secs,
+                    main_keyframe_secs: evidence.timestamp_secs,
+                    samples: &sampled[state.start..end],
+                },
+                config,
+            )
+        } else {
+            super::sparse::for_shot(index, sampled, state.start..end, &extra)
+        };
         requests.extend(interior_keyframes.iter().map(|kf| {
             FrameRequest::bounded(
                 kf.timestamp_secs,

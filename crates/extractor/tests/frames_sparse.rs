@@ -1,5 +1,5 @@
 //! Small text edits on short clips can fit below the state threshold.
-//! Draw glyph strokes with FFmpeg so tests need neither a font nor OCR.
+//! Draw glyph strokes with `FFmpeg` so tests need neither a font nor OCR.
 #![allow(clippy::unwrap_used)]
 
 #[path = "frames_states/fixture.rs"]

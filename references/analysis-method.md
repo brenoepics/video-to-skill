@@ -27,7 +27,11 @@ bundle predates the tracker.
 
 Context is the scarce resource. Images cost ~1-2k tokens each.
 
-- **≤ 15 min video**: initial pass = every segment keyframe, plus each
+- **≤ 15 seconds** — Read the main and interior keyframes together in
+  timestamp order. When the clip has only one or two screen states, the
+  extractor may add evidence for small edits up to three images total.
+  A shot's first edit can appear before its main keyframe.
+- **Over 15 seconds through 15 min**: initial pass = every segment keyframe, plus each
   long segment's interior keyframes (`interior_keyframes` in the
   timeline, one per ~15s — slow screencasts are pre-subdivided, so the
   deduped set stays small). Re-watch allowance: ~1 extra image per
