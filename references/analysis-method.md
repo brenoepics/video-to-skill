@@ -85,7 +85,13 @@ only across a described action's duration, never the whole segment.
 
 ## Action events (opt-in)
 
-A bundle extracted with `--actions` carries `actions.json`, and each
+Use `actions.json` only when `manifest.json` lists it under
+`tracks.actions`. If a refresh fails or extraction runs without
+`--actions`, the bundle keeps the prior file under `tracks.stale_actions`
+for inspection. Its events are excluded from the timeline. A successful
+refresh replaces the file and clears the stale marker.
+
+When extraction with `--actions` succeeds, each
 timeline segment lists the events that start inside it under `actions`.
 VideoAgentTrek's two inverse-dynamics models (Video2Action) produce
 them, only on segments with `cursor_presence` ≥ 0.8. Each event has

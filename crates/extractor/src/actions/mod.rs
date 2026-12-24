@@ -24,7 +24,7 @@ use serde::{Deserialize, Serialize};
 pub use backend::{Batch, ClipRequest, IdmBackend, Stage, SubprocessRunner};
 pub use gate::{screen_recording_windows, MAX_WINDOW_SECS};
 pub use prompts::{detector_request_size, dynamic_fps, parameterizer_request_size};
-pub use track::{extract_action_track, record_unavailable, Models};
+pub use track::{extract_action_track, Models};
 
 pub const ACTIONS_FILE: &str = "actions.json";
 
@@ -117,6 +117,8 @@ pub struct Point {
     pub y: f64,
 }
 
+/// Read raw evidence, including a retained track from an earlier run.
+/// Consult the manifest's `tracks.actions` for current events.
 pub fn load_actions(bundle_dir: &Path) -> Result<ActionTrack> {
     let raw = fs::read_to_string(bundle_dir.join(ACTIONS_FILE))
         .with_context(|| format!("no action track at {}", bundle_dir.display()))?;
@@ -128,4 +130,41 @@ pub fn save_actions(bundle_dir: &Path, track: &ActionTrack) -> Result<()> {
     let path = bundle_dir.join(ACTIONS_FILE);
     crate::fsx::write_atomic(&path, &serde_json::to_vec_pretty(track)?)?;
     Ok(())
+}
+
+/// Retain the last evidence file when a requested refresh fails.
+pub fn record_unavailable(bundle_dir: &Path, reason: &str) -> Result<String> {
+    let note = format!("actions: {reason}");
+    deactivate(bundle_dir, Some(&note))?;
+    Ok(note)
+}
+
+/// A new extraction always requires a fresh opt-in. Leave bundles
+/// without prior action evidence or notes unchanged.
+pub fn record_not_requested(bundle_dir: &Path) -> Result<()> {
+    deactivate(bundle_dir, None)
+}
+
+fn deactivate(bundle_dir: &Path, failure: Option<&str>) -> Result<()> {
+    let mut manifest = crate::bundle::load_manifest(bundle_dir)?;
+    let stale = bundle_dir.join(ACTIONS_FILE).is_file();
+    if failure.is_none()
+        && !stale
+        && manifest.tracks.actions.is_none()
+        && manifest.tracks.stale_actions.is_none()
+        && !manifest.notes.iter().any(|n| n.starts_with("actions:"))
+    {
+        return Ok(());
+    }
+    manifest.tracks.actions = None;
+    manifest.tracks.stale_actions = stale.then(|| ACTIONS_FILE.to_owned());
+    manifest.notes.retain(|note| !note.starts_with("actions:"));
+    if let Some(note) = failure {
+        manifest.notes.push(note.to_owned());
+    } else if stale {
+        manifest
+            .notes
+            .push("actions: not requested for this extraction".into());
+    }
+    crate::bundle::save_manifest(bundle_dir, &manifest)
 }

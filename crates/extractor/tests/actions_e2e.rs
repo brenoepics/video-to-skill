@@ -60,7 +60,7 @@ fn runner(dir: &Path) -> PathBuf {
 }
 
 #[test]
-fn a_click_in_a_gui_walkthrough_reaches_the_timeline() {
+fn a_click_in_a_gui_walkthrough_reaches_only_the_opted_in_timeline() {
     if !fixture::has_libx264() {
         eprintln!("skipping: ffmpeg has no libx264 encoder");
         return;
@@ -121,6 +121,25 @@ fn a_click_in_a_gui_walkthrough_reaches_the_timeline() {
     let timeline = load_timeline(&bundle).unwrap();
     assert_eq!(timeline.segments[0].actions, track.events);
     assert!(timeline.segments[1..].iter().all(|s| s.actions.is_empty()));
+
+    let plain = Command::new(env!("CARGO_BIN_EXE_vts-extract"))
+        .args(["extract", video.to_str().unwrap(), "--out"])
+        .arg(&bundle)
+        .env("VTS_DATA_DIR", &data)
+        .output()
+        .unwrap();
+    assert!(plain.status.success());
+    let timeline = load_timeline(&bundle).unwrap();
+    assert!(timeline.segments.iter().all(|s| s.actions.is_empty()));
+    assert!(timeline.notes.iter().any(|n| n.contains("stale")));
+    assert_eq!(load_actions(&bundle).unwrap(), track);
+    let manifest = vts_extract::bundle::load_manifest(&bundle).unwrap();
+    assert!(manifest.tracks.actions.is_none());
+    assert_eq!(
+        manifest.tracks.stale_actions.as_deref(),
+        Some("actions.json")
+    );
+    assert!(manifest.notes.iter().any(|n| n.contains("not requested")));
 }
 
 /// SKILL.md extracts into a relative `.vts/<slug>/bundle`; the runner
@@ -223,4 +242,56 @@ fn a_runner_that_answers_nothing_leaves_a_note_not_an_empty_track() {
         "{}",
         String::from_utf8_lossy(&out.stdout)
     );
+}
+
+#[test]
+fn failed_refresh_retains_the_old_track_only_as_stale_evidence() {
+    if !fixture::has_libx264() {
+        eprintln!("skipping: ffmpeg has no libx264 encoder");
+        return;
+    }
+    let dir = fixture::scratch("actions-e2e-refresh");
+    let video = fixture::walkthrough_fixture(&dir);
+    let data = dir.join("data");
+    fake_install(&data);
+    let bundle = dir.join("bundle");
+    let program = runner(&dir);
+    let extract = || {
+        let out = Command::new(env!("CARGO_BIN_EXE_vts-extract"))
+            .args(["extract", video.to_str().unwrap(), "--out"])
+            .arg(&bundle)
+            .args(["--actions", "--actions-runner"])
+            .arg(&program)
+            .env("VTS_DATA_DIR", &data)
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        load_timeline(&bundle).unwrap()
+    };
+    assert_eq!(extract().segments[0].actions.len(), 1);
+    let evidence = fs::read(bundle.join("actions.json")).unwrap();
+    fs::write(&program, "#!/bin/sh\ncat >/dev/null\nexit 1\n").unwrap();
+    let failed = extract();
+    assert!(failed.segments.iter().all(|s| s.actions.is_empty()));
+    assert!(failed.notes.iter().any(|n| n.contains("stale")));
+    assert_eq!(fs::read(bundle.join("actions.json")).unwrap(), evidence);
+    let manifest: serde_json::Value =
+        serde_json::from_slice(&fs::read(bundle.join("manifest.json")).unwrap()).unwrap();
+    assert!(manifest["tracks"]["actions"].is_null());
+    assert_eq!(manifest["tracks"]["stale_actions"], "actions.json");
+    assert!(vts_extract::timeline::assemble(&bundle)
+        .unwrap()
+        .segments
+        .iter()
+        .all(|s| s.actions.is_empty()));
+
+    runner(&dir);
+    assert_eq!(extract().segments[0].actions.len(), 1);
+    let refreshed = vts_extract::bundle::load_manifest(&bundle).unwrap();
+    assert!(refreshed.tracks.stale_actions.is_none());
+    assert!(!refreshed.notes.iter().any(|n| n.starts_with("actions:")));
 }
