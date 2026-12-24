@@ -81,7 +81,7 @@ By default the selector keeps the last sample before each of the seven largest l
 <!-- bench-summary:start -->
 | 2-min 720p extract | transcription | measured on |
 | --- | --- | --- |
-| 4.6s wall · 26.3x realtime | 2.0x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
+| 3.5s wall · 34.7x realtime | 1.4x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
 
 Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 <!-- bench-summary:end -->
