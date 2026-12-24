@@ -88,6 +88,25 @@ Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 
 CI measures CPU transcription on a GitHub macOS VM. Run `vts-extract bench` to measure your own machine.
 
+### Can the model reconstruct a screen demonstration?
+
+[Explore real recordings](https://v2s.dev/benchmark/#gui) · [Download scores](https://v2s.dev/benchmark/gui.json) · [Reproduce this run](benchmark/GUI.md)
+
+We tested 200 new GUI-World recordings covering 70 software tasks, 85 website tasks and 45 mixed workflows. Each model received the same shuffled descriptions and answer choices for each method. A pass required the exact annotated step order **and** one correct multiple-choice answer. No app was operated during scoring.
+
+| Model | Uniform / 200 | Settled / 200 | Matched / 200 | Settled vs uniform, points (95% interval) | Wins / losses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-5.1 | 23 | 29 | 24 | +3.0 (-2.5 to +9.1) | 16 / 10 |
+| GPT-6 Astra | 133 | 113 | 132 | -10.0 (-15.5 to -5.3) | 11 / 31 |
+| GPT-6.3 Astra | 149 | 129 | 147 | -10.0 (-16.3 to -4.8) | 11 / 31 |
+| Claude Sonnet 5.6 | 124 | 105 | 122 | -9.5 (-15.3 to -5.2) | 9 / 28 |
+
+Uniform sent 1,600 images per model. The optional `--settled` selector sent 1,524. Matched used uniform sampling with the same image count per clip as Settled. Wins and losses compare Settled against eight uniform frames. Intervals resample 35 source directories.
+
+**The selector stays opt-in.** GPT-5.1 gained six passes, with an interval that includes zero. The other three models lost 19–20 passes each. Uniform sampling also led on those three models at the same image count. These results concern the optional selector only. The standard extraction pipeline is unchanged.
+
+Adapted from [GUI-World Team (2024)](https://huggingface.co/datasets/ONE-Lab/GUI-World) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Selection and label changes](benchmark/GUI.md) favor compact clips.
+
 ### Can the model repeat a tutorial with different files?
 
 [Explore the 200-video benchmark](https://v2s.dev/benchmark/) · [Download the results](https://v2s.dev/benchmark/results.json) · [Rerun the tests](benchmark/README.md#how-to-rerun)

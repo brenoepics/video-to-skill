@@ -4,6 +4,12 @@ The standalone Python 3.10+ runner `paired.py` needs no pip packages. It sends i
 
 Use a trusted manifest and a fresh output path. The chosen endpoint receives the task and skill text or JPEGs. Results include model predictions which can reproduce sensitive content. Keep private runs outside version control. Each pair makes two potentially billable calls.
 
+## GUI-World · 200 real demonstrations
+
+[Inspect the paired results](https://v2s.dev/benchmark/#gui) · [Rebuild the dataset and run the models](GUI.md) · [Frozen inputs](gui-manifest.json)
+
+This independent set tests whether a model can order demonstrated actions and answer a screen question. It uses the optional pre-change selector and two uniform controls. The following terminal test uses a different sampler and grades actual execution.
+
 ## Replay benchmark · 200 videos
 
 [Explore the interactive results](https://v2s.dev/benchmark/) · [Download scored cases and prices](https://v2s.dev/benchmark/results.json) · [Frozen inputs](atlas-manifest.json)

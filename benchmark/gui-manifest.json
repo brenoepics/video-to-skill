@@ -1,0 +1,6156 @@
+[
+  {
+    "id": "gui-001",
+    "app": "Clock",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4235.mp4",
+    "sha256": "536ea8fbb4cd8dbb36fd01444f2728d00d761cbe926c963398bcac202e8a834d",
+    "bytes": 326950,
+    "steps": [
+      "Open focus sessions",
+      "Set focus time",
+      "Start focus sessions.",
+      "Pause focus sessions",
+      "Refresh time",
+      "Selected to skip rest."
+    ],
+    "frames": [
+      83,
+      242,
+      344,
+      407,
+      464,
+      539
+    ],
+    "question": "What action did the user take after pausing the focus session?",
+    "choices": [
+      "The user restarted the computer.",
+      "The user resumed the focus session by clicking the play button.",
+      "The user opened a new application.",
+      "The user shut down the focus session feature."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-002",
+    "app": "Clock",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4209.mp4",
+    "sha256": "08c73397746c40b9d728465c2a0d7a88fa1f5e1413b96a343e993288c4ea24e1",
+    "bytes": 345730,
+    "steps": [
+      "Choose to add an alarm.",
+      "Set the time to 9 o'clock.",
+      "Choose to repeat on Wednesday and Thursday.",
+      "Change ringtone music",
+      "Set ring duration",
+      "Save alarm settings.",
+      "Turn off the alarm."
+    ],
+    "frames": [
+      73,
+      201,
+      275,
+      374,
+      511,
+      570,
+      620
+    ],
+    "question": "Which ringtone did the user select for the new alarm?",
+    "choices": [
+      "Chimes",
+      "Xylophone",
+      "Transition",
+      "Bounce"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-003",
+    "app": "Clock",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "mid",
+    "video_path": "software/4223.mp4",
+    "sha256": "428ad34e8c96250b5ad8367b3791ea9ce84b4ea9d956126624584d519a5bedb8",
+    "bytes": 351025,
+    "steps": [
+      "View the timestamp of the icon.",
+      "Join the start bar",
+      "Remove from the start menu.",
+      "Switch to stopwatch"
+    ],
+    "frames": [
+      100,
+      224,
+      379,
+      550
+    ],
+    "question": "What action does the user take after right-clicking on the timestamp in the World clock?",
+    "choices": [
+      "The user pins the timestamp to the taskbar.",
+      "The user chooses to not pin the timestamp to the Start menu.",
+      "The user deletes the timestamp from the World clock.",
+      "The user sets an alarm for the selected time zone."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-004",
+    "app": "paint",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "mid",
+    "video_path": "software/4232.mp4",
+    "sha256": "f6f3927fcae110aa1c830abb14ac8db088f1b246d64689bf93154ec626358cea",
+    "bytes": 351706,
+    "steps": [
+      "Revoke the drawing.",
+      "Choose fill in.",
+      "Fill in with black color",
+      "Choose the eraser.",
+      "Erase the image"
+    ],
+    "frames": [
+      136,
+      199,
+      265,
+      359,
+      426
+    ],
+    "question": "Which action was taken first in the Microsoft Paint video?",
+    "choices": [
+      "The user filled the canvas with black color.",
+      "The user used the eraser to clear the canvas.",
+      "The user undid previous actions to remove the scribble.",
+      "The user drew white lines and shapes on the canvas."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-005",
+    "app": "booking.com",
+    "group": "Website/4.5-huichi",
+    "difficulty": "easy",
+    "video_path": "website/358.mp4",
+    "sha256": "ffd26d5be0f706cc03a304382d045ed932e40be07c965db1644480360618115c",
+    "bytes": 391450,
+    "steps": [
+      "Choose SUV.",
+      "Cancel small car",
+      "Waiting for loading"
+    ],
+    "frames": [
+      106,
+      183,
+      294
+    ],
+    "question": "How many cars become available after the user applies the SUV filter and adjusts the price range?",
+    "choices": [
+      "10 cars",
+      "39 cars",
+      "29 cars",
+      "60 cars"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-006",
+    "app": "Clock",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4239.mp4",
+    "sha256": "7083c36244c9ca85c55b6ffa361ca42187977f01e17a6b3735f4e7eedb02313c",
+    "bytes": 399889,
+    "steps": [
+      "Choose to modify the alarm.",
+      "Change alarm clock time",
+      "Choose different music.",
+      "Change ringtone bgm",
+      "Change alarm clock name",
+      "Save alarm clock changes"
+    ],
+    "frames": [
+      34,
+      264,
+      417,
+      517,
+      694,
+      781
+    ],
+    "question": "Which ringtone was selected for the alarm in the Clock application?",
+    "choices": [
+      "Chimes",
+      "Xylophone",
+      "Bounce",
+      "Echo"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-007",
+    "app": "Clock",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4240.mp4",
+    "sha256": "a2129baa37ca6963b7b03e34f826c93aa56d4e7405e0f75526e92960d111d372",
+    "bytes": 404983,
+    "steps": [
+      "Open stopwatch",
+      "Start timing",
+      "Mark the time",
+      "Pause the timer",
+      "Restart the timer.",
+      "Maximize the stopwatch.",
+      "Maximize exit"
+    ],
+    "frames": [
+      82,
+      152,
+      243,
+      321,
+      418,
+      478,
+      558
+    ],
+    "question": "Which of the following actions is performed first in the video sequence?",
+    "choices": [
+      "The user marks the first lap time.",
+      "The user navigates from the Alarm tab to the Stopwatch tab.",
+      "The user resets the stopwatch to zero.",
+      "The user exits the maximized stopwatch window."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-008",
+    "app": "Notion",
+    "group": "Software/Software-4.5-Peter/Notion/12",
+    "difficulty": "mid",
+    "video_path": "software/147.mp4",
+    "sha256": "c78c6b199408368b8dff7f8633835b1b6bdc35aae2bb487ec90262d2cec2bb11",
+    "bytes": 461664,
+    "steps": [
+      "Start editing custom button properties.",
+      "Select custom button name",
+      "Copy and paste to input a new custom button name.",
+      "Confirm the modification of custom button properties."
+    ],
+    "frames": [
+      16,
+      28,
+      45,
+      52
+    ],
+    "question": "What change is made to the GUI elements in the video?",
+    "choices": [
+      "A new TV series is added to the list.",
+      "The background color of the page is changed.",
+      "The custom button name is changed from 'Add a Movie' to 'Add a TV-Series'.",
+      "A new section is created in the TV Series List."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-009",
+    "app": "Clock",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4212.mp4",
+    "sha256": "a528162d3dcaba9a568d282fc495bbebdd0aceafea2d75161c8efa4c53ff8940",
+    "bytes": 489549,
+    "steps": [
+      "Edit daily progress.",
+      "Modify daily goals",
+      "Choose the desired progress and number of tasks.",
+      "Achieve daily goals and complete tasks.",
+      "Include weekends when tracking consecutive days of activity.",
+      "Save settings"
+    ],
+    "frames": [
+      96,
+      311,
+      442,
+      571,
+      653,
+      701
+    ],
+    "question": "What daily goal does the user set in the Clock application?",
+    "choices": [
+      "6 hours",
+      "7 hours",
+      "8 hours",
+      "No goal was set"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-010",
+    "app": "calculator",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4244.mp4",
+    "sha256": "173a95407db00c9c054214f001501843d8ab81b60374140894e17914d3b02517",
+    "bytes": 508004,
+    "steps": [
+      "Find euros.",
+      "Choose Euro conversion",
+      "Find pounds.",
+      "Choose to convert to pounds.",
+      "Input the Euro to be converted.",
+      "Update exchange rate"
+    ],
+    "frames": [
+      184,
+      282,
+      447,
+      621,
+      818,
+      930
+    ],
+    "question": "What action does the user take after converting 56 Euros to British Pounds?",
+    "choices": [
+      "The user exits the calculator application.",
+      "The user resets the currency conversion to zero.",
+      "The user updates the currency exchange rates.",
+      "The user changes the conversion to convert from British Pounds to Euros."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-011",
+    "app": "Booking.com",
+    "group": "Website/4.5-huichi",
+    "difficulty": "hard",
+    "video_path": "website/371.mp4",
+    "sha256": "9050225f2c2c6b668e60d76614b83647c4a8d33d6fc138d62df6804bd427ae98",
+    "bytes": 512698,
+    "steps": [
+      "Click to select destination.",
+      "Enter the destination.",
+      "Click to select the destination.",
+      "Click to select date.",
+      "Click to select start date and end date.",
+      "Click to search"
+    ],
+    "frames": [
+      31,
+      163,
+      330,
+      412,
+      504,
+      577
+    ],
+    "question": "Which airport was selected as the destination for the flight search?",
+    "choices": [
+      "PEK Beijing Capital International Airport",
+      "LHR London Heathrow Airport",
+      "LGW London Gatwick Airport",
+      "STN London Stansted Airport"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-012",
+    "app": "calculator",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4224.mp4",
+    "sha256": "5c7796a68bc643fea07d3640165b453404a90b30137821820b0d33f1f9ba3286",
+    "bytes": 575606,
+    "steps": [
+      "View information of specific points on the image.",
+      "Select chart settings",
+      "Select all content",
+      "Adjust x-min to -8.",
+      "Switch units to degrees.",
+      "Change the thickness of the lines.",
+      "Restore default settings"
+    ],
+    "frames": [
+      75,
+      207,
+      349,
+      430,
+      613,
+      717,
+      780
+    ],
+    "question": "Which action is performed first in the sequence of events in the video?",
+    "choices": [
+      "The user changes the graph theme.",
+      "The user views the information of a specific point on the graph.",
+      "The user adjusts the line thickness of the graph.",
+      "The user switches the angle units to gradians."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-013",
+    "app": "paint, Feedback hub",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "mid",
+    "video_path": "software/4210.mp4",
+    "sha256": "bc512e68ddc2ff9e1583ca7aad262626dbe03340e39a871f16cbe795bacd34a8",
+    "bytes": 608317,
+    "steps": [
+      "Return to the previous step",
+      "Open settings",
+      "Choose the theme \"light",
+      "Open feedback",
+      "Close feedback"
+    ],
+    "frames": [
+      57,
+      179,
+      273,
+      344,
+      456
+    ],
+    "question": "Which theme did the user select in the Paint application settings during the video?",
+    "choices": [
+      "No theme change was made",
+      "Dark",
+      "Light",
+      "System setting"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-014",
+    "app": "clock, settings",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "mid",
+    "video_path": "software/4218.mp4",
+    "sha256": "eef41a85cba5fbe3fdb5a2769eb327763366b9df6cddebbbab885f6d9e7ffa27",
+    "bytes": 612268,
+    "steps": [
+      "Open settings",
+      "Adjust the focus period duration.",
+      "Turn off the end-of-session alert sound.",
+      "View more content",
+      "Change notification settings"
+    ],
+    "frames": [
+      86,
+      333,
+      412,
+      476,
+      531
+    ],
+    "question": "What action does the user take after changing the focus session settings?",
+    "choices": [
+      "The user logs out of the clock application.",
+      "The user adjusts the time on the stopwatch.",
+      "The user accesses the 'Change notification settings' to modify further preferences.",
+      "The user views the world clock to check a different time zone."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-015",
+    "app": "Grammarly",
+    "group": "Website/4.5-yu/Grammarly",
+    "difficulty": "mid",
+    "video_path": "website/255.mp4",
+    "sha256": "4afa25ba8d6cb5b49df8253a2b0156d283d02a041031b8356d7a15403a3574c3",
+    "bytes": 723749,
+    "steps": [
+      "Enter Grammarly workspace.",
+      "Click on the menu list option.",
+      "Hover over the Language preference option to view.",
+      "Click on Grammarly to view error information and modification suggestions at the marked positions in the text.",
+      "Click on Grammarly to view error information and modification suggestions marked in the text."
+    ],
+    "frames": [
+      60,
+      83,
+      133,
+      352,
+      404
+    ],
+    "question": "Which of the following actions does the user perform in the Grammarly application?",
+    "choices": [
+      "Changes the document to 'American English' language setting.",
+      "Corrects all spelling suggestions automatically.",
+      "Reviews individual spelling suggestions for words like 'colourful,' 'centre,' and 'catalogue.'",
+      "Uploads a new document to Grammarly."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-016",
+    "app": "Notion Calender",
+    "group": "Software/Software-4.9-Peter/Stage3/6",
+    "difficulty": "mid",
+    "video_path": "software/527.mp4",
+    "sha256": "356ff70827669bc1a113340b703bb767e80c19ddb4ececf82f669bb0a5a9b167",
+    "bytes": 732269,
+    "steps": [
+      "Open the repeat cycle selection menu.",
+      "Open custom menu",
+      "Choose \"Friday",
+      "Deselect \"Sunday"
+    ],
+    "frames": [
+      40,
+      75,
+      252,
+      289
+    ],
+    "question": "Which day was initially selected and then deselected for the Java event's repeat schedule in the Notion Calendar?",
+    "choices": [
+      "Monday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-017",
+    "app": "Notion Calender",
+    "group": "Software/Software-4.9-Peter/Stage3/6",
+    "difficulty": "mid",
+    "video_path": "software/526.mp4",
+    "sha256": "c655c284f31c204458917522a8bf24bc785a4fcdeb735f503f828ee74ec5570d",
+    "bytes": 785767,
+    "steps": [
+      "Open the \"Repeat Cycle\" selection menu.",
+      "Open custom cycle menu",
+      "Deselect Monday.",
+      "Open the event end date selection menu."
+    ],
+    "frames": [
+      45,
+      88,
+      145,
+      267
+    ],
+    "question": "Which option did the user choose for the repeat cycle of the 'Java' event?",
+    "choices": [
+      "Every day",
+      "Every week on Mon",
+      "Every week on Mon, Fri until May 18",
+      "Every year on Apr 8"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-018",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/86.mp4",
+    "sha256": "62f298c2dc4197fb3ca167f51ba5262c82ff0a3bfba3a15ad3b330865809c91a",
+    "bytes": 821673,
+    "steps": [
+      "Move the mouse to the \"X\" on the tab.",
+      "Click the \"X\" to close the hidden tab.",
+      "Place the mouse on the reload button.",
+      "Click reload"
+    ],
+    "frames": [
+      49,
+      69,
+      132,
+      201
+    ],
+    "question": "Which action is performed first in the video sequence?",
+    "choices": [
+      "The Google homepage is refreshed.",
+      "A 'New Tab' is opened.",
+      "The 'New Tab' is closed.",
+      "The mouse cursor moves to the address bar."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-019",
+    "app": "Windows Media Player",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4242.mp4",
+    "sha256": "d2ef79b5a4df738170901a6660b6398c8172d1ed8d8a4e9a6a24504deff73c44",
+    "bytes": 860738,
+    "steps": [
+      "Exit full screen",
+      "Open settings",
+      "View more options",
+      "Theme adjusted to dark",
+      "The color settings follow the theme.",
+      "Close online search for lost information."
+    ],
+    "frames": [
+      22,
+      148,
+      291,
+      423,
+      649,
+      786
+    ],
+    "question": "What significant action does the user take in the media player settings?",
+    "choices": [
+      "The user adds a new folder to the music library locations.",
+      "The user changes the app theme from light to dark.",
+      "The user refreshes the music and video library locations.",
+      "The user enables the system setting for accent colour."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-020",
+    "app": "booking.com",
+    "group": "Website/4.5-huichi",
+    "difficulty": "easy",
+    "video_path": "website/384.mp4",
+    "sha256": "51bddffb1a1072cf6d2e76dbd18e907ad00528e6bf75a65e4e10303f2374c652",
+    "bytes": 864347,
+    "steps": [
+      "Choose the tram.",
+      "Choose automatic transmission.",
+      "Scroll to view"
+    ],
+    "frames": [
+      79,
+      249,
+      433
+    ],
+    "question": "Which car model became visible after applying the filters for 'Fully electric' and 'Automatic' transmission?",
+    "choices": [
+      "Fiat 500",
+      "Skoda Octavia Estate",
+      "Volvo XC40",
+      "Opel Corsa-e"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-021",
+    "app": "Grammarly",
+    "group": "Website/4.5-yu/Grammarly",
+    "difficulty": "mid",
+    "video_path": "website/262.mp4",
+    "sha256": "40f8be664455948465b99ffc4a3c711869a004d51d2a922aea59e0bc3bf4b83e",
+    "bytes": 926230,
+    "steps": [
+      "Enter the grammarly.com/citation webpage.",
+      "Click on the input box to enter the citation information.",
+      "Click the Copy button to copy the quoted text.",
+      "Click to switch to document software paste."
+    ],
+    "frames": [
+      84,
+      381,
+      434,
+      492
+    ],
+    "question": "What was the result of attempting to copy the citation without completing the required fields?",
+    "choices": [
+      "A complete citation was copied.",
+      "No text was copied due to missing fields.",
+      "A warning message about missing fields appeared.",
+      "The citation was automatically completed by Grammarly."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-022",
+    "app": "Grammarly",
+    "group": "Website/4.5-yu/Grammarly",
+    "difficulty": "easy",
+    "video_path": "website/265.mp4",
+    "sha256": "379eb8bfe7c3051d7089ead1a98e09ceabf7b0d0dbb69ece2319998e52e6a849",
+    "bytes": 1005274,
+    "steps": [
+      "Enter Grammarly workspace.",
+      "Scroll the mouse to view the editing suggestions provided by the AI writing assistant.",
+      "Click the \"Accept all\" button to apply all changes."
+    ],
+    "frames": [
+      58,
+      193,
+      399
+    ],
+    "question": "What action does the user take in the Grammarly application during the video?",
+    "choices": [
+      "The user manually edits each suggestion provided by Grammarly.",
+      "The user ignores all suggestions and continues writing the article.",
+      "The user clicks the 'Accept all 7' button to apply all the suggested corrections at once.",
+      "The user adds new text to the article."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-023",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/88.mp4",
+    "sha256": "e9ac7769c57139612017f685b4297df35b4be114aafa7005d2e756438b091a71",
+    "bytes": 1029535,
+    "steps": [
+      "Move the mouse to gmail.",
+      "Move the mouse to the images.",
+      "Move the mouse to \"search labs\".",
+      "Click to search the laboratory.",
+      "Load the search lab page."
+    ],
+    "frames": [
+      76,
+      87,
+      115,
+      172,
+      259
+    ],
+    "question": "What action does the user take after hovering over 'Gmail' and 'Images' links on Google's homepage?",
+    "choices": [
+      "The user clicks on the 'Gmail' link.",
+      "The user clicks on the 'Images' link.",
+      "The user clicks on the 'Search Labs' option.",
+      "The user closes the browser."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-024",
+    "app": "Notion Calender",
+    "group": "Software/Software-4.9-Peter/Stage3/6",
+    "difficulty": "mid",
+    "video_path": "software/532.mp4",
+    "sha256": "5fc8511764ac0184ce50c12b2226384f85be3c37803d23436ecfb2eacb7f6ca4",
+    "bytes": 1043210,
+    "steps": [
+      "Choose \"Monday",
+      "Open the \"Event End Date\" selection menu.",
+      "Choose \"May 17th",
+      "Complete cycle editing"
+    ],
+    "frames": [
+      21,
+      181,
+      289,
+      361
+    ],
+    "question": "How did the user establish the end date for the recurring event in the Notion Calendar?",
+    "choices": [
+      "Selected 'Never' in the 'Ends' options.",
+      "Chose 'May 17th' from the calendar pop-up.",
+      "Manually entered the date into a text field.",
+      "The end date was set automatically by the application."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-025",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "hard",
+    "video_path": "website/83.mp4",
+    "sha256": "16d5c8a627aee120af03bddf9a7f274633f30fa6f46599395952fca2dfa9d677",
+    "bytes": 1060906,
+    "steps": [
+      "Move the mouse to the back arrow.",
+      "Click the back button.",
+      "Move the mouse over the word \"images",
+      "Click on images",
+      "Load the images page.",
+      "Click on the search text box and direct the input to the keyboard."
+    ],
+    "frames": [
+      66,
+      93,
+      147,
+      217,
+      261,
+      288
+    ],
+    "question": "What action does the user perform after arriving at the Google homepage?",
+    "choices": [
+      "The user closes the browser.",
+      "The user clicks on the 'Gmail' link.",
+      "The user clicks on the 'Images' link.",
+      "The user types a URL into the address bar."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-026",
+    "app": "Microsoft Store",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4229.mp4",
+    "sha256": "f3a225f0765bff9ab03195a900b6dcf65bd5d9a3d62783c3c43a572d3a589ac0",
+    "bytes": 1088764,
+    "steps": [
+      "Now gaming applications",
+      "Choose to write an evaluation.",
+      "Enter the evaluation title.",
+      "Input evaluation description",
+      "Choose five stars",
+      "Submit evaluation"
+    ],
+    "frames": [
+      88,
+      333,
+      660,
+      800,
+      936,
+      998
+    ],
+    "question": "What action did the user take after filtering the installed applications to show only games?",
+    "choices": [
+      "The user downloaded a new game.",
+      "The user uninstalled Microsoft Solitaire Collection.",
+      "The user submitted a review for Microsoft Solitaire Collection.",
+      "The user updated all the applications listed."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-027",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/76.mp4",
+    "sha256": "45447d930b54b25b943de55a690cd2d1732baf8146859f4482a217a9a0e48feb",
+    "bytes": 1091978,
+    "steps": [
+      "Place the mouse on bilibili.",
+      "Click to enter the Bilibili webpage.",
+      "Web page buffering",
+      "The webpage has loaded successfully."
+    ],
+    "frames": [
+      31,
+      63,
+      228,
+      280
+    ],
+    "question": "What action does the user perform to load the Bilibili webpage?",
+    "choices": [
+      "The user types the Bilibili URL into the search bar.",
+      "The user clicks on the 'bilibili' icon in the grid of frequently visited sites.",
+      "The user clicks on the 'Customize Chrome' button at the bottom right.",
+      "The user selects Bilibili from the browser's bookmarks bar."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-028",
+    "app": "Notion Calender",
+    "group": "Software/Software-4.9-Peter/Stage3/6",
+    "difficulty": "mid",
+    "video_path": "software/531.mp4",
+    "sha256": "d55b868b4a1112375881403cc61b6f765f7887c971eafb1f243b7e468ecc2861",
+    "bytes": 1127944,
+    "steps": [
+      "Choose \"Friday",
+      "Choose \"Monday",
+      "Deselect \"Sunday",
+      "Open the \"Event Stop Day\" selection menu."
+    ],
+    "frames": [
+      105,
+      130,
+      157,
+      348
+    ],
+    "question": "Which day was deselected from the repeat schedule in the video?",
+    "choices": [
+      "Monday",
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-029",
+    "app": "snipping tools, edge",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "mid",
+    "video_path": "software/4231.mp4",
+    "sha256": "8c91ece7e4f7651c1bb4313f95fc137acbe8f23b17f94cd813abe05992789f78",
+    "bytes": 1171069,
+    "steps": [
+      "Open settings",
+      "Close automatic change copying.",
+      "View more options",
+      "The theme setting follows the system.",
+      "Open service agreement"
+    ],
+    "frames": [
+      112,
+      201,
+      257,
+      492,
+      607
+    ],
+    "question": "Which setting did the user change in the Snipping Tool's settings menu?",
+    "choices": [
+      "Enabled the 'Automatically save screenshots' toggle.",
+      "Disabled the 'Automatically copy changes' toggle.",
+      "Enabled 'Add border to each screenshot'.",
+      "Disabled 'Include microphone input by default when a screen recording starts'."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-030",
+    "app": "media player",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "mid",
+    "video_path": "software/4226.mp4",
+    "sha256": "2c2c76b8524f245ecc61989fe1cdd8006dca6b0787e3d767e1565c9325b6a7f2",
+    "bytes": 1250017,
+    "steps": [
+      "View video information",
+      "Close video properties",
+      "Open equalizer",
+      "Set status to on",
+      "Close equalizer"
+    ],
+    "frames": [
+      106,
+      247,
+      368,
+      470,
+      538
+    ],
+    "question": "What action is performed after accessing the equalizer settings in the media player?",
+    "choices": [
+      "The user changes the frequency sliders.",
+      "The user turns the equalizer on.",
+      "The user selects a new equalizer preset.",
+      "The user increases the video playback speed."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-031",
+    "app": "Microsoft Store",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "mid",
+    "video_path": "software/4228.mp4",
+    "sha256": "7fa7194b816ee5708a720a29f6efd60eb78763183099fa6eb1905ba5a5c14f75",
+    "bytes": 1295094,
+    "steps": [
+      "Find applications that start with the letter C.",
+      "Choose Chrome",
+      "Open Opera browser",
+      "View more information",
+      "Give the app a like."
+    ],
+    "frames": [
+      160,
+      251,
+      437,
+      626,
+      711
+    ],
+    "question": "Which action does the user perform on the Opera Browser details page in the Microsoft Store?",
+    "choices": [
+      "The user uninstalls the Opera Browser.",
+      "The user updates the Opera Browser.",
+      "The user likes the Opera Browser.",
+      "The user writes a review for the Opera Browser."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-032",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/77.mp4",
+    "sha256": "27651f0a19b43589954d0c86d2914a7bee63e5068b649d753e0e0a286c25aeec",
+    "bytes": 1310538,
+    "steps": [
+      "Click on my shopping list",
+      "Move the mouse to \"new folder",
+      "Move the mouse to \"add current tab",
+      "Click \"add current tab\" to add the current tab to the folder."
+    ],
+    "frames": [
+      26,
+      73,
+      97,
+      120
+    ],
+    "question": "How did the user add the Google Shopping page to the bookmarks?",
+    "choices": [
+      "By dragging the URL to the bookmarks bar",
+      "By selecting 'Add current tab' from the bookmarks menu",
+      "By using the keyboard shortcut for bookmarking",
+      "By right-clicking on the page and selecting 'Bookmark this page'"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-033",
+    "app": "Notion Calender",
+    "group": "Software/Software-4.9-Peter/Stage3/8",
+    "difficulty": "mid",
+    "video_path": "software/535.mp4",
+    "sha256": "87392fe8bf21daa122b51b943f7a3e274065ef662dc001d4a5c8af86933743f2",
+    "bytes": 1317771,
+    "steps": [
+      "Edit event detailed properties",
+      "Open the \"Repeat Cycle\" selection menu.",
+      "Open custom menu",
+      "Open the custom end date menu.",
+      "View next month's schedule"
+    ],
+    "frames": [
+      144,
+      171,
+      300,
+      436,
+      480
+    ],
+    "question": "Which day is the 'Development of Socialism' event set to repeat on after customization?",
+    "choices": [
+      "Every day",
+      "Every Tuesday",
+      "Every Monday",
+      "The first Monday of every month"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-034",
+    "app": "Grammarly",
+    "group": "Website/4.5-yu/Grammarly",
+    "difficulty": "mid",
+    "video_path": "website/256.mp4",
+    "sha256": "5858af115d989ddcb0f2d16cdf4dbb7700e37ca08708c83dd630fdb33f040a0e",
+    "bytes": 1335248,
+    "steps": [
+      "Enter Grammarly workspace.",
+      "Click on the underlined section to open the error message.",
+      "Click the \"Add to dictionary\" button to add this word to the dictionary.",
+      "This vocabulary is no longer marked as incorrect."
+    ],
+    "frames": [
+      27,
+      270,
+      559,
+      598
+    ],
+    "question": "What action does the user perform with the word 'Goerli' in the Grammarly application?",
+    "choices": [
+      "The user corrects the spelling of 'Goerli'.",
+      "The user adds 'Goerli' to the dictionary.",
+      "The user ignores the suggestion for 'Goerli'.",
+      "The user deletes 'Goerli' from the document."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-035",
+    "app": "Notion Calender",
+    "group": "Software/Software-4.9-Peter/Stage3/8",
+    "difficulty": "mid",
+    "video_path": "software/534.mp4",
+    "sha256": "0b15036bddf845376fd828388656ed4c8a0b78a10572ecb04dbd68e72a460d85",
+    "bytes": 1366787,
+    "steps": [
+      "Select all text boxes",
+      "Input end time",
+      "Confirm the modification of the end time.",
+      "Edit event title",
+      "Enter event title"
+    ],
+    "frames": [
+      111,
+      171,
+      247,
+      282,
+      408
+    ],
+    "question": "What was the original end time of the event before the user made any modifications?",
+    "choices": [
+      "5:20 PM",
+      "5:30 PM",
+      "4:30 PM",
+      "4:45 PM"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-036",
+    "app": "Notion Calender",
+    "group": "Software/Software-4.9-Peter/Stage3/6",
+    "difficulty": "mid",
+    "video_path": "software/525.mp4",
+    "sha256": "560df08de10d9450ad3bf08b2cd1c81f9686151aa633445775026c2744744e21",
+    "bytes": 1408184,
+    "steps": [
+      "Choose \"May 17th",
+      "Complete the modification of the repeating cycle.",
+      "Selected event",
+      "Edit event detailed properties"
+    ],
+    "frames": [
+      240,
+      327,
+      453,
+      517
+    ],
+    "question": "How many times was the Java class set to repeat before concluding?",
+    "choices": [
+      "2 times",
+      "4 times",
+      "6 times",
+      "Indefinitely"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-037",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/84.mp4",
+    "sha256": "e26036e56ad245e4e2ffab698c0e1d86a4910d49a19f5a4df82a90074eb6555e",
+    "bytes": 1426684,
+    "steps": [
+      "Click the box",
+      "Click on the tag entry.",
+      "Move the mouse to \"Edit",
+      "Click to edit, exit the editing page.",
+      "Click on the search text box."
+    ],
+    "frames": [
+      33,
+      63,
+      90,
+      108,
+      180
+    ],
+    "question": "Which actions did the user perform in the bookmarks sidebar?",
+    "choices": [
+      "The user added a new bookmark.",
+      "The user clicked on 'All Bookmarks' but made no selection.",
+      "The user deleted a bookmark.",
+      "The user renamed a bookmark folder."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-038",
+    "app": "safeway.ca",
+    "group": "Website/5.1-liuyi/safeway.ca",
+    "difficulty": "mid",
+    "video_path": "website/1330.mp4",
+    "sha256": "173a629ad2e4234dee0e13fa337ec4ac5cd9d78a58a6125f43b82080d48115fd",
+    "bytes": 1427591,
+    "steps": [
+      "Click to discover additional discounts.",
+      "Please refine the following English instructions into a polished phrase or a concise sentence.",
+      "Hover over the back button.",
+      "Click the \"back\" button.",
+      "Refine: Return to the previous page."
+    ],
+    "frames": [
+      96,
+      159,
+      409,
+      468,
+      517
+    ],
+    "question": "What GUI element does the cursor interact with to initiate the navigation to a new page with additional deals?",
+    "choices": [
+      "The 'Subscribe' button",
+      "The 'Compliments Chicken' advertisement",
+      "The 'back' button",
+      "The 'Inspire Me' article thumbnails"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-039",
+    "app": "edge, google, ACM MM",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/124.mp4",
+    "sha256": "d160134adaecf3c33ccf2d1b1513fe1bf799af358cd8a2a84e2841c6d1b0e157",
+    "bytes": 1507817,
+    "steps": [
+      "Click on edge, edge returns to the top layer of the screen.",
+      "Click OBS, OBS returns to the top layer of the screen, just started recording the second second.",
+      "Click on obs and select \"Minimize Window",
+      "Minimize OBS to the taskbar at the bottom of the desktop.",
+      "Click on the webpage's address bar."
+    ],
+    "frames": [
+      11,
+      66,
+      84,
+      105,
+      120
+    ],
+    "question": "Which GUI element did the user interact with to minimize the OBS application to the taskbar?",
+    "choices": [
+      "The 'Start Streaming' button",
+      "The 'Minimize Window' button",
+      "The 'Settings' button",
+      "The 'Exit' button"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-040",
+    "app": "weathernews.com",
+    "group": "Website/4.30-liuyi/weathernews.com",
+    "difficulty": "mid",
+    "video_path": "website/1203.mp4",
+    "sha256": "c9459732d5612f3fbc199b4db9b3775289ba105c7f3f4f0b0ab6160888273fbc",
+    "bytes": 1581905,
+    "steps": [
+      "Jump to the questionnaire page.",
+      "Move to the return key",
+      "Click to return",
+      "Move to headquarters.",
+      "Click on headquarters"
+    ],
+    "frames": [
+      43,
+      105,
+      139,
+      210,
+      245
+    ],
+    "question": "Which action did the user perform after reviewing the questionnaire page?",
+    "choices": [
+      "Filled out the questionnaire form",
+      "Navigated back to the 'Global Network' section",
+      "Closed the browser window",
+      "Refreshed the page"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-041",
+    "app": "safeway.ca",
+    "group": "Website/5.1-liuyi/safeway.ca",
+    "difficulty": "mid",
+    "video_path": "website/1331.mp4",
+    "sha256": "c254d453ca1dcd03892ab3e8deff810805cfb7ad6882ff8f8142275336f19ba9",
+    "bytes": 1755441,
+    "steps": [
+      "Please scroll down.",
+      "Hover over the bar.",
+      "Pull upward.",
+      "Click on the search bar."
+    ],
+    "frames": [
+      42,
+      85,
+      109,
+      178
+    ],
+    "question": "What action does the user perform after examining the cake pricing section?",
+    "choices": [
+      "The user adds a cake to the shopping cart.",
+      "The user navigates to the website's homepage.",
+      "The user clicks on the search bar.",
+      "The user selects a cake flavor from a dropdown menu."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-042",
+    "app": "Grammarly",
+    "group": "Website/4.5-yu/Grammarly",
+    "difficulty": "mid",
+    "video_path": "website/264.mp4",
+    "sha256": "82cfadb17bb97bb440a5de8a2833d6f8666333a26af836c991ac9bd6c4e29a8b",
+    "bytes": 1782462,
+    "steps": [
+      "Enter the document software and download the corresponding Grammarly plugin.",
+      "Click the \"TAKE A QUICK TOUR\" button to open the user guide.",
+      "Click NEXT to view the next item.",
+      "Click NEXT",
+      "Click \"Finish\" to complete the tutorial."
+    ],
+    "frames": [
+      91,
+      325,
+      431,
+      486,
+      548
+    ],
+    "question": "What option does the user select after activating the Grammarly plugin?",
+    "choices": [
+      "Ignore the plugin activation message.",
+      "Choose to 'TAKE A QUICK TOUR'.",
+      "Directly start editing the document.",
+      "Close the Grammarly sidebar."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-043",
+    "app": "OpenReview",
+    "group": "Daily/4.9-Qihui/OpenReview",
+    "difficulty": "easy",
+    "video_path": "website/623.mp4",
+    "sha256": "7848dacfbe52c0dcd7d87f5426bf50cf8607c8d1f5843dedc0a5d20fbd1e0095",
+    "bytes": 1793798,
+    "steps": [
+      "View Author Tasks",
+      "View the tasks that need to be completed.",
+      "Return user submissions"
+    ],
+    "frames": [
+      54,
+      115,
+      217
+    ],
+    "question": "What is the decision outcome displayed for the user's paper submission?",
+    "choices": [
+      "Rejected",
+      "Under Review",
+      "ICLR 2024 poster",
+      "Major Revisions Required"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-044",
+    "app": "weatherunderground.com",
+    "group": "Website/4.30-liuyi/weatherunderground.com",
+    "difficulty": "easy",
+    "video_path": "website/1149.mp4",
+    "sha256": "20ec457b17a0d22a6755eef9259721d3577375bc16b3c7e96ca9693d80fa28a6",
+    "bytes": 1854277,
+    "steps": [
+      "Keyboard input",
+      "Move the mouse to a prediction.",
+      "Click to select this prediction."
+    ],
+    "frames": [
+      133,
+      207,
+      240
+    ],
+    "question": "What did the user type into the Location field before selecting the city option?",
+    "choices": [
+      "New York Mills, NY",
+      "new york",
+      "New York Stewart International Airport",
+      "New York City, NY"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-045",
+    "app": "Edge",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4213.mp4",
+    "sha256": "966875d92791b895e1c1729eff17564295c861077610e2fcd4286429e938d6a6",
+    "bytes": 1859476,
+    "steps": [
+      "View webpage source code",
+      "Close the source code.",
+      "Screenshot the screen",
+      "Choose full screen screenshot",
+      "Close the image.",
+      "Print this page.",
+      "Cancel printing"
+    ],
+    "frames": [
+      106,
+      222,
+      391,
+      510,
+      660,
+      772,
+      882
+    ],
+    "question": "What action is performed after the user views the source code of the new tab page?",
+    "choices": [
+      "The user bookmarks the new tab page.",
+      "The user closes the source code tab.",
+      "The user refreshes the new tab page.",
+      "The user opens a new browser window."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-046",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/80.mp4",
+    "sha256": "df3c56f6428ec6382d4c03129f0d553d223bf102befd5da2d640900b26bf9f2d",
+    "bytes": 1941396,
+    "steps": [
+      "Move the mouse to \"new folder",
+      "Move the mouse to the bookmarks bar.",
+      "Click on the bookmarks bar.",
+      "Move the mouse to \"add current tab"
+    ],
+    "frames": [
+      103,
+      129,
+      153,
+      276
+    ],
+    "question": "What was the user's initial action when interacting with the bookmark feature?",
+    "choices": [
+      "The user added a new folder.",
+      "The user clicked on the 'Add current tab' button.",
+      "The user hovered over the 'New folder' option.",
+      "The user closed the bookmark sidebar."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-047",
+    "app": "walmart.com",
+    "group": "Website/5.1-liuyi/walmart.com",
+    "difficulty": "mid",
+    "video_path": "website/1481.mp4",
+    "sha256": "096b3d75b7cf91516f2f7533b408d72f892cc688655645ba7639d4c73c1cffc6",
+    "bytes": 1958424,
+    "steps": [
+      "Move to the left by hovering.",
+      "Close by hovering",
+      "Click to close the window.",
+      "Add product with careful attention to customer service."
+    ],
+    "frames": [
+      45,
+      136,
+      154,
+      180
+    ],
+    "question": "What action does the user take after considering the Walmart Protection Plan by Allstate?",
+    "choices": [
+      "The user adds the Walmart Protection Plan to the cart.",
+      "The user closes the modal without adding the Walmart Protection Plan.",
+      "The user changes the iPad color to silver.",
+      "The user increases the quantity of the iPad in the cart."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-048",
+    "app": "Overleaf",
+    "group": "Daily/4.5-Qihui/Overleaf",
+    "difficulty": "mid",
+    "video_path": "website/460.mp4",
+    "sha256": "26f4e29c215d2d1d42dd76f21c78edb76fa28a62e290942617898302081febfc",
+    "bytes": 2027600,
+    "steps": [
+      "Click to enter the synchronized project.",
+      "Choose the HonestyLLM program.",
+      "Click restore, withdraw synchronization operation.",
+      "Return to all project interfaces."
+    ],
+    "frames": [
+      115,
+      201,
+      244,
+      348
+    ],
+    "question": "Which section did the user navigate to in order to restore the 'HonestyLLM' project?",
+    "choices": [
+      "All Projects",
+      "Archived Projects",
+      "Shared with you",
+      "Trashed Projects"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-049",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/82.mp4",
+    "sha256": "a53630121ef99c278fa382b7f6dfc4610c7ae257655a1bcf20e650c6dadc8a3c",
+    "bytes": 2034576,
+    "steps": [
+      "Move the mouse to the back arrow.",
+      "Click the back arrow.",
+      "Click \"new folder\" to create a new folder.",
+      "Name the newly created folder \"shopping list\"."
+    ],
+    "frames": [
+      55,
+      81,
+      114,
+      276
+    ],
+    "question": "What action did the user perform after clicking the back arrow in the web browser?",
+    "choices": [
+      "Closed the browser window",
+      "Scrolled down the webpage",
+      "Opened a new browser tab",
+      "Created a new folder in the bookmark manager"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-050",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/87.mp4",
+    "sha256": "1ae4cde9d3b82c746c62e6bd3468ea138c587691f07130d3e8c8eb222240815d",
+    "bytes": 2042129,
+    "steps": [
+      "The mouse is on the back arrow.",
+      "Click to return",
+      "Load Google homepage",
+      "Load the options above."
+    ],
+    "frames": [
+      108,
+      142,
+      153,
+      205
+    ],
+    "question": "What action is performed with the mouse cursor in the video?",
+    "choices": [
+      "The cursor clicks on the Google search bar.",
+      "The cursor clicks on the back arrow to return to the previous page.",
+      "The cursor hovers over the 'Images' link on the Google homepage.",
+      "The cursor clicks on one of the shortcuts below the search bar."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-051",
+    "app": "snipping tools",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "mid",
+    "video_path": "software/4214.mp4",
+    "sha256": "3f395813b5a3cb676f4a23eb9b47566144440ed09250a59c1dbab77c6303eee9",
+    "bytes": 2050196,
+    "steps": [
+      "Create a new screenshot",
+      "Select specific area",
+      "Drawing on the image.",
+      "Choose the eraser.",
+      "Erase the drawing."
+    ],
+    "frames": [
+      84,
+      264,
+      463,
+      559,
+      614
+    ],
+    "question": "What action does the user take after capturing the screenshot with the Snipping Tool?",
+    "choices": [
+      "The user immediately saves the screenshot.",
+      "The user draws a red squiggly line on the screenshot.",
+      "The user shares the screenshot via email.",
+      "The user closes the Snipping Tool without making changes."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-052",
+    "app": "Grammarly",
+    "group": "Website/4.5-yu/Grammarly",
+    "difficulty": "hard",
+    "video_path": "website/261.mp4",
+    "sha256": "4ddcf2a3642e31fbdfc9d6e8647162e29c643d3761eb9c01234aff00eca68b67",
+    "bytes": 2091997,
+    "steps": [
+      "Click on the Delivery option.",
+      "The workbench should only leave errors related to Delivery, and only purple underline marks should remain in the text.",
+      "Click to modify feedback options.",
+      "View the specific content of the modifications.",
+      "Drag to adjust the expected degree of expectation.",
+      "Click the Rephrase button to let Grammarly perform the corresponding language organization."
+    ],
+    "frames": [
+      126,
+      159,
+      558,
+      590,
+      1028,
+      1056
+    ],
+    "question": "Which of the following actions did the user perform in the Grammarly application?",
+    "choices": [
+      "Adjusted the plagiarism detection settings.",
+      "Changed the document's font and size.",
+      "Used the slider to adjust the formality level in the Delivery feedback.",
+      "Uploaded an image to the document."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-053",
+    "app": "Microsoft Store",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "mid",
+    "video_path": "software/4216.mp4",
+    "sha256": "75f08b1f5b15eac88ea28d55a00482682beb112e43f2720b67848c7f2738e589",
+    "bytes": 2101912,
+    "steps": [
+      "Find QQ",
+      "Open QQ desktop version",
+      "View more information",
+      "Open social and check related applications."
+    ],
+    "frames": [
+      160,
+      515,
+      716,
+      970
+    ],
+    "question": "Which application did the user search for in the Microsoft Store?",
+    "choices": [
+      "WeChat",
+      "QQ",
+      "iQIYI",
+      "TranslucentTB"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-054",
+    "app": "weatherunderground.com",
+    "group": "Website/4.30-liuyi/weatherunderground.com",
+    "difficulty": "easy",
+    "video_path": "website/1153.mp4",
+    "sha256": "929b8a3163598c92e9df54c4717517f1037b9e7bb257809c47fb461166fda25f",
+    "bytes": 2174608,
+    "steps": [
+      "Home page content loading",
+      "Load complete",
+      "Move to the favorite city."
+    ],
+    "frames": [
+      67,
+      105,
+      231
+    ],
+    "question": "What information is fully displayed on the Weather Underground homepage once the loading is complete?",
+    "choices": [
+      "A list of recent searches and a login prompt",
+      "The current temperature, feels-like temperature, and hourly forecast for Manhattan, NY",
+      "A full-screen map with weather radar information",
+      "A breaking news section with severe weather alerts"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-055",
+    "app": "gsmarena",
+    "group": "Software/5.11-yuyue/gsmarena",
+    "difficulty": "easy",
+    "video_path": "software/4116.mp4",
+    "sha256": "5bf3ce240361497f1b744ed3ad17da226dcc745142400f15b28b15d902f91317",
+    "bytes": 2219761,
+    "steps": [
+      "View all blackberry products.",
+      "Sort by popularity.",
+      "Enter the product homepage."
+    ],
+    "frames": [
+      76,
+      199,
+      319
+    ],
+    "question": "Which sorting option is selected to rearrange the BlackBerry products on GSM Arena?",
+    "choices": [
+      "Time of release",
+      "Price",
+      "Popularity",
+      "Alphabetical order"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-056",
+    "app": "reddit",
+    "group": "Website/4.5-liuyi/reddit",
+    "difficulty": "easy",
+    "video_path": "website/119.mp4",
+    "sha256": "f804766c5ae4b8a766c0e5dc1bbb9462f209b58a71cdeea110b82fe4216f272e",
+    "bytes": 2293637,
+    "steps": [
+      "Hover the mouse over the downward arrow to bring up the year options.",
+      "Click the arrow button next to \"month\" to display options for twelve months.",
+      "Click on the December tag to display works created in December 2023."
+    ],
+    "frames": [
+      28,
+      90,
+      183
+    ],
+    "question": "Which year does the user select in the time filter dropdown menu?",
+    "choices": [
+      "2022",
+      "2023",
+      "2024",
+      "2021"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-057",
+    "app": "safeway.ca",
+    "group": "Website/5.1-liuyi/safeway.ca",
+    "difficulty": "mid",
+    "video_path": "website/1325.mp4",
+    "sha256": "bb92563c9a7c149f0a15a30cf7ac5e7552478d5b7f98cd8e1f2cf838a6226a63",
+    "bytes": 2300138,
+    "steps": [
+      "Hover over 'click here' to select your flavor.",
+      "Click on it.",
+      "Click on \"Greek Salad\" from the menu.",
+      "Hover over \"Add to Order."
+    ],
+    "frames": [
+      33,
+      57,
+      120,
+      153
+    ],
+    "question": "What action does the user take after selecting 'Greek Salad' from the menu?",
+    "choices": [
+      "The user navigates back to the home page.",
+      "The user adjusts the quantity of the order.",
+      "The user adds the Greek Salad to their order.",
+      "The user reads the allergy disclaimer."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-058",
+    "app": "stackoverflow",
+    "group": "Software/5.11-yuyue/stack overflow",
+    "difficulty": "mid",
+    "video_path": "software/4095.mp4",
+    "sha256": "b391cae12467f8cdc67dc954d61238b336af4f8d2b1081c44183f1e9bafba613",
+    "bytes": 2302220,
+    "steps": [
+      "View all company",
+      "Enter the search box",
+      "Search for companies related to open.",
+      "Enter the Zeiss Group homepage.",
+      "Follow the target company."
+    ],
+    "frames": [
+      115,
+      269,
+      334,
+      433,
+      512
+    ],
+    "question": "Which company did the user search for and subsequently view details of in the video?",
+    "choices": [
+      "Sartorius",
+      "ZEISS Group",
+      "Warner Bros. Discovery",
+      "National Security Agency"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-059",
+    "app": "metoffice.gov.uk",
+    "group": "Website/4.30-liuyi/metoffice.gov.uk",
+    "difficulty": "easy",
+    "video_path": "website/1147.mp4",
+    "sha256": "1f4fd03f1f7335ce61a7e05a8700ee6be374b75e3d52bff61d537c843bcdf4d2",
+    "bytes": 2309442,
+    "steps": [
+      "Please provide the instructions or objectives that need to be refined.",
+      "Load the information.",
+      "Loading complete."
+    ],
+    "frames": [
+      66,
+      180,
+      225
+    ],
+    "question": "What layer of weather information is being displayed on the map?",
+    "choices": [
+      "Temperature",
+      "Rainfall (mm/hour)",
+      "Wind Speed",
+      "Cloud Coverage"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-060",
+    "app": "edge, windows",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "easy",
+    "video_path": "multi/108.mp4",
+    "sha256": "59f82b9ffa83ad634a110686b9ec8155aae098f8f12062fb7391804c0ac7c79d",
+    "bytes": 2311151,
+    "steps": [
+      "Click on the input method button in the bottom right corner.",
+      "Selected English input method",
+      "Selection completed, input method selection window closed."
+    ],
+    "frames": [
+      119,
+      153,
+      169
+    ],
+    "question": "Which input method was selected by the user in the video?",
+    "choices": [
+      "Chinese (Simplified, China)",
+      "English (United Kingdom)",
+      "French (France)",
+      "Spanish (Spain)"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-061",
+    "app": "metoffice.gov.uk",
+    "group": "Website/4.30-liuyi/metoffice.gov.uk",
+    "difficulty": "mid",
+    "video_path": "website/1148.mp4",
+    "sha256": "e4fe0191cb78f271a10119a65269bd1c22861879e25d16e2c0fd9c0c0fa6ea32",
+    "bytes": 2347997,
+    "steps": [
+      "Click the search button.",
+      "Load the search results.",
+      "Click on \"profession.",
+      "Please provide a polished output of the following English instructions: input.",
+      "Refine: Use the hover function to search."
+    ],
+    "frames": [
+      21,
+      60,
+      174,
+      276,
+      297
+    ],
+    "question": "What is the profession selected after refining the job search in the video?",
+    "choices": [
+      "Business",
+      "Marketing",
+      "Engineering",
+      "IT"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-062",
+    "app": "walmart.com",
+    "group": "Website/5.1-liuyi/walmart.com",
+    "difficulty": "mid",
+    "video_path": "website/1482.mp4",
+    "sha256": "9f5378bba0d4d93fe908cf6b6cf624623d1c2adc11a1da66a4eca711c14c8b22",
+    "bytes": 2404440,
+    "steps": [
+      "Navigate to the next picture.",
+      "Hover over the item to add it to your cart.",
+      "Click on the item.",
+      "Please provide the full English sentence that needs to be refined."
+    ],
+    "frames": [
+      33,
+      75,
+      102,
+      186
+    ],
+    "question": "Which action is taken by the user in the Walmart website video?",
+    "choices": [
+      "The user writes a product review.",
+      "The user adds the iPad to their wishlist.",
+      "The user adds the iPad to their shopping cart.",
+      "The user compares the iPad with another product."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-063",
+    "app": "Grammarly",
+    "group": "Website/4.5-yu/Grammarly",
+    "difficulty": "hard",
+    "video_path": "website/266.mp4",
+    "sha256": "b6acf5a8987aacac879cb07781ce95a7196a96947f9624e0acfa54e98633806e",
+    "bytes": 2407336,
+    "steps": [
+      "Click on the Clarity option.",
+      "The workbench only leaves Clarity-related errors, and only blue underline marks are left in the text.",
+      "Click on the part marked with a blue underline to view error information.",
+      "Click \"Edit Suggestions\" to complete text editing and replacement.",
+      "Click on the error marked with a blue underline to view the error message.",
+      "Click \"Edit Suggestions\" to complete text modification and replacement."
+    ],
+    "frames": [
+      248,
+      416,
+      570,
+      919,
+      980,
+      1089
+    ],
+    "question": "What happens to the document's clarity score after the user makes the suggested edits?",
+    "choices": [
+      "The score decreases.",
+      "There is no change in the score.",
+      "The score increases.",
+      "The clarity score is not visible."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-064",
+    "app": "booking.com",
+    "group": "Website/4.5-huichi",
+    "difficulty": "mid",
+    "video_path": "website/369.mp4",
+    "sha256": "a19b81dad5952a50bcc444be3f589a0dc5b6a05d13456bb00b92ef9395c7671c",
+    "bytes": 2474046,
+    "steps": [
+      "Raise the price to 200",
+      "The initial price is raised to 135.",
+      "Click on the restaurant.",
+      "Click on the one with a swimming pool.",
+      "Scroll to view"
+    ],
+    "frames": [
+      60,
+      213,
+      405,
+      742,
+      930
+    ],
+    "question": "Which two facilities did the user select to filter the hotel search results?",
+    "choices": [
+      "Parking and Free WiFi",
+      "Restaurant and Swimming Pool",
+      "Fitness center and Airport shuttle",
+      "Spa and Family rooms"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-065",
+    "app": "Notion",
+    "group": "Software/Software-4.5-Peter/Notion/10",
+    "difficulty": "hard",
+    "video_path": "software/149.mp4",
+    "sha256": "2396a26f84c9591f2bbae2d1bb4dade8b950f05ef609d67015821a41a9e92414",
+    "bytes": 2494330,
+    "steps": [
+      "Start adding new web page bookmarks.",
+      "Start entering the new webpage bookmark address.",
+      "Copy and paste the new webpage bookmark address.",
+      "Confirm creating a new webpage bookmark.",
+      "Move the block to the 'General' category.",
+      "Identify webpage bookmark address, display webpage content preview."
+    ],
+    "frames": [
+      12,
+      42,
+      54,
+      88,
+      117,
+      160
+    ],
+    "question": "Which movie was added as a new bookmark in the 'General' category?",
+    "choices": [
+      "Forrest Gump (1994)",
+      "Dunkirk (2017)",
+      "The Godfather (1972)",
+      "2001: A Space Odyssey (1968)"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-066",
+    "app": "Notion",
+    "group": "Software/Software-4.5-Peter/Notion/10",
+    "difficulty": "mid",
+    "video_path": "software/157.mp4",
+    "sha256": "7f44d093b51467592144ec1004c6ddc6875ec2558ebe9f8d0b5de6446edb5ab4",
+    "bytes": 2517710,
+    "steps": [
+      "Revoke the previous operation.",
+      "Slide down to see more options.",
+      "Expand the list",
+      "Collapse the list",
+      "Slide to view more options."
+    ],
+    "frames": [
+      24,
+      84,
+      109,
+      122,
+      150
+    ],
+    "question": "What action did the user perform on the 'Watched' column?",
+    "choices": [
+      "Added a new movie to the 'Watched' column.",
+      "Dragged a movie from one column and placed it into the 'Watched' column.",
+      "Deleted the 'Watched' column.",
+      "Renamed the 'Watched' column."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-067",
+    "app": "github",
+    "group": "Website/5.7-yuyue/github",
+    "difficulty": "hard",
+    "video_path": "website/1279.mp4",
+    "sha256": "a8e7825c211133ef741bf071b22fe9371513694b0d3f2f8b2e4b360de8b4c54d",
+    "bytes": 2662237,
+    "steps": [
+      "View issue resource",
+      "View the issues published by the author.",
+      "Browse all comments",
+      "Carry out the commenting operation.",
+      "Reply to the comments on the objectives.",
+      "Edit the reply content to 123.",
+      "Preview comment style"
+    ],
+    "frames": [
+      65,
+      380,
+      525,
+      562,
+      618,
+      737,
+      786
+    ],
+    "question": "What action does the user perform after initially typing the comment '似乎有时间可以搞一下。'?",
+    "choices": [
+      "The user posts the comment immediately.",
+      "The user edits the reply content to '123'.",
+      "The user closes the issue.",
+      "The user opens a new issue."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-068",
+    "app": "Openai",
+    "group": "Software/5.11-yuyue/Openai",
+    "difficulty": "mid",
+    "video_path": "software/4119.mp4",
+    "sha256": "8fe93087e10f352a908c97f99a36f3d51a63c4ad39e591b5915f0556af297e73",
+    "bytes": 2671228,
+    "steps": [
+      "View research-related products.",
+      "Enter the gpt4 product page.",
+      "Enter the sora product introduction page.",
+      "Read technical report",
+      "View the introduction about Sora."
+    ],
+    "frames": [
+      39,
+      93,
+      276,
+      376,
+      482
+    ],
+    "question": "Which product page did the cursor navigate to after initially selecting 'GPT-4' from the dropdown menu?",
+    "choices": [
+      "DALL-E 3",
+      "Sora",
+      "ChatGPT",
+      "Overview"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-069",
+    "app": "github",
+    "group": "Website/5.7-yuyue/github",
+    "difficulty": "hard",
+    "video_path": "website/1280.mp4",
+    "sha256": "4a6f48133031de4afaca804a5e3b3b4039159858fc32cc7aebd8fc0423bbba4d",
+    "bytes": 2749474,
+    "steps": [
+      "View the project requests.",
+      "View project discussion information.",
+      "View discussions under the general tag.",
+      "Enter the target discussion.",
+      "View discussions under the QA tag.",
+      "View target discussion information."
+    ],
+    "frames": [
+      27,
+      125,
+      231,
+      331,
+      538,
+      600
+    ],
+    "question": "Which tab did the user navigate to after examining the 'Pull requests' tab?",
+    "choices": [
+      "Code",
+      "Discussions",
+      "Security",
+      "Insights"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-070",
+    "app": "reddit",
+    "group": "Website/4.5-liuyi/reddit",
+    "difficulty": "easy",
+    "video_path": "website/115.mp4",
+    "sha256": "53bd52d69c65b844f915604fd6886805b8d8cd832a9e76206f2289e003f3d04c",
+    "bytes": 2820399,
+    "steps": [
+      "Click the \"X\" to close unrelated tabs.",
+      "Click to share",
+      "Click on the embedded sharing method."
+    ],
+    "frames": [
+      57,
+      111,
+      142
+    ],
+    "question": "What action does the user take after clicking on the 'Share' button for the Reddit post?",
+    "choices": [
+      "The user copies the link to the post.",
+      "The user chooses to crosspost the content.",
+      "The user embeds the video onto another platform.",
+      "The user comments on the post."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-071",
+    "app": "Grammarly",
+    "group": "Website/4.5-yu/Grammarly",
+    "difficulty": "mid",
+    "video_path": "website/259.mp4",
+    "sha256": "65e48225b0904d90638667637c9fae8efc54fb9392f4bed570ce2322dbe26c12",
+    "bytes": 2830549,
+    "steps": [
+      "Enter Grammarly workspace.",
+      "Click the Plagiarism button in the bottom right corner to enable the plagiarism checker.",
+      "Wait for the inspection to be completed.",
+      "View inspection results",
+      "Click the arrow button to view the information of the next suspected plagiarized section."
+    ],
+    "frames": [
+      57,
+      131,
+      281,
+      731,
+      1348
+    ],
+    "question": "After the plagiarism check, how many web sources did Grammarly list that matched sections of the document's text?",
+    "choices": [
+      "5 sources",
+      "9 sources",
+      "3 sources",
+      "12 sources"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-072",
+    "app": "booking.com",
+    "group": "Website/4.5-huichi",
+    "difficulty": "easy",
+    "video_path": "website/446.mp4",
+    "sha256": "8f4fed8c08b8ba663ac272488eee277c32ce94bbc90686878efb44d40cd2255c",
+    "bytes": 2863479,
+    "steps": [
+      "Click on the airport.",
+      "Click on room service.",
+      "Waiting for loading"
+    ],
+    "frames": [
+      144,
+      390,
+      558
+    ],
+    "question": "What visual indicator is displayed after each facility is selected in the Booking.com GUI?",
+    "choices": [
+      "A confirmation message",
+      "A loading animation",
+      "A pop-up window",
+      "An error message"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-073",
+    "app": "booking.com",
+    "group": "Website/4.5-huichi",
+    "difficulty": "mid",
+    "video_path": "website/383.mp4",
+    "sha256": "e8163ceae4f96731d0e97791cf95ec746510ca3222c5b0d61069ef54bf654487",
+    "bytes": 2864498,
+    "steps": [
+      "Click for the most views.",
+      "Click on the no smoking room.",
+      "Click on airport round trip",
+      "Scroll to view"
+    ],
+    "frames": [
+      120,
+      396,
+      480,
+      708
+    ],
+    "question": "Which filter was added last in the video sequence?",
+    "choices": [
+      "Swimming Pool",
+      "Airport shuttle",
+      "Spa and wellness centre",
+      "Breakfast included"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-074",
+    "app": "github",
+    "group": "Website/5.7-yuyue/github",
+    "difficulty": "hard",
+    "video_path": "website/1277.mp4",
+    "sha256": "989e87e90de6762bf9103f53588de5d28a1ce951681399cc20f7d249b07b5385",
+    "bytes": 2998553,
+    "steps": [
+      "View pull requests",
+      "View all closed requests",
+      "View all open requests",
+      "Enter the target requests",
+      "Browse the commits of the request.",
+      "Browse files changed"
+    ],
+    "frames": [
+      43,
+      142,
+      228,
+      296,
+      413,
+      478
+    ],
+    "question": "What can be inferred about the pull request titled 'Word Cloud优化词间隔'?",
+    "choices": [
+      "It was closed without being merged.",
+      "It is still open and requires a review.",
+      "It has been merged and closed.",
+      "It is related to optimizing the project's security."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-075",
+    "app": "github",
+    "group": "Website/5.7-yuyue/github",
+    "difficulty": "hard",
+    "video_path": "website/1283.mp4",
+    "sha256": "f03ec274738a5e52a4e95b2f4907e99b3201ef090c736b4601dfbefa2d0aa3a5",
+    "bytes": 3012195,
+    "steps": [
+      "View the branches of this project.",
+      "Return to the project source code page.",
+      "Enter the target folder.",
+      "View the code of the target file.",
+      "Browse the code",
+      "Copy files",
+      "View the blame information of this file."
+    ],
+    "frames": [
+      83,
+      184,
+      263,
+      359,
+      477,
+      534,
+      581
+    ],
+    "question": "Which button does the user click to return to the main repository page from the branches view?",
+    "choices": [
+      "Issues",
+      "Pull requests",
+      "Code",
+      "Security"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-076",
+    "app": "broadcom",
+    "group": "Software/5.12-yuyue/broadcom",
+    "difficulty": "mid",
+    "video_path": "software/3614.mp4",
+    "sha256": "4ea5a9df5fa3b8d0e24e80d0e8169ad8a684848a643cca8a3bc4d8105725a88c",
+    "bytes": 3070521,
+    "steps": [
+      "Choose target item technical support",
+      "View target-related information.",
+      "Expand categories",
+      "View target item support"
+    ],
+    "frames": [
+      105,
+      250,
+      422,
+      458
+    ],
+    "question": "Which action is performed first after navigating to the Mainframe Software installation page?",
+    "choices": [
+      "Accessing the 'Announcements and News' section",
+      "Expanding the 'Installing' category",
+      "Reading the 'Command Reference'",
+      "Downloading software from the 'Getting Started' section"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-077",
+    "app": "Notion",
+    "group": "Software/Software-4.5-Peter/Notion/1",
+    "difficulty": "mid",
+    "video_path": "software/38.mp4",
+    "sha256": "8c0f845846804d2fd2564a4f8d644745fa3fd87092445eefa06c67ca335f5a7b",
+    "bytes": 3084091,
+    "steps": [
+      "Remove the \"strikethrough\" effect from the text in the application.",
+      "Mark the text as \"code",
+      "Cancel marking the text as \"code",
+      "Mark the text as \"formula"
+    ],
+    "frames": [
+      24,
+      91,
+      168,
+      204
+    ],
+    "question": "Which of the following formatting options is applied and then removed from the text?",
+    "choices": [
+      "Bold",
+      "Code",
+      "Italic",
+      "Highlight"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-078",
+    "app": "gsmarena",
+    "group": "Software/5.11-yuyue/gsmarena",
+    "difficulty": "easy",
+    "video_path": "software/4114.mp4",
+    "sha256": "1f007112af3b8aa0339542a7c3bd0ae890f24c5f663ec908759c65fa6bd41619",
+    "bytes": 3093384,
+    "steps": [
+      "Enter the electric car website.",
+      "View Dacia brand products.",
+      "Enter the homepage of the target vehicle model."
+    ],
+    "frames": [
+      46,
+      214,
+      329
+    ],
+    "question": "Which electric vehicle model did the user click on for detailed information?",
+    "choices": [
+      "Spring Electric 45 2024",
+      "Spring Electric 65 2024",
+      "Spring Electric 45 2021",
+      "Spring Electric 65 2023"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-079",
+    "app": "stackoverflow",
+    "group": "Software/5.11-yuyue/stack overflow",
+    "difficulty": "mid",
+    "video_path": "software/4096.mp4",
+    "sha256": "e153e300d04d222588b6692bc744464795c565ff416db127fbef1e5cce0db75b",
+    "bytes": 3206777,
+    "steps": [
+      "Enter the target problem details page.",
+      "Browse the problem webpage.",
+      "Propose questions",
+      "Return to the homepage of the stack website.",
+      "View bountied related questions."
+    ],
+    "frames": [
+      66,
+      245,
+      336,
+      502,
+      651
+    ],
+    "question": "Which tab did the user click on to sort questions by those offering bounties for solutions?",
+    "choices": [
+      "Interesting",
+      "Bountied",
+      "Hot",
+      "Week"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-080",
+    "app": "CCFDDL",
+    "group": "Daily/4.5-Qihui/CCFDDL",
+    "difficulty": "mid",
+    "video_path": "website/479.mp4",
+    "sha256": "2af1e232d5c8b15715b6eecf153c32e984bcdc9fa6555e6dba5d8496cf12b850",
+    "bytes": 3211259,
+    "steps": [
+      "Deselect all",
+      "Select artificial intelligence classification",
+      "Uncheck CCF-C",
+      "Uncheck CCF-B.",
+      "View NeurIPS 2024 conference information."
+    ],
+    "frames": [
+      72,
+      112,
+      294,
+      313,
+      364
+    ],
+    "question": "Which classification categories did the user deselect in the video?",
+    "choices": [
+      "CCF A and CCF B",
+      "CCF B and CCF C",
+      "CCF C and Non-CCF",
+      "CCF A and Non-CCF"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-081",
+    "app": "walmart.com",
+    "group": "Website/5.1-liuyi/walmart.com",
+    "difficulty": "mid",
+    "video_path": "website/1484.mp4",
+    "sha256": "e3077758cf819a8856d505b4a63924e6453646786f4b40ca4c5dbe1c63ef04b7",
+    "bytes": 3298367,
+    "steps": [
+      "Hover over the option.",
+      "Click on the item.",
+      "Please provide more specific details.",
+      "Please scroll down."
+    ],
+    "frames": [
+      55,
+      106,
+      136,
+      198
+    ],
+    "question": "Which action did the user perform after hovering over the iPad on the Walmart online store?",
+    "choices": [
+      "The user added the iPad to the shopping cart.",
+      "The user clicked on the iPad to view more details.",
+      "The user navigated to the home electronics section.",
+      "The user searched for a different product."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-082",
+    "app": "walmart.com",
+    "group": "Website/5.1-liuyi/walmart.com",
+    "difficulty": "mid",
+    "video_path": "website/1483.mp4",
+    "sha256": "f40544c6332b2c8e146abfaeaa25a3fee6c3fffe2893123431db0c3688552562",
+    "bytes": 3335111,
+    "steps": [
+      "Click \"Shop Now.",
+      "Hover over the back arrow.",
+      "Click on the item.",
+      "Leap backwards."
+    ],
+    "frames": [
+      31,
+      122,
+      165,
+      198
+    ],
+    "question": "What action does the user take after hovering over the 'Shop now' button?",
+    "choices": [
+      "The user clicks the 'Shop now' button.",
+      "The user hovers over and then clicks the back arrow in the browser.",
+      "The user scrolls down the page.",
+      "The user signs into their Walmart account."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-083",
+    "app": "weatherunderground.com",
+    "group": "Website/4.30-liuyi/weatherunderground.com",
+    "difficulty": "mid",
+    "video_path": "website/1157.mp4",
+    "sha256": "44d3f7aface712cce4c544516cfe49bd59cb09135554878a9b4edbd02b8c23bb",
+    "bytes": 3373028,
+    "steps": [
+      "Move the mouse to the play button.",
+      "Click to start playing.",
+      "Click pause",
+      "Click to start"
+    ],
+    "frames": [
+      55,
+      79,
+      211,
+      262
+    ],
+    "question": "What action does the user perform to visualize the precipitation movement on the map?",
+    "choices": [
+      "Zoom in on the map",
+      "Click on the satellite button",
+      "Click on the play button",
+      "Adjust the precipitation accumulation sliders"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-084",
+    "app": "reddit",
+    "group": "Website/4.5-liuyi/reddit",
+    "difficulty": "easy",
+    "video_path": "website/122.mp4",
+    "sha256": "c16a3b3bd04ad3daee62a8a1bc3c6c3603bf00dde8c58219de368333cd34f637",
+    "bytes": 3439262,
+    "steps": [
+      "Click to create a community.",
+      "Enter the name of the community.",
+      "Enter the community name as \"fans of dune2"
+    ],
+    "frames": [
+      34,
+      111,
+      294
+    ],
+    "question": "What action is taken after entering the name 'fans of dune2' for the new community?",
+    "choices": [
+      "The user toggles the 'Mature (18+)' option.",
+      "The user changes the community type to 'Private'.",
+      "The user clicks on the 'Create r/fans of dune2' button.",
+      "The user cancels the community creation process."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-085",
+    "app": "SAP",
+    "group": "Software/5.11-yuyue/sap",
+    "difficulty": "mid",
+    "video_path": "software/4099.mp4",
+    "sha256": "d2d1e9937f1f45c99011b8c58b67a229f6145fa6212f5d18b0311e6eb6f84e9f",
+    "bytes": 3450620,
+    "steps": [
+      "Browse the webpage",
+      "View detailed information about the target.",
+      "Enter the product details page.",
+      "View detailed information about the employee.",
+      "Enter the details of the target product."
+    ],
+    "frames": [
+      126,
+      151,
+      408,
+      588,
+      655
+    ],
+    "question": "What is the main goal of the SAP SuccessFactors solutions as shown in the video?",
+    "choices": [
+      "To manage financial resources efficiently",
+      "To provide a platform for customer relationship management",
+      "To offer next-generation solutions for core HR, talent management, and employee experience",
+      "To automate and streamline procurement processes"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-086",
+    "app": "weathernews.com",
+    "group": "Website/4.30-liuyi/weathernews.com",
+    "difficulty": "easy",
+    "video_path": "website/1208.mp4",
+    "sha256": "82252f9cb5742827819cf0739d4ad38dab3e9aaee22378c416923123e266b2f5",
+    "bytes": 3513316,
+    "steps": [
+      "Move to news",
+      "Click on news",
+      "Move to a new line."
+    ],
+    "frames": [
+      51,
+      81,
+      171
+    ],
+    "question": "What significant action did Weathernews take on the 16th of February 2024?",
+    "choices": [
+      "They received an award for climate action.",
+      "They participated in the COP conference.",
+      "They launched the 'Berth Waiting Forecast' service.",
+      "They enforced a new Emissions Trading Scheme."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-087",
+    "app": "Todoist",
+    "group": "Software/Software-4.5-Peter/Todoist",
+    "difficulty": "mid",
+    "video_path": "software/3.mp4",
+    "sha256": "105df2ead14a57e88f83df3788e52855eaa3580aaf42332a0bb404faa7f0a11e",
+    "bytes": 3643232,
+    "steps": [
+      "Enter the new project name.",
+      "Slide to view more options.",
+      "Open the folder and select the menu.",
+      "Select folder",
+      "Confirm creation of new project"
+    ],
+    "frames": [
+      135,
+      178,
+      183,
+      213,
+      265
+    ],
+    "question": "Which folder did the user assign to the new project?",
+    "choices": [
+      "Initialization",
+      "Lethal Company",
+      "Progressing",
+      "GUI Annotation"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-088",
+    "app": "weatherunderground.com",
+    "group": "Website/4.30-liuyi/weatherunderground.com",
+    "difficulty": "mid",
+    "video_path": "website/1156.mp4",
+    "sha256": "c531793329752fcaf478ce839e47fa495f97f37677f6977664f5824fd9c3d8b0",
+    "bytes": 3742489,
+    "steps": [
+      "Place the mouse on the sensor network.",
+      "Click to expand the options below.",
+      "Place the mouse on the weather station network.",
+      "Click, page redirect"
+    ],
+    "frames": [
+      62,
+      117,
+      174,
+      210
+    ],
+    "question": "What action does the user take after hovering over the 'Sensor Network' tab?",
+    "choices": [
+      "The user clicks on the 'Maps & Radar' tab.",
+      "The user selects 'Weather Station Network' from the dropdown.",
+      "The user navigates to the 'Severe Weather' section.",
+      "The user logs into their account."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-089",
+    "app": "reddit",
+    "group": "Website/4.5-liuyi/reddit",
+    "difficulty": "easy",
+    "video_path": "website/121.mp4",
+    "sha256": "167ab454627148a6cfe2cc51e4cb742f22604749f21dcd33eea28cc4698079b3",
+    "bytes": 3858725,
+    "steps": [
+      "Click on the search text box and direct keyboard input to the search text box.",
+      "Enter \"dune2\" in the search text box.",
+      "Press the enter key on the keyboard to start the search."
+    ],
+    "frames": [
+      120,
+      213,
+      279
+    ],
+    "question": "Which action did the user perform after returning to the Reddit home feed?",
+    "choices": [
+      "The user scrolled through the home feed.",
+      "The user posted a new thread.",
+      "The user clicked on the search text box and typed 'dune2'.",
+      "The user logged out of Reddit."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-090",
+    "app": "SAP",
+    "group": "Software/5.11-yuyue/sap",
+    "difficulty": "hard",
+    "video_path": "software/4100.mp4",
+    "sha256": "67194ae162b12d74adcd18dd2e8ce6e99080c9ec32ae375d532b3e73f4e30fa4",
+    "bytes": 3859866,
+    "steps": [
+      "View SAP partners.",
+      "View community",
+      "View the latest news.",
+      "View the content of the target article.",
+      "Return to the SAP community.",
+      "Browse the community.",
+      "View user information"
+    ],
+    "frames": [
+      37,
+      79,
+      129,
+      261,
+      518,
+      673,
+      736
+    ],
+    "question": "What action did the user take after reading about the Digital Services Act's impact on the SAP community?",
+    "choices": [
+      "The user left a comment on the article.",
+      "The user returned to the main community page.",
+      "The user closed the browser.",
+      "The user downloaded a related document."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-091",
+    "app": "stackoverflow",
+    "group": "Software/5.11-yuyue/stack overflow",
+    "difficulty": "hard",
+    "video_path": "software/4097.mp4",
+    "sha256": "c44c3946d2cfbd99d7951dd4ce67c71e37413fc4de2b678cadd138df7265de29",
+    "bytes": 3861279,
+    "steps": [
+      "Enter the HTML tag page to view all related issues.",
+      "Choose to display tags.",
+      "Browse related questions.",
+      "Enter the target tag page.",
+      "Filter questions for unanswered questions.",
+      "Enter the target problem details page.",
+      "Set the personal question response content to 123."
+    ],
+    "frames": [
+      129,
+      219,
+      302,
+      370,
+      479,
+      564,
+      751
+    ],
+    "question": "What action does the user take after viewing the list of questions tagged with 'html'?",
+    "choices": [
+      "Posts a new question about HTML.",
+      "Filters the results to show only 'Unanswered' questions.",
+      "Leaves a comment on an existing HTML question.",
+      "Closes the Stack Overflow tab."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-092",
+    "app": "edge, ebay, google",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/171.mp4",
+    "sha256": "b9f9ba63cd1272ebf9a8c6e12d5d3dda96e54a1c44fc7be96951f73d5eb5ac15",
+    "bytes": 3976452,
+    "steps": [
+      "Selected the price of a certain item on eBay and copied it.",
+      "Click on the currency conversion website in the top webpage bar.",
+      "The selected exchange rate before conversion.",
+      "Paste the new price to be converted.",
+      "Click on the address bar of the webpage, and select the entire URL."
+    ],
+    "frames": [
+      89,
+      184,
+      242,
+      264,
+      312
+    ],
+    "question": "Which graphics card's price is copied for conversion in the video?",
+    "choices": [
+      "PNY NVIDIA RTX A6000 48GB GDDR6",
+      "PNY RTX 3060 12GB",
+      "ASUS ROG STRIX RTX 3090",
+      "Gigabyte GeForce GTX 1660"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "gui-093",
+    "app": "reddit",
+    "group": "Website/4.5-liuyi/reddit",
+    "difficulty": "easy",
+    "video_path": "website/118.mp4",
+    "sha256": "de102a445810b19c8dde48a8d4d699dc01972200ea44edefd05b595e9bb4b529",
+    "bytes": 3994712,
+    "steps": [
+      "Click on the sub-tag \"Keanu Reeves\" under the celebrity tag to view related content.",
+      "Scroll down with the mouse to view more related content.",
+      "Scroll up with the mouse."
+    ],
+    "frames": [
+      51,
+      165,
+      210
+    ],
+    "question": "What action did the user take after clicking on the 'Keanu Reeves' sub-tag?",
+    "choices": [
+      "The user logged out of Reddit.",
+      "The user scrolled through Keanu Reeves related content.",
+      "The user posted a new thread about Keanu Reeves.",
+      "The user searched for a different celebrity."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-094",
+    "app": "weathernews.com",
+    "group": "Website/4.30-liuyi/weathernews.com",
+    "difficulty": "easy",
+    "video_path": "website/1205.mp4",
+    "sha256": "7e667101783d6d97c6e0ddd1027271cdb597a3cbc70566c9afd32c3064ca705d",
+    "bytes": 4027785,
+    "steps": [
+      "Click on the question mark.",
+      "Load search content",
+      "The search results are loaded."
+    ],
+    "frames": [
+      36,
+      81,
+      103
+    ],
+    "question": "What is displayed on the new page after the user clicks the search icon?",
+    "choices": [
+      "A new weather forecast",
+      "A list of weather-related services",
+      "A series of article titles as search results",
+      "An error message indicating the page cannot be found"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-095",
+    "app": "Openai",
+    "group": "Software/5.11-yuyue/Openai",
+    "difficulty": "mid",
+    "video_path": "software/4121.mp4",
+    "sha256": "6c9ba9b754709a2014850bbe351c8f26899d5f877aeb22a4b51da42fc47785bb",
+    "bytes": 4044886,
+    "steps": [
+      "Review the research index.",
+      "View overview",
+      "View the content related to the objectives.",
+      "View the introduction content about the company.",
+      "View detailed news content"
+    ],
+    "frames": [
+      34,
+      120,
+      217,
+      266,
+      420
+    ],
+    "question": "What feature was introduced for better administrative control as per the detailed news content?",
+    "choices": [
+      "Multi-Model API deployment",
+      "Projects feature for granular control",
+      "Cross-platform integration",
+      "Cloud-based user analytics"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-096",
+    "app": "CCFDDL",
+    "group": "Daily/4.5-Qihui/CCFDDL",
+    "difficulty": "easy",
+    "video_path": "website/480.mp4",
+    "sha256": "6d9d422f1477dfbc6f37a00014de54c798206419580006cd9ce3b8a2854499f7",
+    "bytes": 4092139,
+    "steps": [
+      "Click to enter CCFDDL's Github.",
+      "Click \"Star\" to bookmark the Github repository.",
+      "View the tabular demo of CCFDDl."
+    ],
+    "frames": [
+      48,
+      259,
+      448
+    ],
+    "question": "What action does the user perform in the video?",
+    "choices": [
+      "The user clones the GitHub repository.",
+      "The user opens a new pull request.",
+      "The user stars the GitHub repository.",
+      "The user merges a branch into main."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-097",
+    "app": "edge, ebay, google",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "easy",
+    "video_path": "multi/188.mp4",
+    "sha256": "091cb3db8d22e51d878289db9e0a6e5dfd992b93729e9a2dc72db093f33fe4f0",
+    "bytes": 4193973,
+    "steps": [
+      "Select the price of a certain item.",
+      "Switch to the currency conversion website.",
+      "Paste the new price to be converted, replacing the previous one."
+    ],
+    "frames": [
+      137,
+      193,
+      254
+    ],
+    "question": "What price did the user copy from the eBay listing before switching to the currency converter?",
+    "choices": [
+      "£5099.99",
+      "£7080.55",
+      "£6465.00",
+      "£3946.80"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-098",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/81.mp4",
+    "sha256": "3a4c56c3dbffdc777cd30710f0428cc08271e2ce6c1e8d73318acf74af3861c5",
+    "bytes": 4215081,
+    "steps": [
+      "Move the mouse to a search result.",
+      "Scroll down with the mouse.",
+      "Scroll up with the mouse.",
+      "Move the mouse to the search bar.",
+      "Click the \"X\" to clear."
+    ],
+    "frames": [
+      91,
+      133,
+      171,
+      240,
+      273
+    ],
+    "question": "What action did the user take after reviewing the search results?",
+    "choices": [
+      "The user clicked on one of the search results.",
+      "The user scrolled through the 'People also ask' section.",
+      "The user cleared the search content in the search bar.",
+      "The user navigated to a different website."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-099",
+    "app": "metoffice.gov.uk",
+    "group": "Website/4.30-liuyi/metoffice.gov.uk",
+    "difficulty": "easy",
+    "video_path": "website/1145.mp4",
+    "sha256": "36367f7fedc3cb46b54c01bfbbb360b3a0e197c519649fa495679e0d09f7c7d1",
+    "bytes": 4263246,
+    "steps": [
+      "Load the information.",
+      "Hover over the map area.",
+      "Scroll to view the contract map."
+    ],
+    "frames": [
+      34,
+      169,
+      247
+    ],
+    "question": "How does the weather map GUI indicate the temperature for specific locations?",
+    "choices": [
+      "Through an audio announcement",
+      "Using color-coded regions on the map",
+      "By displaying temperatures in white boxes next to city names",
+      "Temperature data appears in a list format on the side"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-100",
+    "app": "github",
+    "group": "Website/5.7-yuyue/github",
+    "difficulty": "hard",
+    "video_path": "website/1281.mp4",
+    "sha256": "5445d56e138b85958c4c4ef4bc53363a93ddaa956325f3a0da38571f6602fade",
+    "bytes": 4312962,
+    "steps": [
+      "View all releases versions",
+      "Browse the releases information posted by the author.",
+      "View project tags",
+      "Enter v2.0.8 version information.",
+      "Return to the code homepage.",
+      "View the content under the WeChat tag on GitHub."
+    ],
+    "frames": [
+      92,
+      178,
+      249,
+      349,
+      402,
+      490
+    ],
+    "question": "What action did the user perform after inspecting the 'Releases' section?",
+    "choices": [
+      "The user cloned the repository.",
+      "The user navigated to view the details of the v2.0.8 release.",
+      "The user opened an issue in the repository.",
+      "The user submitted a pull request."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-101",
+    "app": "Microsoft Store",
+    "group": "Software/5.3-tianshuo",
+    "difficulty": "hard",
+    "video_path": "software/4225.mp4",
+    "sha256": "54a0014c3aad7f244a76291323bed03c45ba2d08dad1ac9414001acf9c1d0e0a",
+    "bytes": 4356520,
+    "steps": [
+      "View specific information about the application.",
+      "Find more applications",
+      "Choose specific application",
+      "Download the application",
+      "View more application information",
+      "Pause download"
+    ],
+    "frames": [
+      93,
+      186,
+      232,
+      453,
+      642,
+      878
+    ],
+    "question": "What action does the user take after scrolling through the list of applications by G5 Entertainment AB?",
+    "choices": [
+      "The user closes the Microsoft Store.",
+      "The user selects 'Twilight Land: Hidden Object & Match 3 Game' to view more details.",
+      "The user performs another search in the Microsoft Store.",
+      "The user navigates to the Microsoft Store settings."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-102",
+    "app": "edge, vscode",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/83.mp4",
+    "sha256": "57c8731ae778330d8ba2346702de158d5fc6face59453cfc479d5f876cebdf3c",
+    "bytes": 4507717,
+    "steps": [
+      "Preview the files in the left sidebar file system.",
+      "Click on anno.ipynb",
+      "Pulled the window to make the VScode window wider.",
+      "Roll the mouse upwards to browse the file information above.",
+      "Scroll back to the top and then start scrolling down again.",
+      "Continue scrolling down.",
+      "Scroll to the bottom",
+      "Clicked on the webpage, the webpage became the first layer of the screen."
+    ],
+    "frames": [
+      70,
+      90,
+      118,
+      171,
+      212,
+      319,
+      342,
+      355
+    ],
+    "question": "What action does the user perform after previewing the files in the left sidebar file system of VSCode?",
+    "choices": [
+      "The user closes the VSCode application.",
+      "The user clicks on 'anno.ipynb' file.",
+      "The user opens a new file in VSCode.",
+      "The user minimizes the VSCode window."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-103",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/79.mp4",
+    "sha256": "644b3bc2753ba603d30a022fd9132d8d7a0abcb9e3a8b89d920b724e8cf40860",
+    "bytes": 4556877,
+    "steps": [
+      "The mouse hovers over a search result.",
+      "Click on the search result entry.",
+      "Web page redirection",
+      "The webpage loads with pop-up ads.",
+      "Move the mouse to the \"X\" on the advertisement pop-up."
+    ],
+    "frames": [
+      21,
+      45,
+      130,
+      232,
+      342
+    ],
+    "question": "What action does the user take upon encountering the advertisement pop-up on the Ensure website?",
+    "choices": [
+      "The user fills out the form on the pop-up.",
+      "The user clicks the 'X' to close the pop-up.",
+      "The user navigates to the 'Caregivers' section.",
+      "The user scrolls down to read more articles."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-104",
+    "app": "OpenReview",
+    "group": "Daily/4.9-Qihui/OpenReview",
+    "difficulty": "easy",
+    "video_path": "website/621.mp4",
+    "sha256": "f0c1cc23d50be1f5bcc28dc9d3a8d8032a32755580d0b69f97091abcd4929a40",
+    "bytes": 4587948,
+    "steps": [
+      "View the relevant submissions for the ICML 2024 conference.",
+      "View the relevant submission information for ICLR 2024.",
+      "View the information of the submitted paper."
+    ],
+    "frames": [
+      156,
+      303,
+      427
+    ],
+    "question": "Which conference's detailed submission information does the user view at the end of the video?",
+    "choices": [
+      "ICML 2024 Conference",
+      "IEEE 2024 ICRA Workshop",
+      "ICLR 2024 Conference",
+      "ACL ARR 2023 December"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-105",
+    "app": "weathernews.com",
+    "group": "Website/4.30-liuyi/weathernews.com",
+    "difficulty": "hard",
+    "video_path": "website/1209.mp4",
+    "sha256": "cfba8f6e937f553af5cb529caff80e4fdeb910a441ce9963f59b1e88b4819b5c",
+    "bytes": 4643206,
+    "steps": [
+      "Move to the plus sign.",
+      "Click the plus sign to zoom in on the map.",
+      "Move to the minus sign.",
+      "Click the minus sign to zoom out the map.",
+      "Click the minus sign",
+      "Move to the map area."
+    ],
+    "frames": [
+      32,
+      46,
+      108,
+      124,
+      171,
+      207
+    ],
+    "question": "What action does the cursor take after initially zooming in on the headquarters map?",
+    "choices": [
+      "The cursor clicks on the 'Weather Forecast' button.",
+      "The cursor moves to the minus sign and clicks it to zoom out.",
+      "The cursor moves to the browser's back button.",
+      "The cursor hovers over the corporate address."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-106",
+    "app": "metoffice.gov.uk",
+    "group": "Website/4.30-liuyi/metoffice.gov.uk",
+    "difficulty": "mid",
+    "video_path": "website/1143.mp4",
+    "sha256": "162705a77d4cc4e165cd3d54e20fa7370e1f7125d353bb73a6a3df3f071c3432",
+    "bytes": 4646132,
+    "steps": [
+      "Explore rewards and benefits by hovering over the options.",
+      "Click on \"Rewards and Benefits\" in the menu.",
+      "Load the webpage.",
+      "Please scroll down."
+    ],
+    "frames": [
+      90,
+      120,
+      144,
+      234
+    ],
+    "question": "What action does the user take to access the 'Rewards and benefits' section of the Met Office careers page?",
+    "choices": [
+      "The user types 'Rewards and benefits' into the search bar.",
+      "The user hovers over and then clicks on 'Rewards and benefits' in the navigation menu.",
+      "The user scrolls through the 'Your career' page to find the section.",
+      "The user clicks on a link in the page footer."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-107",
+    "app": "weathernews.com",
+    "group": "Website/4.30-liuyi/weathernews.com",
+    "difficulty": "mid",
+    "video_path": "website/1204.mp4",
+    "sha256": "c98fd773139ef462e9949fd5a3fd2db0509f9e7ab476a621451a2e4dd06625b9",
+    "bytes": 4692956,
+    "steps": [
+      "Move to language level",
+      "Click language",
+      "Move to Japanese platform.",
+      "Move to English",
+      "Move to Chinese."
+    ],
+    "frames": [
+      57,
+      72,
+      93,
+      106,
+      130
+    ],
+    "question": "Which language options are available for selection in the weathernews.com GUI language settings?",
+    "choices": [
+      "German, French, Spanish, Italian",
+      "Japanese, English, Chinese, Korean",
+      "Russian, Portuguese, Dutch, Arabic",
+      "Hindi, Bengali, Telugu, Marathi"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-108",
+    "app": "oracle",
+    "group": "Software/5.11-yuyue/oracle",
+    "difficulty": "hard",
+    "video_path": "software/4130.mp4",
+    "sha256": "9f4a64d16c9ff28394f67bf518030ec90b8367a741145350148327f502ea0d68",
+    "bytes": 4765934,
+    "steps": [
+      "View resources",
+      "Enter the resource page.",
+      "Watch the introduction video.",
+      "Play video",
+      "Close the window.",
+      "View educational services"
+    ],
+    "frames": [
+      46,
+      136,
+      293,
+      414,
+      523,
+      602
+    ],
+    "question": "What action does the user take after playing the educational service video on the Oracle website?",
+    "choices": [
+      "The user maximizes the video to full screen.",
+      "The user pauses the video shortly after starting it.",
+      "The user downloads the video for offline viewing.",
+      "The user shares the video on social media."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-109",
+    "app": "Overleaf",
+    "group": "Daily/4.5-Qihui/Overleaf",
+    "difficulty": "hard",
+    "video_path": "website/458.mp4",
+    "sha256": "40a57d53b71f824e4bed99eb62557fa4ef10eaa5c1e40922c4f3bf5812851ce8",
+    "bytes": 4964530,
+    "steps": [
+      "Choose YueHuang_CV",
+      "Deselect the HonestyLLM program.",
+      "Add new tag",
+      "Choose blue as the tag color.",
+      "Use \"Resume\" as the tag name.",
+      "Confirm creating tag"
+    ],
+    "frames": [
+      33,
+      102,
+      180,
+      216,
+      333,
+      375
+    ],
+    "question": "Which project is associated with the newly created 'Resume' tag?",
+    "choices": [
+      "HonestyLLM",
+      "ACL24-JailbreakGPT-4Y-Yuanwei",
+      "YueHuang_CV",
+      "NAACL 2024"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-110",
+    "app": "metoffice.gov.uk",
+    "group": "Website/4.30-liuyi/metoffice.gov.uk",
+    "difficulty": "mid",
+    "video_path": "website/1142.mp4",
+    "sha256": "415f816f9aa1fe6f574010211484c387b4fedac4733dc7719664ff784755980c",
+    "bytes": 5021997,
+    "steps": [
+      "Pull downward.",
+      "Explore career opportunities in the field of science by hovering over the \"careers\" tab.",
+      "Click on the item.",
+      "Return to the bar by hovering back."
+    ],
+    "frames": [
+      69,
+      90,
+      126,
+      156
+    ],
+    "question": "What action is performed by the user to view the dropdown menu?",
+    "choices": [
+      "The user clicks on the 'Careers' tab.",
+      "The user hovers over the 'Careers' tab.",
+      "The user scrolls down the page.",
+      "The user selects the 'Rewards and benefits' tab."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-111",
+    "app": "Arxiv",
+    "group": "Daily/4.9-Qihui/Arxiv",
+    "difficulty": "easy",
+    "video_path": "website/610.mp4",
+    "sha256": "96d4fb91570f1c468954e53ef2239c40de9b9a2ef2dae3708eae66845aac20d6",
+    "bytes": 5105783,
+    "steps": [
+      "Obtain the citation of the paper in BibTeX format.",
+      "Select the content of BibTeX",
+      "Copy the BibTeX content."
+    ],
+    "frames": [
+      90,
+      198,
+      255
+    ],
+    "question": "What action does the user perform after selecting the BibTeX formatted citation?",
+    "choices": [
+      "Saves the citation to a file.",
+      "Copies the citation to the clipboard.",
+      "Emails the citation.",
+      "Prints the citation."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-112",
+    "app": "edge, apple.com",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "easy",
+    "video_path": "multi/66.mp4",
+    "sha256": "22241866425e4dbf29a1a264d640aefc3250157f6d168f08fd9cdd0901a4aa77",
+    "bytes": 5135457,
+    "steps": [
+      "Wait for apple.com to load the product images.",
+      "The product images have been loaded.",
+      "A window popped up at the top of the page, asking for our location."
+    ],
+    "frames": [
+      117,
+      166,
+      259
+    ],
+    "question": "What action does the pop-up window at the top of the Apple.com page prompt the user to do?",
+    "choices": [
+      "Subscribe to Apple's newsletter",
+      "Accept the terms and conditions",
+      "Provide location access",
+      "Complete a customer satisfaction survey"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-113",
+    "app": "VMware",
+    "group": "Software/5.12-yuyue/VMware",
+    "difficulty": "hard",
+    "video_path": "software/3642.mp4",
+    "sha256": "e0339603bb936bdd11192eadecfd402962adf2b65923875577db473e0bbff473",
+    "bytes": 5259841,
+    "steps": [
+      "Download related reports",
+      "View all products",
+      "Enter the target product introduction page.",
+      "Play introduction video",
+      "Accept the use of website cookies.",
+      "Close the window.",
+      "View the content under the target sub-item."
+    ],
+    "frames": [
+      127,
+      264,
+      358,
+      437,
+      517,
+      690,
+      772
+    ],
+    "question": "What action did the user take after scrolling down on the VMware Avi Load Balancer product page?",
+    "choices": [
+      "Clicked on 'SCHEDULE A CUSTOM DEMO'",
+      "Clicked on 'DOWNLOAD WHITE PAPER'",
+      "Closed the 'Accept Cookies' banner",
+      "Played the introduction video"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-114",
+    "app": "weathernews.com",
+    "group": "Website/4.30-liuyi/weathernews.com",
+    "difficulty": "mid",
+    "video_path": "website/1206.mp4",
+    "sha256": "ae78dd01a35793a0e4d2c0bde9d82335922703c3064d6762fdf602b56b23d27a",
+    "bytes": 5271228,
+    "steps": [
+      "Move to English.",
+      "Click English",
+      "Language immediately switch to English.",
+      "Move to say hello"
+    ],
+    "frames": [
+      37,
+      60,
+      106,
+      142
+    ],
+    "question": "What immediate change occurs in the GUI after selecting 'English' from the 'Language' dropdown menu?",
+    "choices": [
+      "The background image changes.",
+      "The webpage reloads with content in English.",
+      "The 'Language' menu disappears.",
+      "A new tab opens with the English version."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-115",
+    "app": "google.com",
+    "group": "Website/4.5-liuyi/google",
+    "difficulty": "mid",
+    "video_path": "website/85.mp4",
+    "sha256": "9dcc7531733848512acaadbfacb4e727292c4b276706a440108ce22e974c3e5f",
+    "bytes": 5349960,
+    "steps": [
+      "Click \"more\" to expand more options.",
+      "Click \"more\" again to collapse the options list.",
+      "Move the mouse to the back arrow.",
+      "Click back to return to the Google homepage."
+    ],
+    "frames": [
+      51,
+      169,
+      186,
+      205
+    ],
+    "question": "What action does the user take after expanding and then collapsing the additional search options under 'More'?",
+    "choices": [
+      "The user selects the 'Shopping' category.",
+      "The user clicks the back arrow to return to the Google Images homepage.",
+      "The user performs a new search query.",
+      "The user clicks on one of the 'cute dogs' images."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-116",
+    "app": "Microsoft",
+    "group": "Website/5.7-yuyue/Microsoft",
+    "difficulty": "mid",
+    "video_path": "website/1302.mp4",
+    "sha256": "a1ef3f85159577d91e4fd764da7b86992f46d201cd7927ec262b2c66b384f48d",
+    "bytes": 5381255,
+    "steps": [
+      "Enter the product features introduction window.",
+      "Select to view team devices details.",
+      "Browse the webpage.",
+      "View devices related to headsets.",
+      "View detailed information of the target device."
+    ],
+    "frames": [
+      57,
+      117,
+      327,
+      381,
+      791
+    ],
+    "question": "Which action did the user perform after browsing the Microsoft Teams devices page?",
+    "choices": [
+      "Downloaded the Microsoft Teams application",
+      "Checked the pricing for Microsoft Teams",
+      "Selected 'Evolve2 75 USB A black' from the Headsets section",
+      "Read the blog about retail workforce AI technology"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-117",
+    "app": "Todoist",
+    "group": "Software/Software-4.5-Peter/Todoist",
+    "difficulty": "hard",
+    "video_path": "software/7.mp4",
+    "sha256": "3fd4a1fc97d7af4f30a0acc7487080ff62b6a8363115881949d8ef62e61dfb41",
+    "bytes": 5494404,
+    "steps": [
+      "Open the \"More\" settings in the app.",
+      "Close the \"More\" settings in the application.",
+      "Open the folder",
+      "Close the folder.",
+      "Selected project",
+      "Click on the \"Add\" option in the team.",
+      "Start creating a new project."
+    ],
+    "frames": [
+      9,
+      99,
+      193,
+      213,
+      216,
+      255,
+      285
+    ],
+    "question": "Which section in the Todoist app does the user expand to view existing projects?",
+    "choices": [
+      "Filters & Labels",
+      "My Projects",
+      "Inbox",
+      "Upcoming"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-118",
+    "app": "reddit",
+    "group": "Website/4.5-liuyi/reddit",
+    "difficulty": "easy",
+    "video_path": "website/125.mp4",
+    "sha256": "f0ec0d4bfbe69efd63503101edf1caa6890ce4da37a467caf4aec0b680650602",
+    "bytes": 5510420,
+    "steps": [
+      "Click the continue button to resume playing the video.",
+      "Click the pause button to pause the video playback.",
+      "Click the subtitle button to turn on video subtitles."
+    ],
+    "frames": [
+      126,
+      175,
+      234
+    ],
+    "question": "What action does the user perform after initially pausing the video?",
+    "choices": [
+      "The user closes the browser window.",
+      "The user navigates away from the Reddit page.",
+      "The user resumes the video by clicking the play button.",
+      "The user comments on the Reddit post."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-119",
+    "app": "Notion",
+    "group": "Software/Software-4.5-Peter/Notion/1",
+    "difficulty": "hard",
+    "video_path": "software/30.mp4",
+    "sha256": "0b105024db3d5fbc3934f0d9016a870b9a2fbef3fdec30b640506e655821cf4d",
+    "bytes": 5526497,
+    "steps": [
+      "Pop-up ads appear",
+      "Enter comment content",
+      "Drag the real-time traffic display menu.",
+      "Close the advertisement.",
+      "Start editing the comment content.",
+      "Confirm creating new comment"
+    ],
+    "frames": [
+      79,
+      180,
+      240,
+      261,
+      310,
+      337
+    ],
+    "question": "What action does the user take after the pop-up ad appears?",
+    "choices": [
+      "The user clicks on the ad.",
+      "The user starts typing a new note.",
+      "The user closes the advertisement.",
+      "The user drags the ad around the screen."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-120",
+    "app": "CCFDDL",
+    "group": "Daily/4.5-Qihui/CCFDDL",
+    "difficulty": "mid",
+    "video_path": "website/478.mp4",
+    "sha256": "3ba3da82d73f7c403e93ce6cf4daf309d94be8e8f5f69131eeb160e944a05bd2",
+    "bytes": 5656297,
+    "steps": [
+      "Students will analyze the novel's themes, characters, and literary devices to demonstrate understanding.",
+      "Close the browser's other page.",
+      "Return to the previous page",
+      "Scroll to view the information above."
+    ],
+    "frames": [
+      48,
+      183,
+      340,
+      400
+    ],
+    "question": "What action does the user perform after viewing the RAID 2024 conference page?",
+    "choices": [
+      "The user closes the browser.",
+      "The user opens a new tab.",
+      "The user returns to the previous conference list page.",
+      "The user bookmarks the RAID 2024 page."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-121",
+    "app": "edge",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/84.mp4",
+    "sha256": "0fcca2ecf990e31ac3b6cd225f18212dc01f285301713cc638572844b87a2af9",
+    "bytes": 5675192,
+    "steps": [
+      "Enter \"office\" in the edge search bar to search for office.",
+      "Waiting for the loading of Edge's search.",
+      "Move to the download button on the top right edge and prepare to view the downloaded content.",
+      "The search results are out.",
+      "Preview the first search result by placing the mouse over it.",
+      "Clicked the link, redirected, now entered the loading interface, no graphic information has appeared yet."
+    ],
+    "frames": [
+      49,
+      224,
+      345,
+      386,
+      426,
+      442
+    ],
+    "question": "What action does the user take after initiating the web search in the Edge browser?",
+    "choices": [
+      "The user clicks on a search result link.",
+      "The browser displays a loading screen.",
+      "The user navigates to the downloads section.",
+      "The browser closes automatically."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-122",
+    "app": "Arxiv",
+    "group": "Daily/4.9-Qihui/Arxiv",
+    "difficulty": "mid",
+    "video_path": "website/615.mp4",
+    "sha256": "6122637f6c637e7c47922af5cf0201853261937befbae00833adeb3592cee720",
+    "bytes": 5939378,
+    "steps": [
+      "Choose what place contains relevant content (such as title, author, etc.)",
+      "Screen papers with relevant content in the title.",
+      "Search for relevant research papers.",
+      "View more content"
+    ],
+    "frames": [
+      45,
+      117,
+      163,
+      231
+    ],
+    "question": "What action did the user take to refine the search results?",
+    "choices": [
+      "The user logged into their account.",
+      "The user changed the search filter from 'All fields' to 'Title'.",
+      "The user selected 'Show abstracts' for all the papers.",
+      "The user sorted the results by submission date."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-123",
+    "app": "edge",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/136.mp4",
+    "sha256": "bffbbdda1224c9c7f0c0607895129f9807b883af3bc117e6e87cc6319194b401",
+    "bytes": 5989014,
+    "steps": [
+      "Move the mouse to the \"paper cool\" on the common website, and the button will turn gray.",
+      "Move the mouse to AI Conference, select the button for preview, and it will turn gray.",
+      "The webpage displays \"page not found\" in the webpage bar.",
+      "Click on the webpage's URL, and the webpage will load, displaying \"page not found.",
+      "Clicked on the main part of the webpage, abandoned changing the URL.",
+      "Move the mouse to the close position of this webpage on the webpage bar, preview, and prepare to close this webpage.",
+      "Closed the webpage that just failed to load."
+    ],
+    "frames": [
+      15,
+      63,
+      162,
+      309,
+      348,
+      432,
+      471
+    ],
+    "question": "What action did the user take after the Microsoft Office webpage failed to load?",
+    "choices": [
+      "Refreshed the webpage multiple times",
+      "Clicked on the main part of the webpage and closed the tab",
+      "Navigated to a different website using the search bar",
+      "Resized the browser window"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-124",
+    "app": "weatherunderground.com",
+    "group": "Website/4.30-liuyi/weatherunderground.com",
+    "difficulty": "mid",
+    "video_path": "website/1150.mp4",
+    "sha256": "c1a329585316ea64045648befc5a032a35b2cbb6107581ad04fa6784b6ce4319",
+    "bytes": 6050151,
+    "steps": [
+      "Move the mouse to the progress bar.",
+      "Drag the progress bar to the top of the page.",
+      "Move the mouse to \"hourly",
+      "Move to q0-day",
+      "Move to the calendar."
+    ],
+    "frames": [
+      82,
+      123,
+      190,
+      240,
+      267
+    ],
+    "question": "What is the first tab that appears as the user scrolls up the weatherunderground.com page?",
+    "choices": [
+      "History",
+      "Hourly",
+      "10-Day",
+      "Calendar"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-125",
+    "app": "edge, ebay, google, google finance",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/112.mp4",
+    "sha256": "f9ae326fbcf1938ed78921fe5da98e1f14bcfa713ab3b573e3be71a4e98f2451",
+    "bytes": 6051626,
+    "steps": [
+      "Click on the eBay website in the web address bar.",
+      "Scroll down on the eBay webpage to browse more product information.",
+      "Select the price of a product and prepare to copy it to a currency conversion website to check the price.",
+      "Copy price",
+      "Switch back to the exchange rate conversion website and find that the original webpage has been redirected to Google Finance webpage.",
+      "Click the \"previous page\" button in the navigation bar to return to the previous page.",
+      "Return to the previous currency conversion webpage."
+    ],
+    "frames": [
+      97,
+      129,
+      280,
+      302,
+      339,
+      444,
+      458
+    ],
+    "question": "How did the user return to the original currency conversion page after finding the browser redirected to Google Finance?",
+    "choices": [
+      "The user typed the URL again in the address bar.",
+      "The user clicked on the 'previous page' button in the navigation bar.",
+      "The user closed the browser and restarted it.",
+      "The user used the keyboard shortcut to switch tabs."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-126",
+    "app": "Google Play",
+    "group": "Website/5.7-yuyue/Google Play",
+    "difficulty": "mid",
+    "video_path": "website/1319.mp4",
+    "sha256": "2d618f5114cb061617f5b09d15dbc24657fd88545c019ed4c8b97e14cf8fc844",
+    "bytes": 6084791,
+    "steps": [
+      "View more software found.",
+      "Watch the software introduction video.",
+      "Close the window.",
+      "Enter software details",
+      "View software support information."
+    ],
+    "frames": [
+      80,
+      152,
+      245,
+      287,
+      478
+    ],
+    "question": "What action did the user perform after watching the 'Casino X' video trailer?",
+    "choices": [
+      "The user immediately installed the app.",
+      "The user scrolled down to view more information about the app.",
+      "The user shared the app with a friend.",
+      "The user added the app to their wishlist."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-127",
+    "app": "Google Play",
+    "group": "Website/5.7-yuyue/Google Play",
+    "difficulty": "hard",
+    "video_path": "website/1318.mp4",
+    "sha256": "c948149ecb87bfa62101e25243895f95b835770c293a3ca626569c0206797283",
+    "bytes": 6283338,
+    "steps": [
+      "Browse the page",
+      "Enter a software detail.",
+      "Browse software details.",
+      "View all recommended applications.",
+      "Enter the specified software details.",
+      "View detailed pictures.",
+      "View the next picture."
+    ],
+    "frames": [
+      39,
+      79,
+      230,
+      298,
+      394,
+      538,
+      569
+    ],
+    "question": "What action does the user take after scrolling to the 'Recommended for you' section?",
+    "choices": [
+      "The user installs an app from the 'Recommended for you' section.",
+      "The user clicks on an app to view its details.",
+      "The user switches to the 'Top grossing' category.",
+      "The user closes the Google Play Store."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-128",
+    "app": "edge, maryland homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/132.mp4",
+    "sha256": "87bbe4b3bdf189600087d9806c100ee90a4e7d12210fe913668d6e038f0c49a1",
+    "bytes": 6380336,
+    "steps": [
+      "Click on \"faculty\" to view the teachers for the project.",
+      "Scroll down the page after jumping to the faculty interface to view more information.",
+      "Continue scrolling to see more information.",
+      "Quickly scroll down to see more information.",
+      "Scroll to the bottom"
+    ],
+    "frames": [
+      129,
+      195,
+      286,
+      398,
+      487
+    ],
+    "question": "How does the user explore the faculty information in the video?",
+    "choices": [
+      "By clicking on individual faculty member profiles.",
+      "By using the search function in the catalog.",
+      "By scrolling down through the faculty list.",
+      "By selecting different departmental tabs."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-129",
+    "app": "weatherunderground.com",
+    "group": "Website/4.30-liuyi/weatherunderground.com",
+    "difficulty": "mid",
+    "video_path": "website/1152.mp4",
+    "sha256": "2f92ef06396cf2168b3bb92701563cb1aab0d33675daf385f3022e9bed6b0150",
+    "bytes": 6384826,
+    "steps": [
+      "Click to view a piece of news.",
+      "Load this page",
+      "Move the mouse to the progress bar.",
+      "Drag the progress bar downwards."
+    ],
+    "frames": [
+      96,
+      121,
+      274,
+      312
+    ],
+    "question": "What action does the user take after scrolling down the news overview page?",
+    "choices": [
+      "The user refreshes the page.",
+      "The user clicks on a news article about a tornado in Iowa.",
+      "The user navigates to a different website.",
+      "The user closes the browser window."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-130",
+    "app": "edge, apple.com, google",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/161.mp4",
+    "sha256": "de648040713d5ef5fea20126fc0561755366812faa341b3c50dc5eff739617a9",
+    "bytes": 6491039,
+    "steps": [
+      "Click on the Apple website in the top webpage bar, prepare to be redirected to Apple's page.",
+      "Return to the Apple trade-in website, where the estimated value of the last trade-in test is still available.",
+      "Slide down the trade-in window to browse more information.",
+      "Close the trade-in window.",
+      "Move the mouse to the top webpage navigation bar, ready to close this webpage.",
+      "Close the webpage and return to the currency exchange webpage."
+    ],
+    "frames": [
+      122,
+      157,
+      346,
+      385,
+      428,
+      446
+    ],
+    "question": "What action does the user take after reviewing the trade-in information?",
+    "choices": [
+      "The user searches for a new trade-in value.",
+      "The user scrolls to read additional information.",
+      "The user immediately buys a new iPhone.",
+      "The user opens a new browser tab."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-131",
+    "app": "safeway.ca",
+    "group": "Website/5.1-liuyi/safeway.ca",
+    "difficulty": "easy",
+    "video_path": "website/1327.mp4",
+    "sha256": "2e1d0e457b4cc1ec4900dcaa5f6b5dbb5ddc61723d27b1fd444f00f37a0cee37",
+    "bytes": 6658591,
+    "steps": [
+      "Click to minimize.",
+      "Scroll upward.",
+      "Scroll to the top."
+    ],
+    "frames": [
+      43,
+      79,
+      154
+    ],
+    "question": "Which of the following promotions is visible in the Safeway flyer after scrolling upward?",
+    "choices": [
+      "A 'Buy 1 Get 1 Free' deal on organic cleaning products",
+      "A discount on electronics and video games",
+      "A special offer on gym memberships",
+      "A 30% off deal on fresh boneless striploin grilling steaks"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-132",
+    "app": "edge, apple.com",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/96.mp4",
+    "sha256": "9739804a55f99e480ab0093b9d2b7aab856717284ddb67a7e6b0ebf92a837bd2",
+    "bytes": 6829888,
+    "steps": [
+      "Click on \"get your trade in value\" and wait for the page to redirect.",
+      "Jump out of the trade-in window and prepare to fill in the information.",
+      "Let's choose who made it? We chose Apple.",
+      "Let's choose which device, we chose the iPhone 14 plus.",
+      "Ask us if the iPhone is in good condition, we choose yes.",
+      "Pop up the final valuation and let us know if the phone can be traded in for $450."
+    ],
+    "frames": [
+      46,
+      214,
+      292,
+      349,
+      434,
+      499
+    ],
+    "question": "What selection did the user make when asked 'First, who made it?'",
+    "choices": [
+      "BlackBerry",
+      "Apple",
+      "Google",
+      "HTC"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-133",
+    "app": "edge, vscode, windows",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/70.mp4",
+    "sha256": "daa759b1930fdc58bf24007d13a872dae8646b0c2859c1dcb26df2d5a71f9fd7",
+    "bytes": 6842543,
+    "steps": [
+      "Enter \"download",
+      "Enter, start searching.",
+      "Click on the website that has just been opened but has not yet loaded.",
+      "Place the mouse on another webpage for preview.",
+      "Clicked on the webpage for bing search of cuda toolkit.",
+      "Clicked on the vscode window, vscode becomes the top layer application on the screen.",
+      "Click on the search in the Windows application bar."
+    ],
+    "frames": [
+      46,
+      63,
+      127,
+      203,
+      238,
+      332,
+      482
+    ],
+    "question": "Which action is NOT performed during the video?",
+    "choices": [
+      "Typing 'cuda toolkit download' into the Bing search bar",
+      "Clicking on a loading webpage about the CUDA toolkit",
+      "Opening the 'Paint' application from the Windows application bar",
+      "Bringing the VSCode application to the foreground"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-134",
+    "app": "Notion",
+    "group": "Software/Software-4.5-Peter/Notion/12",
+    "difficulty": "mid",
+    "video_path": "software/148.mp4",
+    "sha256": "9def9e08174cedabe490b7f3cc574319b3c1de39f484e481244420af1e1005d1",
+    "bytes": 7298547,
+    "steps": [
+      "Start adding new web page bookmarks.",
+      "Start entering new webpage bookmarks, copy and paste the new webpage bookmark address.",
+      "Slide down to see more options.",
+      "Adjust the position of the webpage bookmarks."
+    ],
+    "frames": [
+      126,
+      156,
+      222,
+      408
+    ],
+    "question": "Which action is performed first in the video?",
+    "choices": [
+      "The user deletes a TV series from the 'Watched' list.",
+      "The user adds a new TV series to the 'Want to Watch' list.",
+      "The user clicks on the 'Add a web bookmark' button.",
+      "The user repositions an existing web bookmark."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-135",
+    "app": "Arxiv",
+    "group": "Daily/4.9-Qihui/Arxiv",
+    "difficulty": "hard",
+    "video_path": "website/608.mp4",
+    "sha256": "41627841e2f1314caf67a241d80f748c0901c2c7ecace8c208b4c864f74b226e",
+    "bytes": 7343900,
+    "steps": [
+      "Find papers of interest.",
+      "Choose to view the relevant papers of the Large Language Model.",
+      "Retrieve relevant papers.",
+      "Slide to view more content",
+      "View the PDF version of the first paper.",
+      "View more information about the paper."
+    ],
+    "frames": [
+      39,
+      85,
+      122,
+      279,
+      351,
+      405
+    ],
+    "question": "Which option correctly describes the user's action after entering the search term 'large language model'?",
+    "choices": [
+      "The user logs in to their Arxiv account.",
+      "The user selects 'large language model' from the auto-suggest dropdown.",
+      "The user changes the search category from 'Computer Science' to 'Physics'.",
+      "The user downloads the first paper from the search results."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-136",
+    "app": "edge, chrome",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/67.mp4",
+    "sha256": "180c50e93c7daef79d84bb7cb28a29cc83da86c7c493193c32296b6759c5a902",
+    "bytes": 7507866,
+    "steps": [
+      "Opened the search bar on the webpage and entered \"how\".",
+      "Enter to record a",
+      "Clicked the down arrow once, then selected the first recommended search.",
+      "Enter, start searching for new input content.",
+      "Unable to search for results, edge appears abnormal.",
+      "Clicked on the Google icon in the top bookmark bar."
+    ],
+    "frames": [
+      58,
+      315,
+      340,
+      378,
+      445,
+      558
+    ],
+    "question": "What action does the user take after encountering the error message?",
+    "choices": [
+      "Closes the browser window",
+      "Clicks on the 'Refresh' button",
+      "Clicks on the Google icon in the bookmarks bar",
+      "Types a new search query in the search bar"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-137",
+    "app": "Microsoft ToDo",
+    "group": "Software/Softwares-4.1-peter/Microsoft Todo/List and Group Management",
+    "difficulty": "mid",
+    "video_path": "software/481.mp4",
+    "sha256": "a66ec15edf1b6e5ffa87b413123eadef907973d0090d6da23323cb3b15171937",
+    "bytes": 7510249,
+    "steps": [
+      "Choose the repeat cycle for the to-do item.",
+      "Choose \"weekly",
+      "Start editing the name of the to-do list.",
+      "Confirm creation of new to-do item"
+    ],
+    "frames": [
+      52,
+      93,
+      144,
+      181
+    ],
+    "question": "Which repeat cycle was chosen for the 'Cycling' to-do item in the video?",
+    "choices": [
+      "Daily",
+      "Weekly",
+      "Monthly",
+      "No repeat"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-138",
+    "app": "edge, apple.com, google",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/106.mp4",
+    "sha256": "5e7cf88c4d92130eedbdb835a3e885aaa7d0d348b79630b1fe83092e3adab217",
+    "bytes": 7671020,
+    "steps": [
+      "Switch to the exchange rate of USD to Chinese Yuan.",
+      "View the exchange rate/date chart on the right.",
+      "Continue to view the exchange rate/date chart and check the exchange rate for a specific day.",
+      "Click on the exchange rate/date chart for 1day.",
+      "Click on the exchange rate/date chart for 5 days.",
+      "Click on the 1M exchange rate/time chart.",
+      "Continue browsing exchange rate/time chart."
+    ],
+    "frames": [
+      52,
+      161,
+      288,
+      361,
+      412,
+      459,
+      561
+    ],
+    "question": "Which time frame did the user not view in the video sequence?",
+    "choices": [
+      "1-day chart",
+      "5-day chart",
+      "1-month chart",
+      "Yearly chart"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-139",
+    "app": "edge",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/94.mp4",
+    "sha256": "f0e2d6863da6a68de54dbe03ab6f225a94c07fdf014f9f6114dd4dc4711745e5",
+    "bytes": 7796572,
+    "steps": [
+      "Wait for the Chrome page to load.",
+      "The top of the download page has loaded.",
+      "The page has loaded, and the edge pop-up in the upper right corner hopes you don't switch the default browser.",
+      "Move the mouse to the upper right corner edge to remind not to switch the default browser's small window, then click the close icon.",
+      "Click the \"download chrome\" button."
+    ],
+    "frames": [
+      18,
+      98,
+      359,
+      465,
+      546
+    ],
+    "question": "What action did the user take after the Chrome download page loaded?",
+    "choices": [
+      "Navigated to the 'Safety' section",
+      "Closed the Edge pop-up",
+      "Opened a new tab",
+      "Refreshed the page"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-140",
+    "app": "edge, apple.com",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "easy",
+    "video_path": "multi/159.mp4",
+    "sha256": "fff5e13e54b87ae7ba9a29e6d5f90c9bf533048128707f55eab4dc419ae7769a",
+    "bytes": 7809129,
+    "steps": [
+      "Wait for apple.com to load.",
+      "apple.com loaded some content.",
+      "Scrolled down a portion"
+    ],
+    "frames": [
+      24,
+      110,
+      469
+    ],
+    "question": "Which product is first displayed on the Apple website after it finishes loading?",
+    "choices": [
+      "iPhone 13",
+      "Apple Watch",
+      "MacBook Pro",
+      "iPad Air"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-141",
+    "app": "edge, ebay, google",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/46.mp4",
+    "sha256": "a8c81df058ffd967aa8a59a75a9e4101bf2baa570fcc10bd9a8776dea3bb9a2f",
+    "bytes": 7972262,
+    "steps": [
+      "Browse the currency to be converted.",
+      "Chose Chinese Yuan.",
+      "Hover the mouse over the exchange rate/date on the right to view the exchange rate for a specific date.",
+      "Hover over another date, then check the exchange rate.",
+      "Continue hovering the mouse over the exchange rate to view a specific exchange rate for a certain day."
+    ],
+    "frames": [
+      116,
+      153,
+      271,
+      373,
+      521
+    ],
+    "question": "Which currency did the user select for conversion from the dropdown menu?",
+    "choices": [
+      "Japanese Yen",
+      "Chinese Yuan",
+      "Indian Rupee",
+      "Euro"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-142",
+    "app": "weatherunderground.com",
+    "group": "Website/4.30-liuyi/weatherunderground.com",
+    "difficulty": "mid",
+    "video_path": "website/1151.mp4",
+    "sha256": "0448360bd40ef3a59ba9b5d65aab8832f169a4bdd73153285a3113cc978d8f2a",
+    "bytes": 8048039,
+    "steps": [
+      "Drag the progress bar downwards.",
+      "Drag the progress bar upwards.",
+      "Drag the progress bar upwards to the top of the page.",
+      "Move the mouse to \"More"
+    ],
+    "frames": [
+      108,
+      148,
+      175,
+      216
+    ],
+    "question": "What action does the user perform after reading the initial news article about tornado damage in Iowa?",
+    "choices": [
+      "The user clicks on the 'More News' button.",
+      "The user drags the progress bar downwards to view more content.",
+      "The user interacts with the 'More' button.",
+      "The user closes the browser window."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-143",
+    "app": "Notion",
+    "group": "Software/Software-4.5-Peter/Notion/1",
+    "difficulty": "hard",
+    "video_path": "software/33.mp4",
+    "sha256": "61459f6665076bc3c8380b099ec7b5673a47832c118ec9ed88906bee3a594246",
+    "bytes": 8355160,
+    "steps": [
+      "View the content of this line.",
+      "Select specific text",
+      "Text options appear",
+      "View the meaning of the options.",
+      "Open the text color menu.",
+      "Choose brown."
+    ],
+    "frames": [
+      234,
+      324,
+      396,
+      429,
+      459,
+      511
+    ],
+    "question": "What action does the user perform in the Notion application?",
+    "choices": [
+      "Creates a new page",
+      "Deletes a section of text",
+      "Applies a brown color to selected text",
+      "Imports a template"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-144",
+    "app": "Arxiv",
+    "group": "Daily/4.9-Qihui/Arxiv",
+    "difficulty": "mid",
+    "video_path": "website/612.mp4",
+    "sha256": "fc59b136602e8d779ba97d51004e92dbe89885996071771fa2b4f6fdb81c852c",
+    "bytes": 8374604,
+    "steps": [
+      "Display 100 results per page.",
+      "Sort by submission time.",
+      "Update paper search and sorting display method.",
+      "Slide to view more content"
+    ],
+    "frames": [
+      72,
+      291,
+      384,
+      506
+    ],
+    "question": "How does the user modify the number of search results displayed per page in the video?",
+    "choices": [
+      "By entering a new number in a text field",
+      "By selecting '100' from a drop-down menu",
+      "By clicking the 'Next' button to load more results",
+      "By refreshing the webpage"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-145",
+    "app": "edge, bing",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/179.mp4",
+    "sha256": "57d418143cdfa06e805b43936a3d012c7e7f16d0be70a9f544930aa25c0f67ff",
+    "bytes": 8386484,
+    "steps": [
+      "While waiting for the nips2024 webpage to load, I clicked on the Riot Games icon in the desktop application bar to check the progress of the League of Legends download.",
+      "Checked the download speed, fluctuation is relatively large.",
+      "Click on edge, edge returns to the top layer of the screen, and nips2024 also loads.",
+      "The scroll wheel scrolled down to view the information for nips2024."
+    ],
+    "frames": [
+      78,
+      191,
+      275,
+      638
+    ],
+    "question": "What action does the user take after checking the download speed in the League of Legends window?",
+    "choices": [
+      "The user closes the League of Legends window.",
+      "The user maximizes the League of Legends window to full screen.",
+      "The user clicks on the Edge browser, bringing it to the front.",
+      "The user starts a new download in the League of Legends window."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-146",
+    "app": "Arxiv",
+    "group": "Daily/4.9-Qihui/Arxiv",
+    "difficulty": "mid",
+    "video_path": "website/604.mp4",
+    "sha256": "a27644089136e9f76a5c19cdb5658a94a2c187a20e630cbed273e3f0493030af",
+    "bytes": 8637371,
+    "steps": [
+      "View a specific author's paper.",
+      "Students will analyze the novel's themes, characters, and literary devices to demonstrate understanding.",
+      "View the PDF version of the paper.",
+      "Slide to view more content",
+      "Return to the previous page"
+    ],
+    "frames": [
+      150,
+      231,
+      243,
+      496,
+      534
+    ],
+    "question": "What action does the user perform after clicking on the second paper in the list?",
+    "choices": [
+      "The user downloads the paper.",
+      "The user opens the paper in a new tab to view the PDF.",
+      "The user shares the paper via email.",
+      "The user edits the paper's title."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-147",
+    "app": "edge, apple.com",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/52.mp4",
+    "sha256": "db90010b52c854b01937264b0add40386a33dcb7b0c57d4c3b4e351b0f78fdf3",
+    "bytes": 8732643,
+    "steps": [
+      "Admiring the pictures of iPhone 15 Pro.",
+      "Scroll down the webpage.",
+      "Scroll down the page.",
+      "Click on the \"Get Your Estimate\" button for trade-in.",
+      "Jump to the trade in interface."
+    ],
+    "frames": [
+      182,
+      270,
+      384,
+      436,
+      668
+    ],
+    "question": "What action did the user take after reaching the 'Trade In' section on apple.com?",
+    "choices": [
+      "Signed up for the Apple Card",
+      "Clicked on the 'Get your estimate' button",
+      "Purchased an iPhone 15 Pro",
+      "Scrolled back up to the top of the page"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-148",
+    "app": "openai.com",
+    "group": "Website/4.5-huichi",
+    "difficulty": "hard",
+    "video_path": "website/357.mp4",
+    "sha256": "1aa8c00f614780fb49216d1fc87ad3656b5283033e33ba204c49cba41b0078e2",
+    "bytes": 8875780,
+    "steps": [
+      "Click on the API",
+      "Click on ChatGPT",
+      "Click on safety",
+      "Click on company",
+      "Click on career",
+      "Scroll to view"
+    ],
+    "frames": [
+      64,
+      108,
+      259,
+      333,
+      445,
+      600
+    ],
+    "question": "Which menu item was clicked immediately before accessing the 'Careers' page?",
+    "choices": [
+      "Overview",
+      "Safety",
+      "API",
+      "Research"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-149",
+    "app": "edge, ebay",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/115.mp4",
+    "sha256": "ad8ecf3e7e8dd3ed76fdf68a3c86bc1c4fce4be422f8c421733996282d824ec5",
+    "bytes": 8926191,
+    "steps": [
+      "Click on the eBay tab in the webpage bar.",
+      "Scrolled up and down",
+      "Click on the search bar, enter \"nvidia h100",
+      "Students will analyze the novel's themes, characters, and literary devices to demonstrate their understanding.",
+      "The webpage has fully loaded successfully."
+    ],
+    "frames": [
+      65,
+      143,
+      203,
+      495,
+      687
+    ],
+    "question": "What action did the user perform after accessing the eBay homepage?",
+    "choices": [
+      "The user immediately signed in to their eBay account.",
+      "The user scrolled through the eBay homepage.",
+      "The user clicked on an item to purchase it.",
+      "The user closed the browser."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-150",
+    "app": "Notion",
+    "group": "Software/Software-4.5-Peter/Notion/1",
+    "difficulty": "mid",
+    "video_path": "software/35.mp4",
+    "sha256": "a53bee00b5451be67b46c85039f30f0aa3265df0eee027d4c52f7d2e65c6b9ed",
+    "bytes": 9070558,
+    "steps": [
+      "Select text",
+      "Complete text editing",
+      "Drag a line of text to change the order.",
+      "Read the text content."
+    ],
+    "frames": [
+      122,
+      237,
+      435,
+      547
+    ],
+    "question": "Which checklist item was marked as complete in the Notion video?",
+    "choices": [
+      "Click the + New Page button at the bottom of your sidebar to add a new page.",
+      "Highlight any text, and use the menu that pops up to style your writing however you like.",
+      "Click Calendar in your sidebar to manage your time and work together.",
+      "Drag and drop a line of text to reorder it."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-151",
+    "app": "edge, UW homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/61.mp4",
+    "sha256": "eee6e213d7740d0811924e0af1cb0ef7b8f51b145106352b8857568c42998687",
+    "bytes": 9164729,
+    "steps": [
+      "Scroll up the page.",
+      "Click on the new Google tab in the top webpage bar.",
+      "Entered \"Maryland\" in the search bar.",
+      "Entered PhD program",
+      "Press Enter to start searching.",
+      "Click on the PhD program in Maryland, which is the first search result.",
+      "The webpage has loaded.",
+      "Click on \"all graduate programs"
+    ],
+    "frames": [
+      45,
+      197,
+      272,
+      379,
+      392,
+      427,
+      531,
+      718
+    ],
+    "question": "Which action did the user take immediately after entering 'Maryland' into the Google search bar?",
+    "choices": [
+      "Closed the browser tab",
+      "Typed 'PhD program' to complete the search query",
+      "Scrolled through the computer science rankings page",
+      "Switched to the 'Find a Program' browser tab"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-152",
+    "app": "edge, apple.com",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/127.mp4",
+    "sha256": "abbc17473ed0c541e0f1474882d6754f954913bcc8518db1fe73aec14637ced1",
+    "bytes": 9566556,
+    "steps": [
+      "Scroll down the page.",
+      "Click the \"Get Your Estimate\" button for trade in.",
+      "Loaded the apple trade in interface and scrolled down.",
+      "Click the \"find your trade in value\" button.",
+      "Open a window and get ready to trade in your smartphone."
+    ],
+    "frames": [
+      86,
+      178,
+      440,
+      500,
+      689
+    ],
+    "question": "Which button did the user click on to initiate the trade-in estimate process?",
+    "choices": [
+      "Learn more about iPhone 15",
+      "Buy MacBook Air",
+      "Get your estimate for trade-in",
+      "Apply for Apple Card"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-153",
+    "app": "edge, maryland homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/166.mp4",
+    "sha256": "47ba473cf904606005f4faf76fe91d7a0b4a8e7aeda271c8c75ccc4e1695bf81",
+    "bytes": 9792200,
+    "steps": [
+      "Wait for the results of all graduate programs to load.",
+      "The webpage has loaded.",
+      "Slide all the way to the program starting with C.",
+      "Continue scrolling to the Computer section.",
+      "Clicked on the program for Computer Science.",
+      "The webpage redirects to CMSC, but the webpage has not fully loaded yet."
+    ],
+    "frames": [
+      23,
+      68,
+      285,
+      359,
+      491,
+      764
+    ],
+    "question": "Which action was performed after clicking on the 'All Graduate Programs' button?",
+    "choices": [
+      "A search for a specific graduate program was initiated.",
+      "The page scrolled down to the 'Computer Science' program.",
+      "The user navigated back to the home page.",
+      "A detailed description of the 'Computer Science' program loaded."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-154",
+    "app": "Microsoft ToDo",
+    "group": "Software/Softwares-4.1-peter/Microsoft Todo/List and Group Management",
+    "difficulty": "mid",
+    "video_path": "software/476.mp4",
+    "sha256": "a1263f1975701365954a72d7eeac7095ee5e9d2d97e5fa305ef8326b44dacc03",
+    "bytes": 10040730,
+    "steps": [
+      "Choose the reminder time for the to-do list.",
+      "Choose the \"custom time\" option.",
+      "Change the \"hour\" of the reminder time.",
+      "Change the time to \"10 PM",
+      "Confirm change reminder time."
+    ],
+    "frames": [
+      31,
+      61,
+      105,
+      151,
+      207
+    ],
+    "question": "What did the user change the reminder time to for the 'Cycling' task in Microsoft To Do?",
+    "choices": [
+      "6:00 AM tomorrow",
+      "10:00 PM on the same day",
+      "8:00 PM next week",
+      "No change was made to the reminder time"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-155",
+    "app": "edge, github",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/178.mp4",
+    "sha256": "e80a0abd431ec4f2377623514650bf5797925864ab60b73061fa15ac6f6fd677",
+    "bytes": 10331933,
+    "steps": [
+      "Wait for the images on the webpage to load, now some of them are loading gradually.",
+      "Scroll down the page, then a reminder popped up in the lower right corner that a Steam friend started playing a game.",
+      "The webpage loaded more images.",
+      "The page was scrolled down, and more images on the webpage were loaded one after another.",
+      "I have waited for a long time, but many pictures still have not loaded."
+    ],
+    "frames": [
+      97,
+      224,
+      370,
+      611,
+      814
+    ],
+    "question": "What event interrupts the browsing experience in the video?",
+    "choices": [
+      "An antivirus notification pops up.",
+      "A system update notification appears.",
+      "A Steam friend starts playing a game.",
+      "The browser crashes."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-156",
+    "app": "edge, chrome",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/107.mp4",
+    "sha256": "2cbbaa93d19a541dd4c8dab80db23a52d7521005ca92845e50f3d46518a4d2e1",
+    "bytes": 10931356,
+    "steps": [
+      "The page for downloading Chrome has loaded.",
+      "Click the button to download Chrome.",
+      "Jump to the thank you page, thanks for downloading.",
+      "Download complete, click on the downloaded file in the upper right corner.",
+      "Windows discusses secure access permissions, and the screen cannot be recorded, so it turns black.",
+      "After clicking \"allow\", begin installing Chrome.",
+      "Wait for the download and installation, watch the progress bar during download."
+    ],
+    "frames": [
+      132,
+      338,
+      421,
+      524,
+      577,
+      655,
+      835
+    ],
+    "question": "Which page appears after clicking the 'Download Chrome' button?",
+    "choices": [
+      "A blank new tab opens",
+      "The 'Thank you for downloading' page with further instructions",
+      "The Chrome Web Store",
+      "An error page"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-157",
+    "app": "Microsoft ToDo",
+    "group": "Software/Softwares-4.1-peter/Microsoft Todo/List and Group Management",
+    "difficulty": "mid",
+    "video_path": "software/475.mp4",
+    "sha256": "bdbde926df3d8c7ce35e3f9e4ca2f330881e1431055746c445a637d635665ada",
+    "bytes": 11216359,
+    "steps": [
+      "Select the date of the pending tasks.",
+      "Choose the \"Custom Date\" option.",
+      "View the dates for the next month.",
+      "Choose the date as \"April 2nd",
+      "Confirm the date of the pending task change."
+    ],
+    "frames": [
+      40,
+      73,
+      117,
+      160,
+      240
+    ],
+    "question": "Which date was selected as the new due date for the 'Genshin Daily Tasks'?",
+    "choices": [
+      "March 31st, 2024",
+      "April 2nd, 2024",
+      "April 1st, 2024",
+      "Today"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-158",
+    "app": "edge, vscode",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/176.mp4",
+    "sha256": "505a1f7997d33e2c76e9f0a506a6ba1431eb17dfb4e1a771b401ec991d80da5b",
+    "bytes": 11411677,
+    "steps": [
+      "Click on the webpage window to bring the webpage back to the top of the screen.",
+      "Click on the last one in the webpage bar, it is still loading.",
+      "Click on the vscode window, the vscode window returns to the top of the screen.",
+      "Browse through the vscode files."
+    ],
+    "frames": [
+      216,
+      447,
+      523,
+      594
+    ],
+    "question": "What action does the user perform in Visual Studio Code?",
+    "choices": [
+      "The user writes new code in the 'multi_arm.py' file.",
+      "The user navigates and makes a selection of text within the 'multi_arm.py' file.",
+      "The user closes the 'multi_arm.py' file without making changes.",
+      "The user debugs the 'multi_arm.py' file using the integrated debugger."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-159",
+    "app": "OpenReview",
+    "group": "Daily/4.9-Qihui/OpenReview",
+    "difficulty": "hard",
+    "video_path": "website/617.mp4",
+    "sha256": "a45c06b9dde7f5b3de8505e76fabe468df6c4e7a9512a64716b44f23491588c0",
+    "bytes": 11757437,
+    "steps": [
+      "Search for ICLR related submissions.",
+      "View ICLR related submission events.",
+      "View content related to ICLR 2023.",
+      "View more content",
+      "Return to the top of the page",
+      "View detailed information of a paper"
+    ],
+    "frames": [
+      54,
+      81,
+      205,
+      315,
+      411,
+      444
+    ],
+    "question": "Which paper did the user select to view in detail from the search results for 'ICLR 2023'?",
+    "choices": [
+      "MatKB: Semantic Search for Polycrystalline Materials Synthesis Procedures",
+      "Predicting Density of States via Multi-modal Transformer",
+      "Reply to Reviewer A4M3(1)",
+      "Common Response from Authors"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-160",
+    "app": "edge, bing, UCSD homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/154.mp4",
+    "sha256": "2b09746139419325ed7fbd0032869553cf97cfeef1e4408189426e0859dc6449",
+    "bytes": 11800836,
+    "steps": [
+      "Open a new tab.",
+      "Entered UCSD phd pro, prepare to inquire about phd program application.",
+      "Click on the first recommended search result, which is the UCSD PhD programs.",
+      "Failed to search in Bing, selected all the text in the search box, and copied it.",
+      "Refreshed, loaded.",
+      "Click on the official website of UCSD Degree programs.",
+      "Waiting for loading",
+      "The UCSD degree program website has loaded successfully."
+    ],
+    "frames": [
+      29,
+      255,
+      306,
+      407,
+      476,
+      490,
+      829,
+      935
+    ],
+    "question": "Which university's degree programs website does the user visit in the video?",
+    "choices": [
+      "Stanford University",
+      "University of California, San Diego",
+      "Massachusetts Institute of Technology",
+      "Harvard University"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-161",
+    "app": "edge, maryland homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/118.mp4",
+    "sha256": "400070651567ec88faad009783d67adb8414339c94fd433565deb4757d242713",
+    "bytes": 11976483,
+    "steps": [
+      "Scroll down the webpage.",
+      "Prepare to click the \"admission\" button on the webpage to check the admission status of the CMSC program.",
+      "Jump to the admissions page",
+      "Click on the program website in the resource and links, which is actually the official website of the UMD CS school.",
+      "Waiting for the webpage to load",
+      "Click on the previous webpage in the top webpage bar.",
+      "Click on the \"back\" button at the top of the webpage to reopen the previously opened webpage.",
+      "The webpage has loaded."
+    ],
+    "frames": [
+      57,
+      264,
+      339,
+      711,
+      834,
+      846,
+      876,
+      942
+    ],
+    "question": "Which action did the user NOT perform in the video?",
+    "choices": [
+      "Scroll down the admissions information page",
+      "Print the admissions information page",
+      "Click the 'back' button to return to the previous webpage",
+      "Navigate to the official UMD CS school website"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-162",
+    "app": "edge, google, csrankings",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/123.mp4",
+    "sha256": "794b67792a3279117832ab5c3d4e31265ce403dac93feac16bb3bcf0995d2c86",
+    "bytes": 12340146,
+    "steps": [
+      "Scroll down with the mouse to browse more faculty information from UW schools.",
+      "Click on the small arrow of NYU to expand the detailed faculty information of NYU.",
+      "Scroll down the page to browse detailed information about NYU faculty.",
+      "Click on the small arrow for Stony Brook University to expand the detailed faculty information for SBU.",
+      "Accidentally switched to Tulane University, then clicked and expanded the detailed information."
+    ],
+    "frames": [
+      131,
+      238,
+      407,
+      607,
+      818
+    ],
+    "question": "What accidental action is performed while attempting to view Stony Brook University's information?",
+    "choices": [
+      "The browser tab is closed.",
+      "The NYU information is collapsed.",
+      "The Tulane University information is expanded instead.",
+      "A new search is initiated."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-163",
+    "app": "Microsoft ToDo",
+    "group": "Software/Softwares-4.1-peter/Microsoft Todo/List and Group Management",
+    "difficulty": "hard",
+    "video_path": "software/477.mp4",
+    "sha256": "d991279c03dbcbdec25e8ac98d15bde1c337821fe61fbf3b23ea395ea74839e5",
+    "bytes": 12405529,
+    "steps": [
+      "Choose the reminder time for the to-do list.",
+      "Choose the \"custom time\" option.",
+      "Change the \"hour\" of the reminder time.",
+      "Change the time to \"6:00 PM",
+      "Change 12-hour format to \"AM",
+      "Confirm reminder time change"
+    ],
+    "frames": [
+      24,
+      81,
+      159,
+      195,
+      225,
+      282
+    ],
+    "question": "What mistake is made during the setting of the reminder time for the task?",
+    "choices": [
+      "The user sets the wrong date for the reminder.",
+      "The reminder time mistakenly displays 'AM' instead of 'PM'.",
+      "The user fails to save the reminder settings.",
+      "The reminder is set for the wrong task."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-164",
+    "app": "edge, google, ACM MM",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/122.mp4",
+    "sha256": "4feb3076ee96fed68605fa97eb9e4ac2f6315e5851866c9a2c49cd25b47966dd",
+    "bytes": 12491066,
+    "steps": [
+      "Roll the mouse, browse the web page.",
+      "Scroll to the bottom of the page.",
+      "Place the mouse on the close button of this page in the page bar, ready to close this page.",
+      "Closed the previous window, automatically went to the AI conference page.",
+      "Click on MM's meeting, jump to MM's countdown.",
+      "Click on the homepage of ACMMM, it will open in a moment.",
+      "The homepage of the ACMMM 2024 conference has been loaded.",
+      "The homepage of ACM MM 2024 has loaded all the images."
+    ],
+    "frames": [
+      24,
+      78,
+      114,
+      264,
+      395,
+      500,
+      901,
+      984
+    ],
+    "question": "Which conference's homepage is opened in the video sequence?",
+    "choices": [
+      "AI Conference Deadlines",
+      "ACM MM 2024",
+      "Microsoft Office 2021",
+      "CIKM 2024"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-165",
+    "app": "OpenReview",
+    "group": "Daily/4.9-Qihui/OpenReview",
+    "difficulty": "easy",
+    "video_path": "website/616.mp4",
+    "sha256": "b544ea496c7141a95e6045f070f5cb3bb8bf1866aba147605f983f4dcdd76bb6",
+    "bytes": 12643446,
+    "steps": [
+      "Click on an article.",
+      "View more content",
+      "Return to the top of the page"
+    ],
+    "frames": [
+      29,
+      127,
+      294
+    ],
+    "question": "What action does the user take after reading the meta-review of the paper?",
+    "choices": [
+      "The user leaves a comment on the meta-review.",
+      "The user edits the paper submission.",
+      "The user scrolls through the full paper details.",
+      "The user downloads the paper PDF."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-166",
+    "app": "Arxiv",
+    "group": "Daily/4.9-Qihui/Arxiv",
+    "difficulty": "mid",
+    "video_path": "website/605.mp4",
+    "sha256": "b501389d92d0ab9ce62eb8bb2b8bc0ae84e4a656dfc64f1d09743add6744d4ba",
+    "bytes": 13075380,
+    "steps": [
+      "View the detailed information of a paper.",
+      "View the paper PDF.",
+      "Slide to view more content",
+      "Slide to go back to the previous page.",
+      "Download the PDF version of the paper."
+    ],
+    "frames": [
+      82,
+      277,
+      418,
+      465,
+      516
+    ],
+    "question": "Which option correctly describes the key operation performed in the video?",
+    "choices": [
+      "Editing the metadata of the PDF document.",
+      "Viewing detailed information and downloading the PDF of an academic paper.",
+      "Creating a new bookmark for the Arxiv website.",
+      "Installing a browser extension for PDF viewing."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-167",
+    "app": "edge, UIUC homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/134.mp4",
+    "sha256": "50e401554e4faf4203c4cf29fcda731d4c03e05666de26c2abb7c2af22c3b970",
+    "bytes": 13131326,
+    "steps": [
+      "Click on the bookmarked Google webpage to enter the Google search interface.",
+      "Entered the webpage of Google search.",
+      "Paste the text that was just copied into the search box.",
+      "Search completed, enter the new page.",
+      "Click on the first result of the Google search, the official website of UIUC.",
+      "Enter the website for Graduate Majors and concentrations.",
+      "Click on C to enter the major starting with C.",
+      "The mouse hovers over the major of Computational Science & Engineering."
+    ],
+    "frames": [
+      28,
+      113,
+      209,
+      245,
+      443,
+      664,
+      763,
+      979
+    ],
+    "question": "Which of the following actions did the user perform first upon entering the Google search interface?",
+    "choices": [
+      "They signed in to their Google account.",
+      "They navigated to the 'Images' tab to look for pictures.",
+      "They pasted text into the search box.",
+      "They used the 'I'm Feeling Lucky' button."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-168",
+    "app": "Todoist",
+    "group": "Software/Software-4.5-Peter/Todoist",
+    "difficulty": "hard",
+    "video_path": "software/9.mp4",
+    "sha256": "d8dd253a2d8f58598d4385b9816786880332c752c854bbd5aa69c6b0123199a3",
+    "bytes": 13171888,
+    "steps": [
+      "Enter the new project name.",
+      "Open the \"Color\" menu.",
+      "Choose \"sky blue",
+      "Choose the \"folder\" to store the project.",
+      "Create a new folder",
+      "Confirm creation of new folder",
+      "Confirm creation of new project"
+    ],
+    "frames": [
+      330,
+      351,
+      393,
+      456,
+      870,
+      904,
+      949
+    ],
+    "question": "Which new folder was created to store the project 'Distribute work to your team'?",
+    "choices": [
+      "GUI Annotation",
+      "Initialization",
+      "Set up your team",
+      "No folder"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-169",
+    "app": "edge, trip advisor",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "easy",
+    "video_path": "multi/98.mp4",
+    "sha256": "946c73f87ac8b3ec99943f8e95677b40880c41bdc47afbe7edd6d044c198bcbc",
+    "bytes": 13648252,
+    "steps": [
+      "Entered \"tran\" in the webpage, then clicked on the Google Translate page.",
+      "Enter the page of Google Translate.",
+      "Entered some random things and translated them into English."
+    ],
+    "frames": [
+      48,
+      376,
+      914
+    ],
+    "question": "What was the first action performed by the user in the Google Translate webpage?",
+    "choices": [
+      "The user closed the browser tab.",
+      "The user selected the input and output languages.",
+      "The user clicked on the Google Translate logo.",
+      "The user typed a sentence in English."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-170",
+    "app": "edge, maryland homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/44.mp4",
+    "sha256": "966323eea52c2415b8d5560f982494dde69648a435927092b17f083adac20d06",
+    "bytes": 13896920,
+    "steps": [
+      "Click on the top of the webpage to go back to the previous (second to last) page.",
+      "Click on the last tab in the top webpage bar, which is the newly opened webpage.",
+      "Clicked on the previous webpage, returned to the previous webpage.",
+      "Click on \"Requirement\" to jump to the application requirements page for CMSC.",
+      "Click on the item for the PhD requirement.",
+      "Loaded the requirements for a PhD.",
+      "After a quick browse, click the \"back\" button on the top toolbar to return to the previous page.",
+      "Click on the \"facilities and special resources\" section to view information."
+    ],
+    "frames": [
+      99,
+      117,
+      237,
+      331,
+      366,
+      518,
+      805,
+      972
+    ],
+    "question": "Which action did the user NOT perform in the video?",
+    "choices": [
+      "Clicked on the 'back' button to return to a previous page.",
+      "Selected the 'Facilities and Special Resources' section.",
+      "Downloaded a document related to the PhD program.",
+      "Viewed the PhD requirements for the Computer Science program."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-171",
+    "app": "Microsoft",
+    "group": "Website/5.7-yuyue/Microsoft",
+    "difficulty": "hard",
+    "video_path": "website/1304.mp4",
+    "sha256": "7099d8844569d5bff371a92e90bb97842367cf0e1db75c9b183023ba456f4cad",
+    "bytes": 13967685,
+    "steps": [
+      "Enter the Windows system product introduction page.",
+      "Choose to obtain the latest Windows 11 system.",
+      "Browse the webpage.",
+      "Enter the Windows selection box.",
+      "Choose the Windows 11 product introduction.",
+      "S, check for more information of this type.",
+      "Enter \"get Windows\" checkbox.",
+      "Check how to get Windows 11."
+    ],
+    "frames": [
+      88,
+      389,
+      599,
+      764,
+      806,
+      1089,
+      1261,
+      1325
+    ],
+    "question": "Which version of Windows is being promoted in the 'Get Windows' section of the website?",
+    "choices": [
+      "Windows 10",
+      "Windows 8",
+      "Windows XP",
+      "Windows 11"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-172",
+    "app": "edge, bing, emnlp 2024",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "easy",
+    "video_path": "multi/180.mp4",
+    "sha256": "8c333bd95fe1dae5fd5a591ef29edd0583dcca7af2bf2ee28d40e30f9095a445",
+    "bytes": 14772224,
+    "steps": [
+      "Entered the interface for emnlp call for conference paper.",
+      "Scroll down the page to review the submission guidelines for the paper.",
+      "View submission topics"
+    ],
+    "frames": [
+      57,
+      661,
+      952
+    ],
+    "question": "Which of the following is a new requirement mentioned for EMNLP 2024 paper submission?",
+    "choices": [
+      "Authors must have an Open Review profile.",
+      "Authors must submit their papers in PDF format only.",
+      "Authors need to provide a video summary of their paper.",
+      "A minimum of three paper reviews is mandatory for each submission."
+    ],
+    "answer": 0
+  },
+  {
+    "id": "gui-173",
+    "app": "CCFDDL",
+    "group": "Daily/4.5-Qihui/CCFDDL",
+    "difficulty": "hard",
+    "video_path": "website/477.mp4",
+    "sha256": "149988a397910876bc2633ab14b2146d921240fed6848dd30dc6592f11a1a535",
+    "bytes": 15835251,
+    "steps": [
+      "Browse the next page information.",
+      "View the previous page information.",
+      "Hover to view ICCBR 2024 conference information.",
+      "Click to view RAID 2024 conference information.",
+      "Scroll to view more information",
+      "Scroll back to the top of the page.",
+      "Return to the previous page"
+    ],
+    "frames": [
+      67,
+      121,
+      190,
+      303,
+      568,
+      643,
+      669
+    ],
+    "question": "Which conference did the user click on to view more information?",
+    "choices": [
+      "ICCBR 2024",
+      "RAID 2024",
+      "SC 2024",
+      "UIST 2024"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-174",
+    "app": "edge, UW homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/158.mp4",
+    "sha256": "c60699bbbf666752049883f9e25a063aa446f05b54452755cf99142ec1c7ec31",
+    "bytes": 16308587,
+    "steps": [
+      "Scroll down the page to browse information.",
+      "Scroll up the page to return to the top of the page.",
+      "Click the \"return to previous page\" button in the top toolbar to go back to the previous page.",
+      "Click on \"Seattle\" to filter projects in Seattle.",
+      "Click on computer science, filter projects for CS.",
+      "Click on \"doctoral\" to filter the doctoral projects.",
+      "The mouse hovers over the webpage of Information School PhD."
+    ],
+    "frames": [
+      372,
+      459,
+      624,
+      722,
+      817,
+      991,
+      1208
+    ],
+    "question": "What action does the user take after scrolling to the top of the Ph.D. Admissions page?",
+    "choices": [
+      "Clicks on 'Eligibility Requirements'",
+      "Clicks on 'Apply Now'",
+      "Clicks the 'return to previous page' button",
+      "Closes the browser window"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-175",
+    "app": "Microsoft ToDo",
+    "group": "Software/Softwares-4.1-peter/Microsoft Todo/List and Group Management",
+    "difficulty": "mid",
+    "video_path": "software/482.mp4",
+    "sha256": "8e4633ddd3b78ed916974d2494f8122a8948a2c22931b4ed9effed8e84d3b622",
+    "bytes": 17349751,
+    "steps": [
+      "Selected list",
+      "Start editing the new list name.",
+      "Enter the new to-do item name.",
+      "Select the date of the pending tasks.",
+      "Choose the date as \"today"
+    ],
+    "frames": [
+      72,
+      124,
+      225,
+      273,
+      378
+    ],
+    "question": "How does the user assign a date to the newly created task 'Cycling'?",
+    "choices": [
+      "By typing the date directly into the task",
+      "By selecting the date from a mini calendar",
+      "By dragging the task to a specific date on a full calendar view",
+      "By using voice commands to set the date"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-176",
+    "app": "edge, google, csrankings",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/45.mp4",
+    "sha256": "ee9b904e1bf1c30ad5db1fc6995d797ed3abd3f873de4649d82a7d92e3f80600",
+    "bytes": 17700311,
+    "steps": [
+      "Scroll up the page",
+      "Opened a new browsing page, ready to search for some content.",
+      "Switched back to csrankings to check information again.",
+      "Scroll down to view more information.",
+      "Opened the detailed faculty page of Columbia University, then clicked on a teacher named Carl Vondrick inside.",
+      "Jump to the detailed introduction page of the teacher.",
+      "The information and pictures of the phd students on the webpage have all been loaded."
+    ],
+    "frames": [
+      29,
+      370,
+      485,
+      708,
+      871,
+      1010,
+      1251
+    ],
+    "question": "Which operation did the user perform after initially viewing the CSRankings page?",
+    "choices": [
+      "The user closed the browser.",
+      "The user opened a new browsing page.",
+      "The user downloaded a file from the CSRankings page.",
+      "The user wrote an email to a professor listed on the page."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-177",
+    "app": "Arxiv",
+    "group": "Daily/4.9-Qihui/Arxiv",
+    "difficulty": "mid",
+    "video_path": "website/614.mp4",
+    "sha256": "2aef04a9ee759ca13d2928ca3675a119c081912f99e0c406ddfcb8a429d708a7",
+    "bytes": 17856320,
+    "steps": [
+      "View more content",
+      "Select relevant papers in the field of Computation and Language.",
+      "View the content submitted on 2024.3.29.",
+      "Scroll to see more content."
+    ],
+    "frames": [
+      60,
+      343,
+      574,
+      652
+    ],
+    "question": "Which date did the user select to view content submissions in the field of Computation and Language?",
+    "choices": [
+      "Mon, 1 Apr 2024",
+      "Fri, 29 Mar 2024",
+      "Thu, 28 Mar 2024",
+      "Wed, 27 Mar 2024"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-178",
+    "app": "edge, UW homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/72.mp4",
+    "sha256": "8c4b2a6b37e2917dd9814087329aa5c217f47e2ae4a8053c508db98cd4a9ee73",
+    "bytes": 18089418,
+    "steps": [
+      "The webpage has fully loaded.",
+      "Click the button for applying for autumn 2024.",
+      "Jump to a new page, but the information has not loaded yet.",
+      "Click on computer/info Science in the disciplines to filter and categorize.",
+      "Click on \"Seattle\" in the campus and filter the information.",
+      "Click on \"doctoral\" in the program type to view information on doctoral classification.",
+      "Click into the Computer Science PhD program to view information.",
+      "Jump to the PhD Admissions page."
+    ],
+    "frames": [
+      94,
+      261,
+      504,
+      769,
+      815,
+      902,
+      1098,
+      1363
+    ],
+    "question": "Which program did the user click on to view detailed information?",
+    "choices": [
+      "Business Administration - Foster School of Business - Information Systems MS",
+      "Computer Science & Engineering - PhD",
+      "Computer Science & Systems - School of Engineering & Technology (Tacoma) - MS",
+      "Cybersecurity & Leadership - School of Engineering & Technology (Tacoma) - MCL"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-179",
+    "app": "Kahoot",
+    "group": "Software/4.23-zhigang",
+    "difficulty": "mid",
+    "video_path": "software/3207.mp4",
+    "sha256": "ca7a4decf21c11f95e902eefb61e393fc76fe33644d220cc7dd0dd7ebf4f6150",
+    "bytes": 20772514,
+    "steps": [
+      "Scroll up to view the interface, then review the content above again.",
+      "Click to view corresponding detailed content.",
+      "Browse the interface up and down.",
+      "Scroll down the page to view the content that is not currently displayed."
+    ],
+    "frames": [
+      27,
+      64,
+      184,
+      243
+    ],
+    "question": "What can be found in the 'Premium content' tile visible on the Kahoot! Academy 'Explore content' page?",
+    "choices": [
+      "A collection of advanced mathematics courses",
+      "An invitation to a live educational event",
+      "Exclusive content offerings for subscribers",
+      "Links to external educational resources"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-180",
+    "app": "Microsoft ToDo",
+    "group": "Software/Softwares-4.1-peter/Microsoft Todo/List and Group Management",
+    "difficulty": "mid",
+    "video_path": "software/483.mp4",
+    "sha256": "78e58883675f24a07eed2b32655d53c9c0fd1825ba1a24aefdbf3bb022273afb",
+    "bytes": 21617309,
+    "steps": [
+      "Collapse the list group",
+      "View the list",
+      "Add new list",
+      "Enter new list name",
+      "Confirm creating a new list"
+    ],
+    "frames": [
+      90,
+      130,
+      292,
+      390,
+      471
+    ],
+    "question": "What action does the user perform after viewing the 'Sports' list in the Microsoft ToDo application?",
+    "choices": [
+      "Deletes the 'Cycling' task",
+      "Creates a new list",
+      "Marks the 'Tennis' task as important",
+      "Closes the application"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-181",
+    "app": "edge, UIUC homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/149.mp4",
+    "sha256": "dc11dc5a45a7a4a4faf12e3d87e20085956562d21901e5532051c9446f844ff6",
+    "bytes": 22131438,
+    "steps": [
+      "Click on \"degree requirement\" to search for the necessary requirements.",
+      "Then click on \"admission & financial aid\" to see how to apply.",
+      "Click on the official website of the project.",
+      "Waiting for loading",
+      "The website finally loaded."
+    ],
+    "frames": [
+      36,
+      130,
+      170,
+      513,
+      1554
+    ],
+    "question": "Which one of the following course codes is NOT part of the core course work for the Computational Science & Engineering concentration?",
+    "choices": [
+      "CSE 401",
+      "CSE 527",
+      "CSE 402",
+      "CSE 510"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-182",
+    "app": "Stellarium",
+    "group": "Software/4.29-zhigang",
+    "difficulty": "mid",
+    "video_path": "software/3842.mp4",
+    "sha256": "def7c828ec76a527ae11b72517c30724105e9dacf06ebb1d16cc96170f7c1094",
+    "bytes": 22330279,
+    "steps": [
+      "Click on \"Marking\" to view the corresponding interface.",
+      "View Landscape, view corresponding interface.",
+      "Click on Sky Culture to view the corresponding interface.",
+      "Click on \"Surveys\" to view the corresponding interface."
+    ],
+    "frames": [
+      97,
+      138,
+      184,
+      240
+    ],
+    "question": "In the 'Markings' interface of Stellarium, which of the following options is available for configuring the display of celestial objects?",
+    "choices": [
+      "Selecting a time zone",
+      "Changing the landscape opacity",
+      "Adjusting labels and markers settings",
+      "Customizing the interface language"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-183",
+    "app": "edge, bing, UCSD homepage",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "easy",
+    "video_path": "multi/76.mp4",
+    "sha256": "10219d4e8a71f4e558fbb13fcb5c7c790b8049c96e7306fe6fc69b2324fa68ff",
+    "bytes": 22574845,
+    "steps": [
+      "Slide the page to scroll down for more information.",
+      "Continue scrolling down the page to browse more information.",
+      "Continue scrolling down the webpage slowly to browse more information."
+    ],
+    "frames": [
+      447,
+      1118,
+      1616
+    ],
+    "question": "Which statement is true regarding the GRE test for UCSD CSE graduate admissions?",
+    "choices": [
+      "GRE scores are mandatory for all applicants for Fall 2024.",
+      "GRE is not required for PhD and MS applications for Fall 2024.",
+      "Only PhD applicants are exempt from submitting GRE scores.",
+      "GRE scores must be submitted via postal mail only."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-184",
+    "app": "Scratch",
+    "group": "Software/4.28-zhigang/part2",
+    "difficulty": "mid",
+    "video_path": "software/3703.mp4",
+    "sha256": "a1733468e529b5401bfd536c5aa9021937c77fb423f0c1952ab18f9fe7214846",
+    "bytes": 22620156,
+    "steps": [
+      "Browse the third row of stickers.",
+      "View the Food theme stickers.",
+      "View the first row of sprite stickers.",
+      "View the sprite stickers on the second line."
+    ],
+    "frames": [
+      51,
+      84,
+      198,
+      283
+    ],
+    "question": "Which of the following is not a sprite option in the first row of the Food theme in Scratch?",
+    "choices": [
+      "Apple",
+      "Bananas",
+      "Cake",
+      "Egg"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-185",
+    "app": "Kahoot!",
+    "group": "Software/4.23-zhigang",
+    "difficulty": "mid",
+    "video_path": "software/3212.mp4",
+    "sha256": "f840c08ae92cfba2aadf6d62b90d38878a2c78d80ee5859cbeb8585c514ba0dc",
+    "bytes": 24139055,
+    "steps": [
+      "Switch to the business interface.",
+      "Load the corresponding interface.",
+      "Click on \"News\" to view the corresponding detailed content.",
+      "Load a portion of the corresponding interface."
+    ],
+    "frames": [
+      37,
+      161,
+      258,
+      339
+    ],
+    "question": "What action is performed by the cursor in the video?",
+    "choices": [
+      "The cursor clicks on the 'Sign up free' button.",
+      "The cursor selects the 'News' tab.",
+      "The cursor hovers over an article but does not click.",
+      "The cursor scrolls through an article."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-186",
+    "app": "Kahoot!",
+    "group": "Software/4.23-zhigang",
+    "difficulty": "mid",
+    "video_path": "software/3211.mp4",
+    "sha256": "f618520661ac08e18c391f51db3ce8df264f3e6e48a7016d9fdbed351f07c895",
+    "bytes": 25248807,
+    "steps": [
+      "Close the current page.",
+      "Browse interface",
+      "Click to view corresponding detailed content.",
+      "Load the corresponding interface."
+    ],
+    "frames": [
+      79,
+      137,
+      200,
+      329
+    ],
+    "question": "Which feature is prominently highlighted on the Kahoot! Help Center page?",
+    "choices": [
+      "Kahoot! Marketplace",
+      "Kahoot! Profile Customization",
+      "Kahoot! Game Pin Information",
+      "Creating and Sharing Kahoots"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-187",
+    "app": "edge, google, bing",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "hard",
+    "video_path": "multi/114.mp4",
+    "sha256": "cb87c553300b015e679878f476b9e3b1a196d40bda01980da584cec5279609a9",
+    "bytes": 25759236,
+    "steps": [
+      "Bing search failed, click on the Google in the webpage bookmark bar.",
+      "Pasted the search text into the search box.",
+      "Search successful, jump to the interface of search content.",
+      "Click on the first search result, which is the official website of UW.",
+      "Wait for the page to load.",
+      "The page has loaded successfully.",
+      "Click for admission to programs beginning in autumn 2024 and beyond."
+    ],
+    "frames": [
+      39,
+      111,
+      159,
+      201,
+      883,
+      1520,
+      1960
+    ],
+    "question": "Which web browser was used to conduct the search in the video?",
+    "choices": [
+      "Mozilla Firefox",
+      "Google Chrome",
+      "Microsoft Edge",
+      "Internet Explorer"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-188",
+    "app": "Stellarium",
+    "group": "Software/4.29-zhigang",
+    "difficulty": "mid",
+    "video_path": "software/3846.mp4",
+    "sha256": "639b2e69692e24518723843d8b33ea1b601067264e50f9b299e9132c5d0e0642",
+    "bytes": 25810064,
+    "steps": [
+      "View more areas below.",
+      "Switch the region to East Asia for Yanzhou (Shaanxi) and observe the interface environment changes.",
+      "View more area information",
+      "Switch the region to East Asia in Zuitai and observe the changes in the interface environment."
+    ],
+    "frames": [
+      51,
+      105,
+      267,
+      300
+    ],
+    "question": "Which location was selected after Wuwei, resulting in the change of latitude, longitude, and elevation information in the application?",
+    "choices": [
+      "Xiyu",
+      "Yanzhou (Shaanxi)",
+      "Zuitai",
+      "Zhangjiachuan"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-189",
+    "app": "Scratch",
+    "group": "Software/4.28-zhigang/part2",
+    "difficulty": "mid",
+    "video_path": "software/3696.mp4",
+    "sha256": "c168da5b28fe934f6218082c15649fb19d85f7d3ed29b1d854943c840e797540",
+    "bytes": 25810093,
+    "steps": [
+      "View the sprite stickers on the second line.",
+      "Browse the third row of stickers.",
+      "View Fashion-themed stickers.",
+      "Browse Elf Stickers",
+      "Browse sticker elf"
+    ],
+    "frames": [
+      50,
+      121,
+      184,
+      263,
+      339
+    ],
+    "question": "Which of the following sprites appears under the 'Fashion' category in the Scratch GUI?",
+    "choices": [
+      "Egg",
+      "Wizard Hat",
+      "Orange",
+      "Donut"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-190",
+    "app": "Scratch",
+    "group": "Software/4.28-zhigang/part2",
+    "difficulty": "mid",
+    "video_path": "software/3697.mp4",
+    "sha256": "0dc57d646deb63da59b496b670f2d16acfcab8d5138a08d841aad9a1ffcdf028",
+    "bytes": 26679637,
+    "steps": [
+      "View the first two rows of sprite icons.",
+      "View the 3rd and 4th rows of the sprite icons.",
+      "View the dance-themed stickers.",
+      "Browse sticker wizard"
+    ],
+    "frames": [
+      49,
+      178,
+      234,
+      338
+    ],
+    "question": "Which action does the user perform after viewing the fantasy-themed sprites?",
+    "choices": [
+      "Closes the Scratch application.",
+      "Selects a sprite to edit.",
+      "Clicks on the 'Dance' category tab.",
+      "Searches for a specific sprite using the search bar."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-191",
+    "app": "Stellarium",
+    "group": "Software/4.29-zhigang",
+    "difficulty": "mid",
+    "video_path": "software/3837.mp4",
+    "sha256": "3c1990ba9c6cc1592b1f0a131a5197f069a6b95db589a0db59a3466be850d163",
+    "bytes": 27259852,
+    "steps": [
+      "View more areas below.",
+      "Change the latitude from N to S.",
+      "Change the latitude from S back to N again.",
+      "Longitude changes from E to W, surrounding environment turns black.",
+      "Close the region settings interface."
+    ],
+    "frames": [
+      43,
+      108,
+      169,
+      220,
+      354
+    ],
+    "question": "What change occurs in the environment when the longitude is changed from E to W?",
+    "choices": [
+      "The environment transitions from night to day.",
+      "The environment remains unchanged.",
+      "The environment transitions from day to night.",
+      "The stars and planets disappear from the sky."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-192",
+    "app": "Stellarium",
+    "group": "Software/4.29-zhigang",
+    "difficulty": "mid",
+    "video_path": "software/3840.mp4",
+    "sha256": "5088d91a9cb3dad4e8b7586ee7085f6266836781f8755e31866b9cd4a3269a17",
+    "bytes": 27479625,
+    "steps": [
+      "Open the location settings window.",
+      "Switch the region to Mateszalka in Eastern Europe and observe the changes in the interface environment.",
+      "View the information of the regions in the region list.",
+      "Switch the region to Michalovce in Eastern Europe and observe the changes in the interface environment.",
+      "Switch the region to Western Europe's Mitte and observe the changes in the interface environment."
+    ],
+    "frames": [
+      81,
+      145,
+      193,
+      243,
+      354
+    ],
+    "question": "Which of the following actions is performed by the user in the video?",
+    "choices": [
+      "The user adds a new location to the list.",
+      "The user changes the elevation of the current location.",
+      "The user switches the region to 'Mitte, Western Europe' and observes the changes in the interface environment.",
+      "The user adjusts the time zone to 'Europe/London'."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-193",
+    "app": "Kahoot!",
+    "group": "Software/4.23-zhigang",
+    "difficulty": "mid",
+    "video_path": "software/3208.mp4",
+    "sha256": "2a1d2d2127604a63f2c065829f3d8147d362492f0abc7ab77f28194bf0eab05f",
+    "bytes": 27536307,
+    "steps": [
+      "View all Premium collections",
+      "Scroll down the page to view the content that is not currently displayed.",
+      "Browse interface",
+      "Scroll up to view the interface, then review the content above again."
+    ],
+    "frames": [
+      56,
+      163,
+      277,
+      317
+    ],
+    "question": "Which of the following collections is not visibly featured in the Kahoot! 'Discover' section during the video?",
+    "choices": [
+      "Holiday Trivia Central",
+      "General Trivia and Small Group Skills",
+      "Multiplication & Division Kahoot Games",
+      "Space Exploration Series"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-194",
+    "app": "Scratch",
+    "group": "Software/4.28-zhigang/part2",
+    "difficulty": "easy",
+    "video_path": "software/3699.mp4",
+    "sha256": "3f4b79e3e049807999cad7b4fa37daa45aafc193a875101ca6b87694fd490ae2",
+    "bytes": 27694657,
+    "steps": [
+      "Browse stickers",
+      "View the sprite stickers for the Music theme.",
+      "Browse the first two rows of elf stickers."
+    ],
+    "frames": [
+      74,
+      157,
+      310
+    ],
+    "question": "Which action does the user take after viewing the Dance-themed sprites?",
+    "choices": [
+      "The user selects the 'Amon' sprite.",
+      "The user clicks on the 'Music' category tab.",
+      "The user closes the Scratch application.",
+      "The user hovers over the 'Food' category tab."
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-195",
+    "app": "Scratch",
+    "group": "Software/4.28-zhigang/part2",
+    "difficulty": "mid",
+    "video_path": "software/3701.mp4",
+    "sha256": "a699dc46c1aa164bccdafeefddb1943e9523f9bc534e1337aed89a4fa3436a46",
+    "bytes": 28999456,
+    "steps": [
+      "Browse sticker wizard",
+      "View the spirit stickers of the Letters theme.",
+      "Scroll down the interface to browse the sprite stickers that are not currently displayed below.",
+      "Browse H, I, J stickers."
+    ],
+    "frames": [
+      70,
+      140,
+      216,
+      367
+    ],
+    "question": "Which of the following sticker styles is not shown in the 'Letters' category of the Scratch application's GUI?",
+    "choices": [
+      "Block",
+      "Glow",
+      "Story",
+      "Scribble"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "gui-196",
+    "app": "ppt, word",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/69.mp4",
+    "sha256": "7d08b7c1869d9ae4ea328d29e9fabe68a0187b532f1e0cfb41fd243502c839c4",
+    "bytes": 32053525,
+    "steps": [
+      "Click on the bottom application bar's ppt.",
+      "Open the ppt, open a ppt called kosmos-family.",
+      "Click on the second slide.",
+      "Click on the Word document in the left application bar."
+    ],
+    "frames": [
+      54,
+      145,
+      273,
+      314
+    ],
+    "question": "What is the title of the first slide in the PowerPoint document that was opened?",
+    "choices": [
+      "Grounding Multimodal Large Language Models",
+      "Kosmos family",
+      "Microsoft Research",
+      "Dongping 2024.04.02"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-197",
+    "app": "edge, bing",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/82.mp4",
+    "sha256": "ed35cd92d12eba62d4aa859187862c43c9689175051aa4bb450716c18300d15b",
+    "bytes": 38098370,
+    "steps": [
+      "Translation failed",
+      "The mouse selected \"nips 2024\" in the search options bar, and the page jumped to the search interface.",
+      "Click on the first search result, which is neurIPS 2024.",
+      "Waiting for loading"
+    ],
+    "frames": [
+      23,
+      155,
+      697,
+      2232
+    ],
+    "question": "What action does the user take after the Bing search results for 'nips 2024' are displayed?",
+    "choices": [
+      "The user closes the browser.",
+      "The user clicks on the second search result.",
+      "The user clicks on the first search result.",
+      "The user modifies the search query."
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-198",
+    "app": "ppt, word",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "mid",
+    "video_path": "multi/102.mp4",
+    "sha256": "ee32e0af59a538a45eaa92137960428dee9d19c486c56dbe2ba0d14d2bf5c6c2",
+    "bytes": 39815009,
+    "steps": [
+      "ctrl + c copied the slide",
+      "Click on the Word document in the left application bar.",
+      "Slide word to the bottom.",
+      "Paste the copied slides into Word."
+    ],
+    "frames": [
+      36,
+      77,
+      114,
+      328
+    ],
+    "question": "Which key combination was used to copy the slide in PowerPoint?",
+    "choices": [
+      "ctrl + x",
+      "ctrl + c",
+      "cmd + c",
+      "cmd + v"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "gui-199",
+    "app": "edge, google translate",
+    "group": "Daily/4.9-Dongping",
+    "difficulty": "easy",
+    "video_path": "multi/80.mp4",
+    "sha256": "c15104cd98f47ce1f84b086cd45196aa0e5a5c0dd011a5f7c88ef3617da5e099",
+    "bytes": 50147991,
+    "steps": [
+      "Copy the results of Google Translate.",
+      "Enter the interface of OpenAI and have GPT help me rewrite my translation into a poem.",
+      "The GPT has been generated."
+    ],
+    "frames": [
+      66,
+      1092,
+      2170
+    ],
+    "question": "What task did the user ask ChatGPT to perform after pasting the translated text?",
+    "choices": [
+      "Translate the text back into Chinese",
+      "Correct grammatical errors in the text",
+      "Rewrite the translation into a poem",
+      "Summarize the translated text"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "gui-200",
+    "app": "Microsoft ToDo",
+    "group": "Software/Softwares-4.1-peter/Microsoft Todo/List and Group Management",
+    "difficulty": "mid",
+    "video_path": "software/473.mp4",
+    "sha256": "f7c99bcbd27595e547f1fe1d589d9bcdc32fa71be92296400fa411241897daf3",
+    "bytes": 52681164,
+    "steps": [
+      "Confirm creation of new to-do item",
+      "Enter the new to-do item name.",
+      "Choose reminder time for to-do items.",
+      "Choose the \"custom time\" option.",
+      "View the dates for the next month."
+    ],
+    "frames": [
+      102,
+      597,
+      687,
+      739,
+      858
+    ],
+    "question": "What is the final reminder time set for the 'Genshin 4.5 first-half poll ending' task?",
+    "choices": [
+      "Today at 1:00 PM",
+      "April 30, 2024, at 8:00 PM",
+      "March 30, 2024, at 6:00 PM",
+      "No reminder time was set"
+    ],
+    "answer": 1
+  }
+]
