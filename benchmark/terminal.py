@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import demo
 import paired
 import providers
 
@@ -41,7 +42,7 @@ def generate(root):
         commands = case["commands"]
         durations = case["durations"]
         filename = root / case["video"]
-        cmd = ["ffmpeg", "-v", "error", "-y"]
+        sources = []
         for duration, command in zip(durations, commands, strict=True):
             fg, bg = ("ffffff", "151c26") if j % 2 == 0 else ("222222", "faf8f5")
             source = (
@@ -49,20 +50,8 @@ def generate(root):
                 f"drawtext=font=monospace:text='$ {command}':fontsize={46 if j % 3 else 38}:"
                 f"fontcolor=0x{fg}:x=40:y=126"
             )
-            cmd.extend(["-f", "lavfi", "-i", source])
-        subprocess.run(
-            cmd
-            + [
-                "-filter_complex",
-                f"concat=n={len(commands)}:v=1:a=0",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                filename,
-            ],
-            check=True,
-        )
+            sources.append(source)
+        demo.encode(sources, filename, "-preset", "veryfast")
     (root / "cases.json").write_text(json.dumps(cases(), indent=2), encoding="utf-8")
 
 
