@@ -169,6 +169,15 @@ def trial(args, arm, source, gold, task):
     return row
 
 
+def validate_endpoint(parser, args):
+    if args.key_env and not os.getenv(args.key_env):
+        parser.error("missing API key")
+    endpoint = urllib.parse.urlsplit(args.endpoint)
+    local = endpoint.hostname in ("localhost", "127.0.0.1", "::1")
+    if not endpoint.hostname or not (endpoint.scheme == "https" or (local and endpoint.scheme == "http")):
+        parser.error("use HTTPS or local HTTP")
+
+
 def options(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
@@ -183,12 +192,7 @@ def options(argv=None):
     args = parser.parse_args(argv)
     if min(args.frames, args.repeat) < 1:
         parser.error("frames and repeat must be positive")
-    if args.key_env and not os.getenv(args.key_env):
-        parser.error("missing API key")
-    endpoint = urllib.parse.urlsplit(args.endpoint)
-    local = endpoint.hostname in ("localhost", "127.0.0.1", "::1")
-    if not endpoint.hostname or not (endpoint.scheme == "https" or (local and endpoint.scheme == "http")):
-        parser.error("use HTTPS or local HTTP")
+    validate_endpoint(parser, args)
     if args.out.resolve() == args.manifest.resolve():
         parser.error("output would replace manifest")
     return args
