@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   offline:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -27,6 +27,17 @@ jobs:
         run: |
           sudo apt-get update -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
           sudo apt-get install --yes bubblewrap
+      # Ubuntu restricts unprivileged user namespaces by default. Grant
+      # namespace creation only to the packaged sandbox on this ephemeral VM.
+      - name: Allow bubblewrap to create its sandbox
+        run: |
+          sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
       - name: Check nested sandbox support
         run: |
           bwrap --version
