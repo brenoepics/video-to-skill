@@ -94,9 +94,32 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./.github/scripts/setup-msvc.ps1
-      - name: Install FFmpeg (macOS)
-        if: runner.os == 'macOS'
+      - name: Install FFmpeg (Apple Silicon)
+        if: matrix.label == 'macos-arm64'
         run: brew install ffmpeg
+      # Homebrew no longer publishes Intel macOS bottles for FFmpeg.
+      # The 9.1 archive signatures were checked against Evermeet's key
+      # 20F6 EA3E 0CFD 6B4C 5344 7A73 476C 4B61 1A66 0874.
+      - name: Install pinned FFmpeg (Intel macOS)
+        if: matrix.label == 'macos-x86_64'
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          mkdir -p media-tools
+          for tool in ffmpeg ffprobe; do
+            curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+              "https://evermeet.cx/ffmpeg/$tool-9.1.zip" -o "$tool.zip"
+          done
+          shasum -a 256 -c <<'CHECKSUMS'
+          9962f7b3c01af9ac89673c91df9ef998343a280ac0857c295e2d2a301820598a  ffmpeg.zip
+          fe81b028c213d6387a5c6b315692b3ceddcd31eb6dae55bbcae257a862573918  ffprobe.zip
+          CHECKSUMS
+          for tool in ffmpeg ffprobe; do
+            unzip -q "$tool.zip" "$tool" -d media-tools
+            chmod +x "media-tools/$tool"
+            "media-tools/$tool" -version
+          done
+          echo "$RUNNER_TEMP/media-tools" >> "$GITHUB_PATH"
       - name: Install FFmpeg (Linux)
         if: runner.os == 'Linux'
         # The runner image ships a packages.microsoft.com apt source; when
