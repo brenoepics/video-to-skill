@@ -20,6 +20,8 @@ Give your assistant a YouTube link or a local recording. It reads the screen alo
 
 [Watch the short demo](https://v2s.dev/) · [Compare Claude and GPT](#can-the-model-repeat-a-tutorial-with-different-files) · [Run the benchmark](benchmark/README.md#run-with-claude-or-openai)
 
+**New in [v0.6.0](https://github.com/brenoepics/video-to-skill/releases/tag/v0.6.0)** · Catch commands before a terminal clears with [settled](#capture-a-screen-before-it-changes), or follow a GUI walkthrough from start to finish with [coverage](#follow-a-screen-recording-from-start-to-finish). Both work locally.
+
 ## Get started
 
 Install the skill for Claude Code, Codex, Cursor, Copilot or another compatible assistant.
@@ -62,31 +64,40 @@ See the [security model and download inventory](SECURITY.md).
 
 ## Follow a screen recording from start to finish
 
-For a compact review, try the coverage selector in a source build. It divides the timeline into eight intervals. In each interval with samples it favors a readable, distinct view. The first and last picks favor the opening state and the final outcome.
+For a compact review, try the coverage selector. The examples below assume the v0.6.0 binary is on your PATH as `vts-extract`. It divides the timeline into eight intervals. In each interval with samples it favors a readable, distinct view. The first and last picks favor the opening state and the final outcome.
 
 ```sh
-cargo build --locked
-target/debug/vts-extract coverage tutorial.mp4 --out review > review.json
-target/debug/vts-extract extract tutorial.mp4 --out bundle --coverage
+vts-extract coverage tutorial.mp4 --out review > review.json
+vts-extract extract tutorial.mp4 --out bundle --coverage
 ```
 
 The standalone command writes JPEGs into a new directory. The JSON contains relative paths, presentation timestamps and optional scroll estimates. Adjust `--cap`, `--width` or `--hz` to trade image count, legibility and sampling work. The second command adds a `coverage/frames.json` index and JPEGs alongside the normal bundle. Both run locally without API keys.
 
 ## Capture a screen before it changes
 
-For terminals that clear a command or menus that close quickly, try the optional local frame selector in a source build.
+For terminals that clear a command or menus that close quickly, use `settled` to catch the last readable state before a change. The skill enables it for known terminal walkthroughs. The CLI keeps it opt-in.
 
 ```sh
-cargo build --locked
-target/debug/vts-extract settled tutorial.mp4 --cap 8 --out evidence > frames.json
-target/debug/vts-extract extract tutorial.mp4 --out bundle --settled
+vts-extract settled tutorial.mp4 --cap 8 --out evidence > frames.json
+vts-extract extract tutorial.mp4 --out bundle --settled
 ```
 
-The first command after the build writes up to eight JPEGs into a new directory. The JSON includes source timestamps in seconds and relative filenames. Omit `--out` for timestamps alone. The last command adds `settled/frames.json` and images alongside the normal extraction. It preserves the original timeline and uses a numbered folder on repeat runs.
+The first command writes up to eight JPEGs into a new directory. The JSON includes source timestamps in seconds and relative filenames. Omit `--out` for timestamps alone. The last command adds `settled/frames.json` and images alongside the normal extraction. It preserves the original timeline and uses a numbered folder on repeat runs.
 
 By default the selector keeps the last sample before each of the seven largest local changes plus the final sample. It decodes the recording twice, scans grayscale thumbnails at up to 10 samples per second and uses presentation times for variable-rate video. Scrolling or animation can displace small edits. Use `--hz`, `--min-pixels` and `--after-change` on the standalone command to compare settings.
 
 ## Benchmarks
+
+### Can a model repeat an edit in LibreOffice?
+
+We tested 200 human screen recordings in Calc, Writer, Draw and Impress. Each model picked one operation. LibreOffice applied it to a fresh document with predefined parameters, then the runner checked the result. This measures recognition of a single edit. The model did not navigate menus independently.
+
+| Experiment | Uniform sampling | VTS | Difference |
+| --- | ---: | ---: | ---: |
+| Eight images with optional detail insets | 755/800 | 764/800 | +1.13 points |
+| One image, midpoint versus last frame | 503/800 | 580/800 | +9.63 points |
+
+The eight-image interval includes zero. The last frame beat the midpoint on all four model totals in an exploratory follow-up. Both experiments live in the [benchmark suite](benchmark/OFFICE.md) and leave default GUI extraction unchanged.
 
 ### Extraction speed
 
