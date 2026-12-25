@@ -29,6 +29,13 @@ class TestTransfer(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 execution.execute(None, "Writer", adapter, row)
 
+    def test_inconsistent_native_reads_abort_scoring(self):
+        adapter = MagicMock(CASES={1: "duplicate_ellipse_twice"})
+        adapter.check.side_effect = [False, True, False]
+        with patch.object(execution, "document"), self.assertRaisesRegex(RuntimeError, "inconsistent"):
+            execution.execute(None, "Draw", adapter,
+                              dict(id=1, app="Draw", predicted="duplicate_ellipse_twice"))
+
     def test_unknown_app(self):
         with self.assertRaises(ValueError), execution.document(None, "shell"):
             self.fail("unexpected app")

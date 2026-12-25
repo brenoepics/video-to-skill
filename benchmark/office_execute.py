@@ -116,6 +116,8 @@ def execute(desk, app, mod, row, background=False):
             if not mod.check(doc, action):
                 raise RuntimeError("operation did not commit")
         passed = bool(mod.check(doc, expected))
+        if action == expected and not passed:
+            raise RuntimeError("inconsistent state after confirmed edit")
         return dict(row, expected=expected, passed=passed)
 
 

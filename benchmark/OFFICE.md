@@ -63,3 +63,21 @@ For the single-image comparison, set `work="$base/one"` and prepare with `--sing
 ## Scoring
 
 We calculate paired wins and losses and resample application and operation groups 10,000 times. All four models on a recording stay together for the pooled comparison. We also compute a two-sided sign-flip test per group of paired differences. Intervals and tests are descriptive, without adjustments for multiple comparisons. Independent creators are unknown. Prices in [atlas.py](atlas.py) estimate uncached input and output token charges including unsuccessful predictions. They exclude local compute and exploratory runs. Latency measures the API call.
+
+## Results on the 200 held-out recordings
+
+Each number counts successful native edits out of 200. The single-image follow-up used the same recordings after we saw partial eight-image results.
+
+| Model | Uniform × 8 | VTS × 8 | Midpoint | Last frame |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-5.1 | 175 | 183 | 90 | 97 |
+| GPT-6 Astra | 194 | 194 | 127 | 155 |
+| GPT-6.3 Astra | 192 | 194 | 141 | 166 |
+| Claude Sonnet 5.6 | 194 | 193 | 145 | 162 |
+| All model and recording pairs | 755 | 764 | 503 | 580 |
+
+Eight images yielded 17 paired wins and 8 losses (+1.13 percentage points, 95% interval −0.13 to +2.49). Estimated inference costs were $15.04 for uniform and $15.05 for VTS. The data give little reason to change the default.
+
+With one image, the final view beat the midpoint on all four point estimates (190 wins, 113 losses, +9.63 points, interval +2.20 to +17.23). The per-model intervals for GPT-5.1 and Claude include zero. Estimated costs were $5.00 for the midpoint and $4.84 for the last frame. Impress accounted for 48 of the 77 additional passes. Calc lost three. This exploratory result needs confirmation on new recordings. The timing comparison alone cannot establish that local crops help.
+
+We used Xvfb for Calc, Writer and Draw and the headless renderer for Impress. A sequential decode corrected one midpoint seek on recording 56528. Replacing all four affected requests left the scores unchanged. On recording 67424, inconsistent UNO size readbacks prompted a verifier fix and replay of all 16 frozen predictions across both budgets. That restored two midpoint passes.

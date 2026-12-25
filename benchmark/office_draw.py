@@ -256,7 +256,12 @@ def check(doc, action):
             return (all(w == h for _, _, w, h in boxes) and boxes[0][1] == boxes[1][1]
                     and 0 < abs(boxes[1][0] - boxes[0][0]) < boxes[0][2])
         if action == "duplicate_ellipse_twice":
-            return all(box[2:] == _bounds(page[3])[2:] for box in boxes) and boxes[0] != boxes[1]
+            # Keep a strong UNO reference during both comparisons. Repeated
+            # page indexing can surface a transient default-sized proxy.
+            source = page.getByIndex(3)
+            size = _bounds(source)[2:]
+            return (size == (3000, 1800) and all(box[2:] == size for box in boxes)
+                    and boxes[0] != boxes[1])
         return (len(set(boxes)) == 3 and all(s.FillColor == _BLUE for s in added)
                 and all((w == h) == (action == "draw_three_circles") for _, _, w, h in boxes))
     if len(added) != 1:
