@@ -10,6 +10,7 @@
 //! [`region`] for the native-resolution crop of what changed.
 
 pub mod analyze;
+pub mod coverage;
 pub mod cursor;
 pub mod export;
 mod hash;
