@@ -69,13 +69,13 @@ def decoded(case, text):
                 choice=case["choices"].index(choice))
 
 
-def uniform(video, count, seconds):
+def uniform(video, count, seconds, *, width=1024):
     times = [(i + 0.5) * seconds / count for i in range(count)]
     # Decode once. Emit the first frame on or after each midpoint.
     test = "+".join(f"gte(t,{t:.9f})*eq(selected_n,{i})" for i, t in enumerate(times))
     with tempfile.TemporaryDirectory() as tmp:
         paired.command("ffmpeg", "-v", "error", "-threads", "1", "-filter_threads", "1",
-                       "-i", video, "-vf", f"select='{test}',scale='min(1024,iw)':-2",
+                       "-i", video, "-vf", f"select='{test}',scale='min({width},iw)':-2",
                        "-frames:v", str(count), "-fps_mode", "passthrough", "-threads:v", "1",
                        "-q:v", "3", Path(tmp) / "%02d.jpg")
         images = [p.read_bytes() for p in sorted(Path(tmp).glob("*.jpg"))]

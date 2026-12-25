@@ -4,7 +4,13 @@ The standalone Python 3.10+ runner `paired.py` needs no pip packages. It sends i
 
 Use a trusted manifest and a fresh output path. The chosen endpoint receives the task and skill text or JPEGs. Results include model predictions which can reproduce sensitive content. Keep private runs outside version control. Each pair makes two potentially billable calls.
 
-## GUI-World · 200 real demonstrations
+## Follow-up experiments
+
+[Compare the new results](https://v2s.dev/benchmark/#settled) · [Rerun the experiments](COVERAGE.md)
+
+The settled selector targets terminal commands that disappear. The coverage selector spreads screenshots across a GUI recording. The follow-up keeps the original controls below and adds a uniform GUI comparison with the same instructions, image width and model settings.
+
+## Original GUI-World comparison · 200 real demonstrations
 
 [Inspect the paired results](https://v2s.dev/benchmark/#gui) · [Rebuild the dataset and run the models](GUI.md) · [Frozen inputs](gui-manifest.json)
 

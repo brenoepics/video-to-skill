@@ -48,7 +48,7 @@ def metadata(args):
     return dict(model=args.model, provider=args.provider, max_tokens=args.max_tokens)
 
 
-def request_body(model, frames, prompt, provider="compatible", max_tokens=256):
+def request_body(model, frames, prompt, provider="compatible", max_tokens=256, *, effort=None):
     text_type = "input_text" if provider == "openai" else "text"
     content = [{"type": text_type, "text": prompt}]
     for frame in frames:
@@ -62,8 +62,15 @@ def request_body(model, frames, prompt, provider="compatible", max_tokens=256):
             content.append(dict(type="image_url", image_url=dict(url="data:image/jpeg;base64," + data)))
     messages = [dict(role="user", content=content)]
     if provider == "openai":
-        return dict(model=model, input=messages, max_output_tokens=max_tokens, store=False)
+        body = dict(model=model, input=messages, max_output_tokens=max_tokens, store=False)
+        if effort is not None:
+            body["reasoning"] = {"effort": effort}
+        return body
     body = dict(model=model, messages=messages, max_tokens=max_tokens)
+    if effort is not None:
+        if provider != "anthropic":
+            raise ValueError("effort is only supported on hosted providers")
+        body["output_config"] = {"effort": effort}
     if provider == "compatible":
         body["temperature"] = 0
     return body
@@ -110,7 +117,8 @@ def predict(args, frames, prompt):
         headers["anthropic-version"] = "2026-10-21"
     elif args.key_env:
         headers["Authorization"] = "Bearer " + os.environ[args.key_env]
-    payload = json.dumps(request_body(args.model, frames, prompt, args.provider, args.max_tokens))
+    payload = json.dumps(request_body(args.model, frames, prompt, args.provider, args.max_tokens,
+                                      effort=getattr(args, "effort", None)))
     request = urllib.request.Request(args.endpoint, data=payload.encode(), headers=headers)
     opener = urllib.request.build_opener(NoRedirect)
     try:
