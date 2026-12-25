@@ -6,6 +6,8 @@ Use a trusted manifest and a fresh output path. The chosen endpoint receives the
 
 ## Follow-up experiments
 
+[Execute edits from human screen recordings in LibreOffice](OFFICE.md)
+
 [Compare the new results](https://v2s.dev/benchmark/#settled) · [Rerun the experiments](COVERAGE.md)
 
 The settled selector targets terminal commands that disappear. The coverage selector spreads screenshots across a GUI recording. The follow-up keeps the original controls below and adds a uniform GUI comparison with the same instructions, image width and model settings.
