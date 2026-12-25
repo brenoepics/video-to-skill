@@ -104,7 +104,7 @@ The eight-image interval includes zero. The last frame beat the midpoint on all 
 <!-- bench-summary:start -->
 | 2-min 720p extract | transcription | measured on |
 | --- | --- | --- |
-| 4.0s wall · 30.4x realtime | 1.7x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
+| 3.8s wall · 31.3x realtime | 1.6x realtime | Apple M1 (Virtual) (3 cores, whisper on cpu) |
 
 Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 <!-- bench-summary:end -->
