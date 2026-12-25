@@ -165,6 +165,16 @@ SponsorBlock marks for sponsor, intro, outro and self-promo segments
 original timeline. Extraction is deterministic and idempotent; a
 partial bundle (e.g. no speech) is normal and noted, not an error.
 
+For a compact visual overview of a screen recording, source builds
+with `extract --coverage` also write `coverage/frames.json` and up to
+eight 768-pixel-wide stills. Use the directory printed by the command
+on repeat runs. Look through these stills in time order. Establish the
+opening state and final result, then trace changes in focus, overlays,
+navigation and scroll position. Separate a click from the page loading
+and from the outcome. The `scroll` direction is a visual estimate.
+Confirm it against the images. Use the main timeline for citations and
+check the original pixels for small labels and steps between views.
+
 Only when the user asks for it and has a GPU-backed runner installed
 (`--actions --actions-runner <program>`, after `check --fix --actions`
 has disclosed and fetched 33.2 GB of model weights), the bundle also gets

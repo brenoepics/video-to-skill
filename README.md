@@ -60,6 +60,18 @@ A transcript can miss a single character that changes what a command does. Here 
 
 See the [security model and download inventory](SECURITY.md).
 
+## Follow a screen recording from start to finish
+
+For a compact review, try the coverage selector in a source build. It divides the timeline into eight intervals. In each interval with samples it favors a readable, distinct view. The first and last picks favor the opening state and the final outcome.
+
+```sh
+cargo build --locked
+target/debug/vts-extract coverage tutorial.mp4 --out review > review.json
+target/debug/vts-extract extract tutorial.mp4 --out bundle --coverage
+```
+
+The standalone command writes JPEGs into a new directory. The JSON contains relative paths, presentation timestamps and optional scroll estimates. Adjust `--cap`, `--width` or `--hz` to trade image count, legibility and sampling work. The second command adds a `coverage/frames.json` index and JPEGs alongside the normal bundle. Both run locally without API keys.
+
 ## Capture a screen before it changes
 
 For terminals that clear a command or menus that close quickly, try the optional local frame selector in a source build.
