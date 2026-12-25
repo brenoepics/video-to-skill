@@ -41,7 +41,7 @@ jobs:
       - name: Check nested sandbox support
         run: |
           bwrap --version
-          bwrap --unshare-net --unshare-ipc --unshare-uts --ro-bind / / -- \
+          bwrap --unshare-net --unshare-ipc --unshare-uts --ro-bind / / --proc /proc -- \
             /usr/bin/bwrap --unshare-all --unshare-user --disable-userns --ro-bind / / -- /usr/bin/true
       - run: cargo build --locked
       - name: Verify templates with the terminal sandbox and changed inputs
