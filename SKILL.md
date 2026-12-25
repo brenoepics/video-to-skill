@@ -146,6 +146,19 @@ this platform, whether or not it is missing.
 vts-extract extract <file-or-url> --out <workdir>/bundle
 ```
 
+For a known terminal walkthrough, include `--settled` by default when
+`vts-extract extract --help` lists it. Older binaries can use the command
+above unchanged. After reading the timeline, inspect the additional
+`settled/frames.json` and its stills in order. Use the directory printed by
+the extractor if the bundle already exists. Check the command just before
+each clear and verify small differences in paths against the source.
+Track the working directory as it changes. The same command in a new
+directory can perform a second operation. When generalizing a filename
+stem, check every path component and extension for remaining literal
+examples. Test with a fresh name and an empty workspace so missing parent
+directories surface. For general GUI recordings, use the timeline and
+the guidance below.
+
 Use a work directory named after the video, e.g. `.vts/<slug>/`.
 When creating it, FIRST write `.vts/.gitignore` containing the single
 line `*` — the dir ignores itself and never dirties the user's VCS.

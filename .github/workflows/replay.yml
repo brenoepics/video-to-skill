@@ -1,0 +1,55 @@
+name: Terminal replay
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'benchmark/settled-templates.json'
+      - 'benchmark/verify_replay.py'
+      - '.github/workflows/replay.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+          sudo apt-get install --yes bubblewrap
+      # Ubuntu restricts unprivileged user namespaces by default. Grant
+      # namespace creation only to the packaged sandbox on this ephemeral VM.
+      - name: Allow bubblewrap to create its sandbox
+        run: |
+          sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+      - name: Check nested sandbox support
+        run: |
+          bwrap --version
+          bwrap --unshare-net --unshare-ipc --unshare-uts --ro-bind / / --proc /proc -- \
+            /usr/bin/bwrap --unshare-all --unshare-user --disable-userns --ro-bind / / -- /usr/bin/true
+      - run: cargo build --locked
+      - name: Verify templates with the terminal sandbox and changed inputs
+        run: |
+          python3 benchmark/verify_replay.py --extractor target/debug/vts-extract \
+            --templates benchmark/settled-templates.json --out replay-verified.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: replay-verification
+          path: replay-verified.json
+          if-no-files-found: error
