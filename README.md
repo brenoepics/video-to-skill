@@ -100,6 +100,41 @@ Full methodology and results: [BENCHMARK.md](BENCHMARK.md)
 
 CI measures CPU transcription on a GitHub macOS VM. Run `vts-extract bench` to measure your own machine.
 
+### Can a model repeat a terminal procedure?
+
+[Explore the replay](https://v2s.dev/benchmark/#settled) · [Download all 800 outcomes](https://v2s.dev/benchmark/terminal-settled.json) · [Verify offline](benchmark/COVERAGE.md#terminal-regression)
+
+The settled selector saves a screenshot just before a large local change, such as a terminal clear. The model gets up to eight images. We run its commands in isolation with a different filename and input and check every file. Across four models on 200 synthetic recordings, **settled passed 793/800** and uniform passed 684/800. Settled used 954 images per model, down from 1,600. Estimated inference cost fell 38%, from $21.14 to $13.07. Tasks with six to eight commands accounted for 85 of the 109 additional passes.
+
+| Model | Uniform | Settled | Gain in points (95% interval) | Uniform $/pass | Settled $/pass |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-5.1 | 168/200 | **194/200** | +13.0 (+8.0 to +18.6) | $0.0014 | $0.0009 |
+| GPT-6 Astra | 172/200 | **200/200** | +14.0 (+9.1 to +19.4) | $0.0597 | $0.0316 |
+| GPT-6.3 Astra | 172/200 | **199/200** | +13.5 (+8.4 to +19.1) | $0.0477 | $0.0254 |
+| Claude Sonnet 5.6 | 172/200 | **200/200** | +14.0 (+9.1 to +19.4) | $0.0141 | $0.0076 |
+
+This regression suite helped shape the selector. It covers five file operations with one terminal renderer. The skill now uses `--settled` by default for known terminal walkthroughs when supported. The bare CLI keeps its existing extraction behavior.
+
+### Can a model reconstruct a real screen demonstration?
+
+[Compare settings and costs](https://v2s.dev/benchmark/#coverage) · [Download scores](https://v2s.dev/benchmark/coverage-rows.json) · [Rerun](benchmark/COVERAGE.md)
+
+All 200 GUI-World videos appeared in the prior study. We used 20 for tuning. **On the other 180**, each pass required the exact step order and a correct detail answer. No app was operated. Matched uniform shares the new prompt, width cap and model settings. Coverage picks a stable, distinct view per interval and adds estimated scroll cues.
+
+| Model | Original uniform | Matched uniform | Coverage | Coverage vs matched, points (95% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-5.1 | 21/180 | 89/180 | 91/180 | +1.1 (-4.4 to +6.5) |
+| GPT-6 Astra | 120/180 | 127/180 | 126/180 | -0.6 (-7.9 to +4.2) |
+| GPT-6.3 Astra | 137/180 | 137/180 | 140/180 | +1.7 (-0.7 to +4.9) |
+| Claude Sonnet 5.6 | 113/180 | 118/180 | 127/180 | +5.0 (+2.0 to +8.6) |
+
+Across the 720 evaluation pairs, coverage passed 484 vs 471 matched and 391 original. The 1.8-point gain over matched uniform has a 95% interval of -0.8 to +3.8 points. The new prompt and settings account for much of the improvement over the original run. Coverage remains optional. Including the development clips, the counts are 533, 519 and 429 out of 800.
+
+Estimated uncached inference costs on the evaluation split were $16.75 for coverage, $16.62 for matched uniform and $22.40 originally. GPT-5.1 spent more on reasoning. Prices count failed calls and exclude local compute. Intervals resample source directories for GUI-World and task families for terminal replay.
+
+<details>
+<summary>Original studies and earlier selectors</summary>
+
 ### Can the model reconstruct a screen demonstration?
 
 [Explore real recordings](https://v2s.dev/benchmark/#gui) · [Download scores](https://v2s.dev/benchmark/gui.json) · [Reproduce this run](benchmark/GUI.md)
@@ -115,7 +150,7 @@ We tested 200 new GUI-World recordings covering 70 software tasks, 85 website ta
 
 Uniform sent 1,600 images per model. The optional `--settled` selector sent 1,524. Matched used uniform sampling with the same image count per clip as Settled. Wins and losses compare Settled against eight uniform frames. Intervals resample 35 source directories.
 
-**The selector stays opt-in.** GPT-5.1 gained six passes, with an interval that includes zero. The other three models lost 19–20 passes each. Uniform sampling also led on those three models at the same image count. These results concern the optional selector only. The standard extraction pipeline is unchanged.
+**Settled stays opt-in for GUI recordings.** GPT-5.1 gained six passes, with an interval that includes zero. The other three models lost 19–20 passes each. Uniform sampling also led on those three models at the same image count. These results concern the optional selector only. The standard extraction pipeline is unchanged.
 
 Adapted from [GUI-World Team (2024)](https://huggingface.co/datasets/ONE-Lab/GUI-World) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Selection and label changes](benchmark/GUI.md) favor compact clips.
 
@@ -123,7 +158,7 @@ Adapted from [GUI-World Team (2024)](https://huggingface.co/datasets/ONE-Lab/GUI
 
 [Explore the 200-video benchmark](https://v2s.dev/benchmark/) · [Download the results](https://v2s.dev/benchmark/results.json) · [Rerun the tests](benchmark/README.md#how-to-rerun)
 
-**Uniform sampling passed more tasks on all four models.** VTS sent 765 screenshots per model versus 1,600 uniform screenshots (52% fewer). It achieved more successful tasks per estimated dollar. The tradeoff matters when a terminal clears the screen between commands.
+**Uniform sampling passed more tasks than the original VTS selector on all four models.** VTS sent 765 screenshots per model versus 1,600 uniform screenshots (52% fewer). It achieved more successful tasks per estimated dollar. The tradeoff matters when a terminal clears the screen between commands.
 
 | Model | Uniform | VTS | VTS gain in percentage points (95% interval) | Uniform passes/$ | VTS passes/$ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -133,6 +168,8 @@ Adapted from [GUI-World Team (2024)](https://huggingface.co/datasets/ONE-Lab/GUI
 | Claude Sonnet 5.6 | 172/200 | 128/200 | -22.0 (-29.4 to -14.7) | 70.84 | 103.65 |
 
 The 200 synthetic terminal videos range from 2 seconds to 9 minutes. Both methods could send up to eight frames. A pass required the right files and contents after changing the input bytes and filename. Intervals resample 176 task families. Prices estimate uncached API usage, including unsuccessful procedures, and exclude local compute. The [methodology](benchmark/README.md#what-counts) explains the controls and limitations.
+
+</details>
 
 <details>
 <summary>Earlier 40-clip experiment with three images</summary>

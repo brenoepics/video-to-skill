@@ -49,10 +49,15 @@ python3 benchmark/screen_report.py --coverage "$root/coverage" --uniform "$root/
 
 ## Terminal regression
 
+[Inspect the results](https://v2s.dev/benchmark/#settled) · [Download the scores](https://v2s.dev/benchmark/terminal-settled.json) · [Frozen templates](settled-templates.json)
+
+Five of seven failed settled replays retained a literal example stem in a path. On atlas-137 GPT-5.1 skipped a repeated command after a directory change. On atlas-049 GPT-6.3 Astra omitted creation of the parent directory. These cases remain failures. A useful next check is to validate variable substitutions in every path component on **both** arms before executing on new examples.
+
 **Settled** is a separate selector for brief command changes. We retained the original uniform executions. Each new procedure is checked with both the original input and a changed path and seed. All 800 model and clip pairs can be verified offline on a fresh Linux worker with [the sandbox prerequisites](README.md#verify-execution-on-csv-tasks). Only allowlisted command templates enter the fixture. No API key is needed.
 
 ```sh
 cargo build --locked
+mkdir -p .scratch
 python3 benchmark/verify_replay.py --templates benchmark/settled-templates.json \
   --extractor target/debug/vts-extract --out .scratch/replay-verified.json
 ```
