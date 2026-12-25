@@ -41,13 +41,23 @@ const DEFAULT: Options = Options {
 /// Save opt-in evidence next to a normal extraction. Repeated extractions
 /// use a fresh directory, preserving images referenced by previous runs.
 pub fn save_sidecar(tools: &Toolchain, media: &Path, bundle: &Path) -> Result<PathBuf> {
-    let mut dir = bundle.join("settled");
+    write_sidecar(bundle, "settled", |dir| {
+        select(tools, media, Some(dir), DEFAULT)
+    })
+}
+
+pub(super) fn write_sidecar<T: Serialize>(
+    bundle: &Path,
+    name: &str,
+    generate: impl FnOnce(&Path) -> Result<T>,
+) -> Result<PathBuf> {
+    let mut dir = bundle.join(name);
     let mut suffix = 2_u64;
     while dir.try_exists()? {
-        dir = bundle.join(format!("settled-{suffix}"));
+        dir = bundle.join(format!("{name}-{suffix}"));
         suffix += 1;
     }
-    let frames = select(tools, media, Some(&dir), DEFAULT)?;
+    let frames = generate(&dir)?;
     let file = std::fs::File::create_new(dir.join("frames.json"))?;
     serde_json::to_writer_pretty(file, &frames)?;
     Ok(dir)
@@ -134,7 +144,7 @@ fn scan(mut stream: impl BufRead, opt: Options) -> Result<Vec<u64>> {
     Ok(indices)
 }
 
-fn decoder(tools: &Toolchain, media: &Path) -> Command {
+pub(super) fn decoder(tools: &Toolchain, media: &Path) -> Command {
     let mut cmd = Command::new(&tools.ffmpeg);
     cmd.args([
         "-nostdin",
@@ -197,19 +207,30 @@ pub fn select(
     let status = child.wait()?;
     ensure!(status.success(), "ffmpeg analysis failed: {status}");
     let indices = result?;
+    export_picks(tools, &media, out, &bins, &indices, 1024)
+}
+
+pub(super) fn export_picks(
+    tools: &Toolchain,
+    media: &Path,
+    out: Option<&Path>,
+    bins: &str,
+    indices: &[u64],
+    width: u16,
+) -> Result<Vec<Evidence>> {
     let picks = indices
         .iter()
         .map(|n| format!("eq(n,{n})"))
         .collect::<Vec<_>>()
         .join("+");
     let filter = format!("{bins},select='{picks}',settb=AVTB,metadata=mode=add:key=vts:value=1,metadata=mode=print:key=vts:file=-");
-    let mut export = decoder(tools, &media);
+    let mut export = decoder(tools, media);
     export.args(["-frames:v", &indices.len().to_string()]);
     if let Some(dir) = out {
         std::fs::create_dir(dir).context("creating new evidence directory")?;
         export.current_dir(dir).args([
             "-vf",
-            &format!("{filter},scale='min(1024,iw)':-2"),
+            &format!("{filter},scale='min({width},iw)':-2"),
             "-q:v",
             "3",
             "frame-%03d.jpg",
@@ -220,7 +241,7 @@ pub fn select(
     let output = export
         .stderr(Stdio::inherit())
         .output()
-        .context("exporting settled evidence")?;
+        .context("exporting evidence")?;
     ensure!(output.status.success(), "ffmpeg evidence export failed");
     let mut evidence = Vec::new();
     for line in std::str::from_utf8(&output.stdout)?.lines() {

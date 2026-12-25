@@ -40,6 +40,9 @@ enum Command {
         /// Output directory for the extraction bundle
         #[arg(long, default_value = "extraction")]
         out: String,
+        /// Also save representative views across the timeline in coverage/
+        #[arg(long)]
+        coverage: bool,
         /// Also save pre-change screen evidence in a settled/ sidecar
         #[arg(long)]
         settled: bool,
@@ -51,6 +54,8 @@ enum Command {
         #[arg(long, value_name = "PROGRAM", requires = "actions")]
         actions_runner: Option<String>,
     },
+    /// Sample readable screen states across equally spaced intervals
+    Coverage(commands::frame::Coverage),
     /// Print JSON timestamps for settled screen states and optionally export JPEGs
     Settled(commands::frame::Settled),
     /// Export frames at the given timestamps (seconds or MM:SS) for agent inspection
@@ -227,8 +232,10 @@ fn main() -> Result<()> {
             out,
             actions_runner,
             settled,
+            coverage,
             ..
-        } => commands::extract::run(&input, &out, actions_runner.as_deref(), settled),
+        } => commands::extract::run(&input, &out, actions_runner.as_deref(), settled, coverage),
+        Command::Coverage(args) => args.run(),
         Command::Settled(args) => args.run(),
         Command::FrameAt { bundle, timestamps } => commands::frame::frame_at(&bundle, &timestamps),
         Command::Compile { bundle, ir, out } => commands::compile::run(&bundle, &ir, &out),

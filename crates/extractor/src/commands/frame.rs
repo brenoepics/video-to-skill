@@ -57,3 +57,24 @@ impl Settled {
         Ok(())
     }
 }
+
+#[derive(clap::Args)]
+pub struct Coverage {
+    /// Local video file
+    input: std::path::PathBuf,
+    /// New directory for exported JPEGs
+    #[arg(long)]
+    out: std::path::PathBuf,
+    #[command(flatten)]
+    options: vts_extract::frames::coverage::Options,
+}
+
+impl Coverage {
+    pub fn run(self) -> Result<()> {
+        let tools = Toolchain::resolve(&Env::from_system())?;
+        let frames =
+            vts_extract::frames::coverage::select(&tools, &self.input, &self.out, self.options)?;
+        println!("{}", serde_json::to_string(&frames)?);
+        Ok(())
+    }
+}
