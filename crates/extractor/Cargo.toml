@@ -68,7 +68,7 @@ whisper-rs = "0.16"
 # Windows.Media.Ocr (WinRT) for the screen text track, and read-only UI
 # Automation (`vts-extract observe`): COM, the UIA client interfaces and a
 # Toolhelp32 process snapshot to resolve `app` by executable name.
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "Foundation",
     "Foundation_Collections",
     "Globalization",
